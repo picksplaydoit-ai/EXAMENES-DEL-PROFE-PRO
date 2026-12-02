@@ -40,7 +40,10 @@
 .mrwhite-theme .bg-slate-800\/70,
 .mrwhite-theme .bg-slate-800\/60,
 .mrwhite-theme .bg-slate-800\/50,
-.mrwhite-theme .bg-slate-800\/40 {
+.mrwhite-theme .bg-slate-800\/40,
+.mrwhite-theme .bg-slate-850\/90,
+.mrwhite-theme .bg-slate-700,
+.mrwhite-theme .bg-slate-700\/80 {
   background-color: #F6F3EB;
 }
 
@@ -60,8 +63,11 @@
 
 .mrwhite-theme .hover\:bg-slate-800:hover,
 .mrwhite-theme .hover\:bg-slate-700:hover,
+.mrwhite-theme .hover\:bg-slate-600:hover,
+.mrwhite-theme .hover\:bg-slate-850:hover,
+.mrwhite-theme .hover\:bg-slate-700\/30:hover,
 .mrwhite-theme .hover\:bg-slate-900:hover {
-  background-color: #EDE8DC;
+  background-color: #EAE4D7;
 }
 
 .mrwhite-theme .border-slate-800,
@@ -187,7 +193,9 @@
 .mrwhite-theme .bg-indigo-500\/20,
 .mrwhite-theme .bg-indigo-600\/10,
 .mrwhite-theme .bg-indigo-600\/20,
-.mrwhite-theme .bg-indigo-950\/40 {
+.mrwhite-theme .bg-indigo-950\/20,
+.mrwhite-theme .bg-indigo-950\/40,
+.mrwhite-theme .bg-indigo-950\/70 {
   background-color: #EEF3F8;
 }
 
@@ -209,6 +217,9 @@
 .mrwhite-theme .bg-rose-500\/10,
 .mrwhite-theme .bg-rose-500\/15,
 .mrwhite-theme .bg-rose-500\/20,
+.mrwhite-theme .bg-rose-950\/15,
+.mrwhite-theme .bg-rose-950\/20,
+.mrwhite-theme .bg-rose-950\/25,
 .mrwhite-theme .bg-rose-950\/30 {
   background-color: #FFF1F2;
 }
@@ -218,6 +229,15 @@
 .mrwhite-theme .bg-pink-500\/10,
 .mrwhite-theme .bg-pink-500\/20 {
   background-color: #F5F3FF;
+}
+
+/* Unify old neon purple/pink CTA gradients to MrWHITE Navy (#1E3A5F) */
+.mrwhite-theme .via-purple-600,
+.mrwhite-theme .to-pink-600,
+.mrwhite-theme .from-purple-600 {
+  --tw-gradient-from: #1E3A5F;
+  --tw-gradient-via: #1E3A5F;
+  --tw-gradient-to: #274B7A;
 }
 
 /* Form inputs & selects */

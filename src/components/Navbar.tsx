@@ -22,10 +22,29 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/90 shadow-[0_1px_6px_rgba(15,23,42,0.04)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand Logo & Title (Química MrWHITE style) */}
+          {/* Brand Logo & Title (Exámenes con Mr White) */}
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-full bg-[#1E3A5F] flex items-center justify-center shadow-sm border-2 border-[#D49B38]/40">
-              <FlaskConical className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 rounded-full bg-[#EAF1F8] flex items-center justify-center shadow-sm border-2 border-[#1E3A5F]/20 overflow-hidden shrink-0" title="Mr White">
+              <svg viewBox="0 0 64 64" className="w-9 h-9" aria-hidden="true">
+                {/* Hat */}
+                <ellipse cx="32" cy="21" rx="22" ry="4.5" fill="#1E293B" />
+                <path d="M19 20 L22 9 Q32 6 42 9 L45 20 Z" fill="#1E293B" />
+                <rect x="20.5" y="17" width="23" height="2.5" fill="#D49B38" />
+                {/* Face */}
+                <ellipse cx="32" cy="36" rx="13" ry="15" fill="#F6D5B0" />
+                {/* Ears */}
+                <circle cx="18.5" cy="36" r="3" fill="#E9C096" />
+                <circle cx="45.5" cy="36" r="3" fill="#E9C096" />
+                {/* Sunglasses */}
+                <rect x="20.5" y="30" width="10" height="6" rx="2" fill="#0F172A" />
+                <rect x="33.5" y="30" width="10" height="6" rx="2" fill="#0F172A" />
+                <line x1="30.5" y1="32.5" x2="33.5" y2="32.5" stroke="#0F172A" strokeWidth="1.8" />
+                {/* Mustache & Goatee */}
+                <path d="M25 42 Q32 39 39 42 Q36 44 32 43.5 Q28 44 25 42 Z" fill="#475569" />
+                <path d="M27 45 Q32 53 37 45 Q35 50 32 50.5 Q29 50 27 45 Z" fill="#475569" />
+                {/* Shirt collar */}
+                <path d="M18 58 Q32 50 46 58 L46 64 L18 64 Z" fill="#1E3A5F" />
+              </svg>
             </div>
             <div>
               <div className="flex items-center space-x-2.5">
