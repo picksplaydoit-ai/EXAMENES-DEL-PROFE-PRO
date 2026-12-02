@@ -67,7 +67,7 @@ export const ExamStatisticsView: React.FC<ExamStatisticsViewProps> = ({
   const [expandedQuestionIdx, setExpandedQuestionIdx] = useState<Record<number, boolean>>({});
 
   // Helper to evaluate a question for a student
-  const evaluateAnswer = (q: Question, ans: any): { isCorrect: boolean; text: string } => {
+  const evaluateAnswer = (q: Question, ans: any, manualOverride?: boolean): { isCorrect: boolean; text: string } => {
     if (ans === undefined || ans === null || ans === '') {
       return { isCorrect: false, text: 'Sin responder' };
     }
@@ -101,7 +101,7 @@ export const ExamStatisticsView: React.FC<ExamStatisticsViewProps> = ({
     }
 
     if (q.type === 'abierta') {
-      const isCorrect = evaluateOpenAnswer(ans, q);
+      const isCorrect = evaluateOpenAnswer(ans, q, manualOverride);
       return { isCorrect, text: typeof ans === 'string' ? ans : 'Texto' };
     }
 
@@ -131,7 +131,7 @@ export const ExamStatisticsView: React.FC<ExamStatisticsViewProps> = ({
           return;
         }
 
-        const evalResult = evaluateAnswer(q, studentAns);
+        const evalResult = evaluateAnswer(q, studentAns, st.manualGrades?.[q.id]);
 
         // Record option distribution for multiple choice & V/F
         if (q.type === 'opcion_multiple' && typeof studentAns === 'number') {
@@ -294,645 +294,289 @@ export const ExamStatisticsView: React.FC<ExamStatisticsViewProps> = ({
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Top Header & Navigation */}
-      <div className="bg-slate-900 border border-slate-700/80 rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-indigo-500/10 via-purple-500/10 to-pink-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-          <div>
-            <div className="flex items-center space-x-2 text-indigo-400 font-bold text-xs uppercase tracking-wider mb-1">
-              <BarChart3 className="w-4 h-4" />
-              <span>Diagnóstico Psicometría y Reactivos</span>
-              <span>•</span>
-              <span className="text-slate-400">{questions.length} reactivos en total</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center space-x-3">
-              <span>Estadísticas del Examen: {examTitle}</span>
-            </h2>
-            <p className="text-slate-400 text-xs sm:text-sm mt-1 max-w-3xl">
-              Identifica de forma instantánea qué preguntas generaron mayor dificultad (trampas / distractores frecuentes), cuáles fueron dominadas por el grupo y la tasa de acierto de cada reactivo.
-            </p>
+    <div className="space-y-4 animate-in fade-in duration-300">
+      {/* Compact Header */}
+      <div className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div className="flex items-center space-x-2 text-[#1E3A5F] font-bold text-xs uppercase tracking-wider">
+            <BarChart3 className="w-4 h-4" />
+            <span>Estadísticas del Examen</span>
+            <span className="text-stone-400">•</span>
+            <span className="text-stone-500">{questions.length} reactivos</span>
           </div>
+          <h2 className="text-lg sm:text-xl font-black text-slate-900 mt-0.5">{examTitle}</h2>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onBackToProctor}
-              className="px-4 py-2.5 rounded-xl font-bold text-xs text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white border border-slate-700 transition-all flex items-center space-x-2"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Volver al Monitor en Vivo</span>
-            </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onBackToProctor}
+            className="px-3.5 py-2 rounded-xl font-bold text-xs text-slate-700 bg-[#F6F3EB] hover:bg-[#EAE4D7] border border-stone-200 transition-colors flex items-center space-x-1.5"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Volver al Monitor</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={onExportExcel}
-              className="px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-md shadow-emerald-600/20 border border-emerald-500/40 transition-all flex items-center space-x-2"
-            >
-              <FileSpreadsheet className="w-4 h-4" />
-              <span>Exportar Excel (.xlsx)</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onExportExcel}
+            className="px-3.5 py-2 rounded-xl font-bold text-xs text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs transition-colors flex items-center space-x-1.5"
+          >
+            <FileSpreadsheet className="w-3.5 h-3.5 text-white" />
+            <span>Excel (.xlsx)</span>
+          </button>
         </div>
       </div>
 
-      {/* KPI Metrics Dashboard Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
-        {/* Metric 1: Group Dominance Rate */}
-        <div className="bg-slate-800/80 rounded-2xl border border-slate-700/80 p-4 shadow-lg">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Dominio Global</span>
-            <Brain className="w-4 h-4 text-indigo-400" />
+      {/* 4 Clean Summary KPIs */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="bg-white rounded-2xl border border-stone-200 p-4 shadow-xs">
+          <div className="flex items-center justify-between text-stone-500 mb-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider">Acierto Promedio</span>
+            <Brain className="w-4 h-4 text-[#1E3A5F]" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400">
-            {overallStats.avgSuccess}%
-          </div>
-          <p className="text-[11px] text-slate-400 mt-1">Acierto promedio por reactivo</p>
+          <div className="text-2xl font-black text-[#1E3A5F]">{overallStats.avgSuccess}%</div>
+          <p className="text-[11px] text-stone-500 mt-0.5">{overallStats.passRate}% con nota ≥ 60%</p>
         </div>
 
-        {/* Metric 2: Hardest Question Callout */}
-        <div className="bg-slate-800/80 rounded-2xl border border-rose-500/30 p-4 shadow-lg bg-rose-500/5">
-          <div className="flex items-center justify-between text-rose-300 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider flex items-center space-x-1">
-              <TrendingDown className="w-3.5 h-3.5 text-rose-400" />
+        <div className="bg-white rounded-2xl border border-rose-200 p-4 shadow-xs">
+          <div className="flex items-center justify-between text-rose-700 mb-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider flex items-center space-x-1">
+              <TrendingDown className="w-3.5 h-3.5" />
               <span>Más Difícil</span>
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">
-              {overallStats.hardestQuestion ? `${overallStats.hardestQuestion.errorRate}% Error` : 'N/A'}
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold">
+              {overallStats.hardestQuestion ? `${overallStats.hardestQuestion.errorRate}% error` : 'N/A'}
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-rose-400">
+          <div className="text-xl font-black text-rose-700">
             {overallStats.hardestQuestion ? `Pregunta #${overallStats.hardestQuestion.questionNumber}` : 'Sin datos'}
           </div>
-          <p className="text-[11px] text-slate-400 mt-1 truncate">
+          <p className="text-[11px] text-stone-500 mt-0.5 truncate">
             {overallStats.hardestQuestion ? overallStats.hardestQuestion.question.question : 'Aún sin intentos'}
           </p>
         </div>
 
-        {/* Metric 3: Easiest Question Callout */}
-        <div className="bg-slate-800/80 rounded-2xl border border-emerald-500/30 p-4 shadow-lg bg-emerald-500/5">
-          <div className="flex items-center justify-between text-emerald-300 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider flex items-center space-x-1">
-              <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
+        <div className="bg-white rounded-2xl border border-emerald-200 p-4 shadow-xs">
+          <div className="flex items-center justify-between text-emerald-700 mb-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider flex items-center space-x-1">
+              <TrendingUp className="w-3.5 h-3.5" />
               <span>Más Fácil</span>
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">
-              {overallStats.easiestQuestion ? `${overallStats.easiestQuestion.successRate}% Acierto` : 'N/A'}
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">
+              {overallStats.easiestQuestion ? `${overallStats.easiestQuestion.successRate}% acierto` : 'N/A'}
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-emerald-400">
+          <div className="text-xl font-black text-emerald-700">
             {overallStats.easiestQuestion ? `Pregunta #${overallStats.easiestQuestion.questionNumber}` : 'Sin datos'}
           </div>
-          <p className="text-[11px] text-slate-400 mt-1 truncate">
+          <p className="text-[11px] text-stone-500 mt-0.5 truncate">
             {overallStats.easiestQuestion ? overallStats.easiestQuestion.question.question : 'Aún sin intentos'}
           </p>
         </div>
 
-        {/* Metric 4: Pass Rate */}
-        <div className="bg-slate-800/80 rounded-2xl border border-slate-700/80 p-4 shadow-lg">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Aprobación</span>
-            <Award className="w-4 h-4 text-emerald-400" />
+        <div className="bg-white rounded-2xl border border-stone-200 p-4 shadow-xs">
+          <div className="flex items-center justify-between text-stone-500 mb-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider">Evaluados</span>
+            <Users className="w-4 h-4 text-[#D49B38]" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white">
-            {overallStats.passRate}%
+          <div className="text-2xl font-black text-slate-900">
+            {overallStats.evaluatedCount} <span className="text-xs font-semibold text-stone-500">alumnos</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Alumnos con puntaje ≥ 60%</p>
-        </div>
-
-        {/* Metric 5: Participants Evaluated */}
-        <div className="col-span-2 sm:col-span-1 bg-slate-800/80 rounded-2xl border border-slate-700/80 p-4 shadow-lg">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Muestra</span>
-            <Users className="w-4 h-4 text-indigo-400" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-indigo-300">
-            {overallStats.evaluatedCount} <span className="text-xs text-slate-500 font-normal">alumnos</span>
-          </div>
-          <p className="text-[11px] text-slate-400 mt-1">
-            {overallStats.submittedCount} con entrega finalizada
-          </p>
+          <p className="text-[11px] text-stone-500 mt-0.5">{overallStats.submittedCount} entregas finalizadas</p>
         </div>
       </div>
 
-      {/* Podium: TOP 3 Preguntas Más Difíciles y TOP 3 Preguntas Más Fáciles */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Left Column: Top Hardest Questions (Los Mayores Retos) */}
-        <div className="bg-slate-900 border border-rose-500/30 rounded-3xl p-5 shadow-xl space-y-4">
-          <div className="flex items-center justify-between border-b border-rose-500/20 pb-3">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold">
-                <Flame className="w-4 h-4" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-white flex items-center space-x-2">
-                  <span>Top Preguntas Más Difíciles</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold uppercase">
-                    Mayor Tasa de Error
-                  </span>
-                </h3>
-                <p className="text-[11px] text-slate-400">
-                  Reactivos que presentaron mayor reto o posible confusión conceptual para el grupo.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            {overallStats.hardestQuestions.length === 0 ? (
-              <p className="text-xs text-slate-500 py-4 text-center">
-                Aún no hay respuestas registradas para determinar las preguntas más difíciles.
-              </p>
-            ) : (
-              overallStats.hardestQuestions.map((item, rank) => (
-                <div
-                  key={item.questionNumber}
-                  className="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 space-y-2 hover:border-rose-500/40 transition-colors"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <span className="w-6 h-6 rounded-lg bg-rose-500/20 text-rose-300 font-mono font-bold text-xs flex items-center justify-center">
-                        #{rank + 1}
-                      </span>
-                      <span className="font-bold text-xs text-white">
-                        Reactivo P{item.questionNumber}
-                      </span>
-                      <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">
-                        {item.question.type === 'opcion_multiple' ? 'Opción Múltiple' : item.question.type === 'verdadero_falso' ? 'V/F' : item.question.type === 'relacionar' ? 'Relacionar' : 'Abierta'}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center space-x-2 font-mono text-xs">
-                      <span className="text-rose-400 font-bold">
-                        {item.errorRate}% Fallos
-                      </span>
-                      <span className="text-slate-500">|</span>
-                      <span className="text-emerald-400 font-semibold">
-                        {item.successRate}% Aciertos
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-slate-200 line-clamp-2">
-                    {item.question.question}
-                  </p>
-
-                  {/* Distractor callout */}
-                  {item.mostCommonWrongAnswer && (
-                    <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl px-2.5 py-1.5 text-[11px] text-rose-300 flex items-center justify-between">
-                      <span className="font-semibold">⚠️ Distractor principal elegido:</span>
-                      <span className="font-bold truncate max-w-[200px]" title={item.mostCommonWrongAnswer}>
-                        "{item.mostCommonWrongAnswer}" ({item.mostCommonWrongCount} alumnos)
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Progress visual bar */}
-                  <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden flex">
-                    <div
-                      className="bg-emerald-500 h-full transition-all"
-                      style={{ width: `${item.successRate}%` }}
-                      title={`Aciertos: ${item.successRate}%`}
-                    />
-                    <div
-                      className="bg-rose-500 h-full transition-all"
-                      style={{ width: `${item.errorRate}%` }}
-                      title={`Errores: ${item.errorRate}%`}
-                    />
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-
-        {/* Right Column: Top Easiest Questions (Mayor Dominio) */}
-        <div className="bg-slate-900 border border-emerald-500/30 rounded-3xl p-5 shadow-xl space-y-4">
-          <div className="flex items-center justify-between border-b border-emerald-500/20 pb-3">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-white flex items-center space-x-2">
-                  <span>Top Preguntas Más Fáciles</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold uppercase">
-                    Mayor Dominio
-                  </span>
-                </h3>
-                <p className="text-[11px] text-slate-400">
-                  Conceptos sólidos con la mayor proporción de respuestas correctas en el grupo.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            {overallStats.easiestQuestions.length === 0 ? (
-              <p className="text-xs text-slate-500 py-4 text-center">
-                Aún no hay respuestas registradas para determinar las preguntas más fáciles.
-              </p>
-            ) : (
-              overallStats.easiestQuestions.map((item, rank) => (
-                <div
-                  key={item.questionNumber}
-                  className="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 space-y-2 hover:border-emerald-500/40 transition-colors"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <span className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs flex items-center justify-center">
-                        #{rank + 1}
-                      </span>
-                      <span className="font-bold text-xs text-white">
-                        Reactivo P{item.questionNumber}
-                      </span>
-                      <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">
-                        {item.question.type === 'opcion_multiple' ? 'Opción Múltiple' : item.question.type === 'verdadero_falso' ? 'V/F' : item.question.type === 'relacionar' ? 'Relacionar' : 'Abierta'}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center space-x-2 font-mono text-xs">
-                      <span className="text-emerald-400 font-bold">
-                        {item.successRate}% Aciertos
-                      </span>
-                      <span className="text-slate-500">|</span>
-                      <span className="text-slate-400">
-                        {item.correctCount}/{item.attemptsCount} alumnos
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-slate-200 line-clamp-2">
-                    {item.question.question}
-                  </p>
-
-                  {/* Success callout */}
-                  <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-2.5 py-1.5 text-[11px] text-emerald-300 flex items-center justify-between">
-                    <span className="font-semibold">✓ Dominio consolidado:</span>
-                    <span className="font-bold">
-                      {item.correctCount} aciertos de {item.attemptsCount} respuestas
-                    </span>
-                  </div>
-
-                  {/* Progress visual bar */}
-                  <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden flex">
-                    <div
-                      className="bg-emerald-500 h-full transition-all"
-                      style={{ width: `${item.successRate}%` }}
-                      title={`Aciertos: ${item.successRate}%`}
-                    />
-                    <div
-                      className="bg-rose-500 h-full transition-all"
-                      style={{ width: `${item.errorRate}%` }}
-                      title={`Errores: ${item.errorRate}%`}
-                    />
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Diagnostic By Topic Summary Bar */}
-      {overallStats.topicStats.length > 0 && (
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-xl space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <PieChart className="w-4 h-4 text-purple-400" />
-              <h3 className="text-xs font-bold text-white uppercase tracking-wider">
-                Desempeño y Dominio por Categoría / Tema
-              </h3>
-            </div>
-            <span className="text-[11px] text-slate-400">
-              {overallStats.topicStats.length} áreas temáticas evaluadas
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {overallStats.topicStats.map((t) => (
-              <div
-                key={t.topic}
-                className="bg-slate-950/70 border border-slate-800 p-3 rounded-2xl space-y-1.5"
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-slate-200 truncate" title={t.topic}>
-                    {t.topic}
-                  </span>
-                  <span className={`font-mono font-bold ${
-                    t.avgSuccess >= 70 ? 'text-emerald-400' : t.avgSuccess >= 45 ? 'text-amber-400' : 'text-rose-400'
-                  }`}>
-                    {t.avgSuccess}%
-                  </span>
-                </div>
-                <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full ${
-                      t.avgSuccess >= 70 ? 'bg-emerald-500' : t.avgSuccess >= 45 ? 'bg-amber-500' : 'bg-rose-500'
-                    }`}
-                    style={{ width: `${t.avgSuccess}%` }}
-                  />
-                </div>
-                <div className="text-[10px] text-slate-500 flex justify-between">
-                  <span>{t.count} {t.count === 1 ? 'reactivo' : 'reactivos'}</span>
-                  <span>{t.avgSuccess < 50 ? 'Requiere refuerzo' : t.avgSuccess >= 75 ? 'Excelente' : 'Aceptable'}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Full Questions Breakdown Table & Search Filters */}
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+      {/* Compact Filter & Questions Breakdown */}
+      <div className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <h3 className="text-base font-extrabold text-white">
-              Análisis Exhaustivo de Cada Reactivo ({filteredQuestions.length} de {questions.length})
-            </h3>
-            <p className="text-xs text-slate-400">
-              Explora las respuestas de cada reactivo, opciones elegidas por los alumnos y justificación conceptual.
-            </p>
-          </div>
+          <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+            Resultados por Reactivo ({filteredQuestions.length})
+          </h3>
 
-          {/* Search Box */}
-          <div className="relative min-w-[240px]">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar pregunta o tema..."
-              className="w-full pl-9 pr-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-            />
-          </div>
-        </div>
-
-        {/* Filters and Sorting Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-950/60 p-3 rounded-2xl border border-slate-800">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">
-              Dificultad:
-            </span>
-            <button
-              type="button"
-              onClick={() => setDifficultyFilter('all')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
-                difficultyFilter === 'all'
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-800 text-slate-400 hover:text-white'
-              }`}
-            >
-              Todos ({analysisData.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setDifficultyFilter('alta')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center space-x-1 ${
-                difficultyFilter === 'alta'
-                  ? 'bg-rose-600 text-white'
-                  : 'bg-slate-800 text-rose-300 hover:text-white'
-              }`}
-            >
-              <span>🔴 Alta / Difíciles ({analysisData.filter((q) => q.difficultyLevel === 'alta').length})</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setDifficultyFilter('media')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center space-x-1 ${
-                difficultyFilter === 'media'
-                  ? 'bg-amber-600 text-white'
-                  : 'bg-slate-800 text-amber-300 hover:text-white'
-              }`}
-            >
-              <span>🟡 Moderadas ({analysisData.filter((q) => q.difficultyLevel === 'media').length})</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setDifficultyFilter('baja')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center space-x-1 ${
-                difficultyFilter === 'baja'
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-800 text-emerald-300 hover:text-white'
-              }`}
-            >
-              <span>🟢 Baja / Fáciles ({analysisData.filter((q) => q.difficultyLevel === 'baja').length})</span>
-            </button>
-          </div>
+            <div className="relative flex-1 sm:w-56">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Buscar pregunta..."
+                className="w-full pl-8 pr-3 py-1.5 bg-white border border-stone-300 rounded-xl text-xs text-slate-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]"
+              />
+            </div>
 
-          <div className="flex items-center space-x-2">
-            {/* Type selector */}
+            <select
+              value={difficultyFilter}
+              onChange={(e) => setDifficultyFilter(e.target.value as any)}
+              className="bg-white border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-700 font-semibold focus:outline-none"
+            >
+              <option value="all">Todas las dificultades</option>
+              <option value="alta">Difíciles</option>
+              <option value="media">Moderadas</option>
+              <option value="baja">Fáciles</option>
+            </select>
+
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
-              className="bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1 text-xs text-slate-200 font-semibold focus:outline-none"
+              className="bg-white border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-700 font-semibold focus:outline-none"
             >
-              <option value="all">Todos los Tipos</option>
+              <option value="all">Todos los tipos</option>
               <option value="opcion_multiple">Opción Múltiple</option>
-              <option value="verdadero_falso">Verdadero o Falso</option>
-              <option value="relacionar">Relacionar</option>
+              <option value="verdadero_falso">Verdadero / Falso</option>
               <option value="abierta">Abiertas</option>
+              <option value="relacionar">Relacionar</option>
             </select>
 
-            {/* Sort selector */}
-            <div className="flex items-center space-x-1 bg-slate-800 border border-slate-700 rounded-xl px-2 py-1 text-xs">
-              <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-transparent text-white font-semibold focus:outline-none"
-              >
-                <option value="hardest" className="bg-slate-900">Más Difíciles primero</option>
-                <option value="easiest" className="bg-slate-900">Más Fáciles primero</option>
-                <option value="number" className="bg-slate-900">Número de Reactivo (#)</option>
-              </select>
-            </div>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as any)}
+              className="bg-white border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-700 font-semibold focus:outline-none"
+            >
+              <option value="hardest">Más difíciles primero</option>
+              <option value="easiest">Más fáciles primero</option>
+              <option value="number">Orden del examen (#)</option>
+            </select>
           </div>
         </div>
 
-        {/* Questions List */}
-        <div className="space-y-4">
+        {/* Simplified Question Rows */}
+        <div className="space-y-2.5">
           {filteredQuestions.length === 0 ? (
-            <div className="text-center py-10 bg-slate-950/40 rounded-2xl border border-slate-800">
-              <p className="text-xs text-slate-400">No se encontraron reactivos con los filtros aplicados.</p>
+            <div className="text-center py-8 bg-[#FAF8F4] rounded-2xl border border-stone-200">
+              <p className="text-xs text-stone-500">No se encontraron reactivos con los filtros aplicados.</p>
             </div>
           ) : (
             filteredQuestions.map((item) => {
               const isExpanded = Boolean(expandedQuestionIdx[item.questionNumber]);
-
-              const diffBadge = item.difficultyLevel === 'alta'
-                ? { label: 'DIFICULTAD ALTA (DURA)', bg: 'bg-rose-500/20 text-rose-300 border-rose-500/30' }
-                : item.difficultyLevel === 'baja'
-                ? { label: 'DIFICULTAD BAJA (FÁCIL)', bg: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' }
-                : { label: 'DIFICULTAD MEDIA', bg: 'bg-amber-500/20 text-amber-300 border-amber-500/30' };
+              const diffBadge =
+                item.difficultyLevel === 'alta'
+                  ? 'bg-rose-50 text-rose-700 border-rose-200'
+                  : item.difficultyLevel === 'baja'
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  : 'bg-amber-50 text-amber-700 border-amber-200';
 
               return (
                 <div
                   key={item.questionNumber}
-                  className="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-3 transition-all hover:border-slate-700"
+                  className="bg-[#FAF8F4] border border-stone-200 rounded-2xl p-3.5 space-y-2.5 hover:border-stone-300 transition-colors"
                 >
-                  {/* Top Bar of Card */}
-                  <div className="flex flex-wrap items-center justify-between gap-2.5 pb-2 border-b border-slate-800/80">
-                    <div className="flex items-center space-x-2">
-                      <span className="w-7 h-7 rounded-xl bg-slate-800 text-white font-mono font-bold text-xs flex items-center justify-center">
-                        #{item.questionNumber}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-start sm:items-center space-x-2.5 min-w-0">
+                      <span className="w-7 h-7 rounded-lg bg-[#1E3A5F] text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                        P{item.questionNumber}
                       </span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${diffBadge.bg}`}>
-                        {diffBadge.label}
-                      </span>
-                      <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">
-                        {item.question.type === 'opcion_multiple' ? 'Opción Múltiple' : item.question.type === 'verdadero_falso' ? 'V/F' : item.question.type === 'relacionar' ? 'Relacionar' : 'Abierta'}
-                      </span>
-                      {item.question.topic && (
-                        <span className="text-[11px] text-indigo-300 font-semibold hidden sm:inline">
-                          • {item.question.topic}
-                        </span>
-                      )}
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-sm font-bold text-slate-900 line-clamp-2">
+                          {item.question.question}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-stone-600 border border-stone-200">
+                            {item.question.type === 'opcion_multiple'
+                              ? 'Opción Múltiple'
+                              : item.question.type === 'verdadero_falso'
+                              ? 'V/F'
+                              : item.question.type === 'relacionar'
+                              ? 'Relacionar'
+                              : 'Abierta'}
+                          </span>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${diffBadge}`}>
+                            {item.successRate}% acierto
+                          </span>
+                          <span className="text-[11px] text-stone-500">
+                            ✓ {item.correctCount} · ✗ {item.incorrectCount}
+                            {item.unansweredCount > 0 ? ` · — ${item.unansweredCount}` : ''}
+                          </span>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="flex items-center space-x-3">
-                      {/* Metric percentages */}
-                      <div className="flex items-center space-x-2 font-mono text-xs">
-                        <span className="text-emerald-400 font-bold">
-                          ✓ {item.successRate}% Acierto
-                        </span>
-                        <span className="text-slate-600">/</span>
-                        <span className="text-rose-400 font-bold">
-                          ✗ {item.errorRate}% Error
-                        </span>
+                    <div className="flex items-center space-x-3 shrink-0">
+                      <div className="w-28 bg-stone-200 h-2 rounded-full overflow-hidden flex">
+                        <div className="bg-emerald-500 h-full" style={{ width: `${item.successRate}%` }} />
+                        <div className="bg-rose-500 h-full" style={{ width: `${item.errorRate}%` }} />
                       </div>
 
                       <button
                         type="button"
                         onClick={() => toggleExpand(item.questionNumber)}
-                        className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center space-x-1"
+                        className="px-2.5 py-1 rounded-lg text-xs font-bold bg-white hover:bg-stone-100 text-[#1E3A5F] border border-stone-200 flex items-center space-x-1"
                       >
-                        <span>{isExpanded ? 'Ocultar' : 'Ver Detalles'}</span>
+                        <span>{isExpanded ? 'Ocultar' : 'Detalle'}</span>
                         {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   </div>
 
-                  {/* Question Content */}
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-semibold text-white leading-relaxed">
-                      {item.question.question}
-                    </h4>
-                  </div>
-
-                  {/* Progress Bar & Breakdown */}
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between text-[11px] text-slate-400">
-                      <span>{item.correctCount} alumnos acertaron</span>
-                      <span>{item.incorrectCount} alumnos fallaron {item.unansweredCount > 0 && `• ${item.unansweredCount} sin responder`}</span>
-                    </div>
-                    <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden flex">
-                      <div
-                        className="bg-emerald-500 h-full transition-all"
-                        style={{ width: `${item.successRate}%` }}
-                        title={`Aciertos: ${item.successRate}%`}
-                      />
-                      <div
-                        className="bg-rose-500 h-full transition-all"
-                        style={{ width: `${item.errorRate}%` }}
-                        title={`Errores: ${item.errorRate}%`}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Multiple Choice Options Distribution Chips */}
-                  {item.question.type === 'opcion_multiple' && item.question.options && (
-                    <div className="pt-2 border-t border-slate-900 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                      {item.question.options.map((opt, oIdx) => {
-                        const letter = String.fromCharCode(65 + oIdx);
-                        const isCorrect = item.question.correctAnswer === oIdx;
-                        const count = item.optionDistribution[letter] || 0;
-                        const pct = item.attemptsCount > 0 ? Math.round((count / item.attemptsCount) * 100) : 0;
-
-                        return (
-                          <div
-                            key={oIdx}
-                            className={`p-2 rounded-xl text-[11px] border flex items-center justify-between ${
-                              isCorrect
-                                ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200 font-semibold'
-                                : count > 0 && pct >= 30
-                                ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
-                                : 'bg-slate-900 border-slate-800 text-slate-400'
-                            }`}
-                          >
-                            <div className="flex items-center space-x-1.5 truncate pr-1">
-                              <span className={`w-5 h-5 rounded font-mono font-bold text-[10px] flex items-center justify-center ${
-                                isCorrect ? 'bg-emerald-500 text-white' : 'bg-slate-800 text-slate-300'
-                              }`}>
-                                {letter}
-                              </span>
-                              <span className="truncate" title={opt}>{opt}</span>
-                            </div>
-                            <span className="font-mono font-bold shrink-0 text-[10px]">
-                              {count} ({pct}%)
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {/* Expanded Breakdown Accordion */}
                   {isExpanded && (
-                    <div className="pt-3 border-t border-slate-800 space-y-3 animate-in fade-in">
-                      {/* Pedagogical Explanation */}
-                      {item.question.explanation && (
-                        <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-200 space-y-1">
-                          <span className="font-bold flex items-center space-x-1.5 text-indigo-300">
-                            <Lightbulb className="w-3.5 h-3.5" />
-                            <span>Justificación Oficial & Rúbrica:</span>
-                          </span>
-                          <p>{item.question.explanation}</p>
+                    <div className="pt-2.5 border-t border-stone-200 space-y-2.5 text-xs">
+                      {item.question.type === 'opcion_multiple' && item.question.options && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                          {item.question.options.map((opt, oIdx) => {
+                            const letter = String.fromCharCode(65 + oIdx);
+                            const isCorrect = item.question.correctAnswer === oIdx;
+                            const count = item.optionDistribution[letter] || 0;
+                            const pct = item.attemptsCount > 0 ? Math.round((count / item.attemptsCount) * 100) : 0;
+                            return (
+                              <div
+                                key={oIdx}
+                                className={`p-2 rounded-xl text-[11px] border flex items-center justify-between ${
+                                  isCorrect
+                                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800 font-bold'
+                                    : 'bg-white border-stone-200 text-stone-600'
+                                }`}
+                              >
+                                <span className="truncate pr-1">
+                                  {letter}) {opt}
+                                </span>
+                                <span className="font-mono font-bold shrink-0">
+                                  {count} ({pct}%)
+                                </span>
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
 
-                      {/* Lists of Students */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                        {/* Students Who Missed */}
-                        <div className="bg-rose-500/5 border border-rose-500/20 rounded-xl p-3 space-y-2">
-                          <div className="flex items-center justify-between text-rose-300 font-bold">
-                            <span className="flex items-center space-x-1">
-                              <X className="w-3.5 h-3.5 text-rose-400" />
-                              <span>Alumnos que fallaron ({item.studentsWhoFailed.length})</span>
-                            </span>
-                          </div>
+                      {item.question.type === 'abierta' && item.question.referenceAnswer && (
+                        <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+                          <span className="font-bold">Respuesta esperada:</span> {item.question.referenceAnswer}
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        <div className="bg-white border border-rose-200 rounded-xl p-2.5 space-y-1">
+                          <span className="font-bold text-rose-700 flex items-center space-x-1">
+                            <X className="w-3.5 h-3.5" />
+                            <span>Fallaron ({item.studentsWhoFailed.length})</span>
+                          </span>
                           {item.studentsWhoFailed.length === 0 ? (
-                            <p className="text-[11px] text-slate-500">Ningún alumno falló este reactivo.</p>
+                            <p className="text-[11px] text-stone-400">Ninguno.</p>
                           ) : (
-                            <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+                            <div className="space-y-1 max-h-28 overflow-y-auto">
                               {item.studentsWhoFailed.map((st, sIdx) => (
-                                <div key={sIdx} className="flex items-center justify-between text-[11px] bg-slate-900/80 px-2 py-1 rounded">
-                                  <span className="text-white font-medium">{st.name} ({st.matricula})</span>
-                                  <span className="text-rose-400 font-mono truncate max-w-[120px]" title={st.answerText}>
-                                    {st.answerText}
-                                  </span>
+                                <div key={sIdx} className="flex justify-between text-[11px] text-slate-700">
+                                  <span>{st.name}</span>
+                                  <span className="text-rose-600 font-mono truncate max-w-[130px]">{st.answerText}</span>
                                 </div>
                               ))}
                             </div>
                           )}
                         </div>
 
-                        {/* Students Who Succeeded */}
-                        <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-3 space-y-2">
-                          <div className="flex items-center justify-between text-emerald-300 font-bold">
-                            <span className="flex items-center space-x-1">
-                              <Check className="w-3.5 h-3.5 text-emerald-400" />
-                              <span>Alumnos que acertaron ({item.studentsWhoSucceeded.length})</span>
-                            </span>
-                          </div>
+                        <div className="bg-white border border-emerald-200 rounded-xl p-2.5 space-y-1">
+                          <span className="font-bold text-emerald-700 flex items-center space-x-1">
+                            <Check className="w-3.5 h-3.5" />
+                            <span>Acertaron ({item.studentsWhoSucceeded.length})</span>
+                          </span>
                           {item.studentsWhoSucceeded.length === 0 ? (
-                            <p className="text-[11px] text-slate-500">Ningún alumno acertó este reactivo.</p>
+                            <p className="text-[11px] text-stone-400">Ninguno.</p>
                           ) : (
-                            <div className="space-y-1 max-h-36 overflow-y-auto pr-1">
+                            <div className="space-y-1 max-h-28 overflow-y-auto">
                               {item.studentsWhoSucceeded.map((st, sIdx) => (
-                                <div key={sIdx} className="text-[11px] bg-slate-900/80 px-2 py-1 rounded text-slate-300">
-                                  {st.name} <span className="text-slate-500 font-mono">({st.matricula})</span>
+                                <div key={sIdx} className="text-[11px] text-slate-700">
+                                  {st.name} <span className="text-stone-400 font-mono">({st.matricula})</span>
                                 </div>
                               ))}
                             </div>

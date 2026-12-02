@@ -1120,118 +1120,96 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
         </Suspense>
       ) : (
         <>
-      {/* Main Header & Real-time Indicator */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center space-x-3">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Monitor de Supervisión en Vivo
-            </h1>
-            <span className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>Firebase RTDB en Vivo</span>
+      {/* Compact Live Monitor Header & KPI Strip */}
+      <div className="bg-white rounded-2xl border border-stone-200 p-3.5 sm:p-4 shadow-xs space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center space-x-2.5">
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+              Monitor en Vivo
+            </h2>
+            <span className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+              <span>En línea</span>
             </span>
           </div>
-          <p className="text-slate-400 text-xs sm:text-sm mt-1">
-            Supervisa el avance de los alumnos y detecta cambios de pestaña al instante.
-          </p>
-        </div>
 
-        {/* Global Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2">
-          {studentList.length === 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            {studentList.length === 0 && (
+              <button
+                type="button"
+                onClick={handleSeedDemo}
+                className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-[#1E3A5F] bg-[#EEF3F8] hover:bg-[#E1E9F2] border border-[#1E3A5F]/20 transition-colors"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Cargar Demo</span>
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={handleSeedDemo}
-              className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 transition-colors"
+              onClick={() => handleExportExcel()}
+              className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs transition-all"
+              title="Descargar libro Excel completo (.xlsx) con notas y reactivos"
             >
-              <Sparkles className="w-4 h-4 text-indigo-400" />
-              <span>Cargar Alumnos Demo</span>
+              <FileSpreadsheet className="w-3.5 h-3.5 text-white" />
+              <span>Excel (.xlsx)</span>
             </button>
-          )}
 
-          <button
-            type="button"
-            onClick={() => handleExportExcel()}
-            className="flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-md shadow-emerald-600/30 border border-emerald-500/40 transition-all"
-            title="Descargar libro Excel completo (.xlsx) con notas y reactivos"
-          >
-            <FileSpreadsheet className="w-4 h-4 text-white" />
-            <span>Descargar Excel (.xlsx)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleExportCSV}
-            className="flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors"
-            title="Descargar versión ligera en CSV"
-          >
-            <Download className="w-3.5 h-3.5 text-slate-400" />
-            <span>CSV</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Metrics Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {/* Total Students */}
-        <div className="bg-slate-800/80 rounded-2xl border border-slate-700/80 p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Total Alumnos</span>
-            <Users className="w-4 h-4 text-indigo-400" />
+            <button
+              type="button"
+              onClick={handleExportCSV}
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-[#F6F3EB] hover:bg-[#EAE4D7] border border-stone-200 transition-colors"
+              title="Descargar versión ligera en CSV"
+            >
+              <Download className="w-3.5 h-3.5 text-slate-600" />
+              <span>CSV</span>
+            </button>
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white">
-            {totalStudents}
-          </div>
-          <p className="text-[11px] text-slate-400 mt-1">Registrados en la prueba</p>
         </div>
 
-        {/* In Progress */}
-        <div className="bg-slate-800/80 rounded-2xl border border-slate-700/80 p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">En Examen</span>
-            <Activity className="w-4 h-4 text-emerald-400 animate-pulse" />
+        {/* 5 Compact Live Metrics */}
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FAF8F4] border border-stone-200">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">Total</span>
+              <span className="text-lg font-black text-slate-900">{totalStudents}</span>
+            </div>
+            <Users className="w-4 h-4 text-[#1E3A5F]" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400">
-            {inProgressCount}
-          </div>
-          <p className="text-[11px] text-slate-400 mt-1">Respondiendo activamente</p>
-        </div>
 
-        {/* Completed Normally */}
-        <div className="bg-slate-800/80 rounded-2xl border border-slate-700/80 p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Completados</span>
-            <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">En Examen</span>
+              <span className="text-lg font-black text-emerald-700">{inProgressCount}</span>
+            </div>
+            <Activity className="w-4 h-4 text-emerald-600 animate-pulse" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-indigo-400">
-            {completedCount}
-          </div>
-          <p className="text-[11px] text-slate-400 mt-1">Entregados con éxito</p>
-        </div>
 
-        {/* Cheated / Expelled */}
-        <div className="bg-slate-800/80 rounded-2xl border border-slate-700/80 p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Sancionados</span>
-            <ShieldAlert className="w-4 h-4 text-rose-400" />
+          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#EEF3F8] border border-[#1E3A5F]/20">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#1E3A5F] block">Completados</span>
+              <span className="text-lg font-black text-[#1E3A5F]">{completedCount}</span>
+            </div>
+            <CheckCircle2 className="w-4 h-4 text-[#1E3A5F]" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-rose-400">
-            {cheatedCount}
-          </div>
-          <p className="text-[11px] text-slate-400 mt-1">Expulsados por 3 faltas</p>
-        </div>
 
-        {/* Group Average */}
-        <div className="col-span-2 sm:col-span-1 bg-slate-800/80 rounded-2xl border border-slate-700/80 p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Promedio</span>
-            <span className="text-xs font-mono font-bold text-pink-400">PTS</span>
+          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50 border border-rose-200">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-rose-700 block">Sancionados</span>
+              <span className="text-lg font-black text-rose-700">{cheatedCount}</span>
+            </div>
+            <ShieldAlert className="w-4 h-4 text-rose-600" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
-            {averageScore} <span className="text-sm text-slate-500 font-normal">/ {totalExamPoints}</span>
+
+          <div className="col-span-2 sm:col-span-1 flex items-center justify-between px-3 py-2 rounded-xl bg-[#FDF6E7] border border-[#EED9AE]">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#B47B1B] block">Promedio</span>
+              <span className="text-lg font-black text-[#1E3A5F]">
+                {averageScore} <span className="text-xs font-semibold text-stone-500">/ {totalExamPoints}</span>
+              </span>
+            </div>
+            <Award className="w-4 h-4 text-[#D49B38]" />
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Calificación promedio</p>
         </div>
       </div>
 
