@@ -92,7 +92,7 @@ export default function App() {
       <footer className="border-t border-stone-200/90 bg-white/80 backdrop-blur-sm py-6 px-4 text-xs text-stone-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2">
-            <span className="font-extrabold text-[#1E3A5F]">Química MrWHITE · Exámenes</span>
+            <span className="font-extrabold text-[#1E3A5F]">Exámenes con Mr White</span>
             <span>•</span>
             <span>Supervisión proctoring con <code className="text-[#1E3A5F] font-semibold">visibilitychange</code> + Generador QR</span>
           </div>

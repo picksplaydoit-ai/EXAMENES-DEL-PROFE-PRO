@@ -30,7 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div>
               <div className="flex items-center space-x-2.5">
                 <span className="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">
-                  Química <span className="text-[#1E3A5F]">MrWHITE</span>
+                  Exámenes con <span className="text-[#1E3A5F]">Mr White</span>
                 </span>
                 <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-[#FDF6E7] text-[#B47B1B] border border-[#EED9AE]">
                   <ShieldAlert className="w-3 h-3 mr-1 text-[#D49B38]" />

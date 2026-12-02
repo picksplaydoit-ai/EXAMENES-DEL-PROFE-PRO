@@ -44,6 +44,20 @@
   background-color: #F6F3EB;
 }
 
+/* Flatten dark-mode gradient cards (e.g. from-indigo-950/90, from-slate-800/90) into crisp white cards */
+.mrwhite-theme [class*="from-slate-8"],
+.mrwhite-theme [class*="from-slate-9"],
+.mrwhite-theme [class*="from-indigo-9"],
+.mrwhite-theme [class*="from-purple-9"],
+.mrwhite-theme [class*="from-emerald-9"],
+.mrwhite-theme [class*="from-amber-9"],
+.mrwhite-theme [class*="from-rose-9"] {
+  background-image: none !important;
+  background-color: #FFFFFF !important;
+  border-color: #E5E0D5 !important;
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05) !important;
+}
+
 .mrwhite-theme .hover\:bg-slate-800:hover,
 .mrwhite-theme .hover\:bg-slate-700:hover,
 .mrwhite-theme .hover\:bg-slate-900:hover {
@@ -82,31 +96,38 @@
   color: #475569;
 }
 
-/* Convert text-white on light cards to dark ink, preserving white text on colored/gradient buttons & badges */
+/* Convert text-white on light cards to dark ink, preserving white text ONLY on solid colored/gradient buttons & badges */
 .mrwhite-theme .text-white {
   color: #0F172A;
 }
 
-.mrwhite-theme [class*="bg-indigo-6"],
-.mrwhite-theme [class*="bg-indigo-5"],
-.mrwhite-theme [class*="bg-emerald-6"],
-.mrwhite-theme [class*="bg-rose-6"],
-.mrwhite-theme [class*="bg-amber-6"],
-.mrwhite-theme [class*="bg-purple-6"],
-.mrwhite-theme [class*="bg-pink-6"],
-.mrwhite-theme [class*="bg-teal-6"],
-.mrwhite-theme [class*="bg-[#1E3A5F]"],
-.mrwhite-theme [class*="bg-gradient-to-"]:not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-amber-9"]),
-.mrwhite-theme [class*="bg-indigo-6"] .text-white,
-.mrwhite-theme [class*="bg-indigo-5"] .text-white,
-.mrwhite-theme [class*="bg-emerald-6"] .text-white,
-.mrwhite-theme [class*="bg-rose-6"] .text-white,
-.mrwhite-theme [class*="bg-amber-6"] .text-white,
-.mrwhite-theme [class*="bg-purple-6"] .text-white,
-.mrwhite-theme [class*="bg-pink-6"] .text-white,
-.mrwhite-theme [class*="bg-teal-6"] .text-white,
-.mrwhite-theme [class*="bg-[#1E3A5F]"] .text-white,
-.mrwhite-theme [class*="bg-gradient-to-"]:not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-amber-9"]) .text-white {
+.mrwhite-theme :is(
+  [class*="bg-indigo-6"]:not([class*="/"]),
+  [class*="bg-indigo-5"]:not([class*="/"]),
+  [class*="bg-emerald-6"]:not([class*="/"]),
+  [class*="bg-rose-6"]:not([class*="/"]),
+  [class*="bg-amber-6"]:not([class*="/"]),
+  [class*="bg-purple-6"]:not([class*="/"]),
+  [class*="bg-pink-6"]:not([class*="/"]),
+  [class*="bg-teal-6"]:not([class*="/"]),
+  [class*="bg-[#1E3A5F]"]:not([class*="/"]),
+  [class*="bg-gradient-to-"]:not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-purple-9"]):not([class*="from-amber-9"])
+) {
+  color: #FFFFFF;
+}
+
+.mrwhite-theme :is(
+  [class*="bg-indigo-6"]:not([class*="/"]),
+  [class*="bg-indigo-5"]:not([class*="/"]),
+  [class*="bg-emerald-6"]:not([class*="/"]),
+  [class*="bg-rose-6"]:not([class*="/"]),
+  [class*="bg-amber-6"]:not([class*="/"]),
+  [class*="bg-purple-6"]:not([class*="/"]),
+  [class*="bg-pink-6"]:not([class*="/"]),
+  [class*="bg-teal-6"]:not([class*="/"]),
+  [class*="bg-[#1E3A5F]"]:not([class*="/"]),
+  [class*="bg-gradient-to-"]:not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-purple-9"]):not([class*="from-amber-9"])
+) .text-white {
   color: #FFFFFF !important;
 }
 
