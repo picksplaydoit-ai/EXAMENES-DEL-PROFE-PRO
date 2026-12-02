@@ -179,6 +179,7 @@ export function parsePlainTextExam(text: string): ParseResult {
     let formula = '';
     let explanationText = '';
     let explicitCorrectKey = '';
+    let explicitCorrectRaw = '';
     let referenceAnswerText = '';
     const rawOptions: { letter: string; text: string; isMarkedCorrect?: boolean }[] = [];
     const rawPairs: ColumnPair[] = [];
@@ -196,7 +197,7 @@ export function parsePlainTextExam(text: string): ParseResult {
           explicitType = 'verdadero_falso';
         } else if (val.includes('relacion') || val.includes('columna') || val.includes('match') || val.includes('pareja')) {
           explicitType = 'relacionar';
-        } else if (val.includes('abiert') || val.includes('desarroll') || val.includes('ensayo') || val.includes('open')) {
+        } else if (val.includes('abiert') || val.includes('desarroll') || val.includes('ensayo') || val.includes('open') || val.includes('numeric') || val.includes('numéric')) {
           explicitType = 'abierta';
         } else {
           explicitType = 'opcion_multiple';
@@ -231,7 +232,8 @@ export function parsePlainTextExam(text: string): ParseResult {
       // 5. Check for Correct Answer key
       const correctMatch = line.match(/^(?:CORRECTA|RESPUESTA(?:\s+CORRECTA)?|CLAVE|SOLUCION|SOLUCIÓN|OPCION\s+CORRECTA|R)\s*[:\=\-]\s*(.+)$/i);
       if (correctMatch) {
-        explicitCorrectKey = correctMatch[1].trim().toUpperCase();
+        explicitCorrectRaw = correctMatch[1].trim();
+        explicitCorrectKey = explicitCorrectRaw.toUpperCase();
         isCollectingQuestion = false;
         isCollectingExplanation = false;
         isCollectingReference = false;
@@ -340,8 +342,12 @@ export function parsePlainTextExam(text: string): ParseResult {
         finalType = 'verdadero_falso';
       } else if (rawPairs.length >= 2) {
         finalType = 'relacionar';
-      } else if (referenceAnswerText || (rawOptions.length === 0 && !explicitCorrectKey)) {
-        // If no options were found and no correct letter was given, treat as open-ended question
+      } else if (
+        referenceAnswerText ||
+        (rawOptions.length === 0 && !explicitCorrectKey) ||
+        (rawOptions.length === 0 && explicitCorrectKey && !/^[A-F]$/.test(explicitCorrectKey))
+      ) {
+        // If no options were found and no option letter was given (e.g. numeric or text answer), treat as open-ended question
         finalType = 'abierta';
       } else {
         finalType = 'opcion_multiple';
@@ -415,6 +421,7 @@ export function parsePlainTextExam(text: string): ParseResult {
     } else if (finalType === 'abierta') {
       const explanation = explanationText.trim() 
         || 'Se evalúa la claridad argumentativa, dominio conceptual y coherencia técnica en la respuesta.';
+      const resolvedRefAnswer = referenceAnswerText.trim() || explicitCorrectRaw.trim() || undefined;
 
       questions.push({
         id: `q_${Date.now()}_${index}_${Math.random().toString(36).substring(2, 7)}`,
@@ -423,7 +430,7 @@ export function parsePlainTextExam(text: string): ParseResult {
         question: questionText,
         imageUrl: imageUrl || undefined,
         formula: formula || undefined,
-        referenceAnswer: referenceAnswerText.trim() || undefined,
+        referenceAnswer: resolvedRefAnswer,
         explanation,
         points: 25
       });

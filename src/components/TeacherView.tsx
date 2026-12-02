@@ -42,6 +42,7 @@ import {
 import * as XLSX from 'xlsx';
 import { StudentExamState, Question, GlobalSessionState, SavedExam, CheatLog } from '../types';
 import { firebaseService, ExamDataPayload } from '../services/firebaseService';
+import { evaluateOpenAnswer } from '../services/openAnswerEvaluator';
 import { ExamLoaderModal } from './ExamLoaderModal';
 import { QRCodeModal } from './QRCodeModal';
 import { ExamStatisticsView } from './ExamStatisticsView';
@@ -257,9 +258,9 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
     }
 
     if (q.type === 'abierta') {
-      const hasSubstance = typeof studentAns === 'string' && studentAns.trim().length >= 10;
+      const isCorrect = evaluateOpenAnswer(studentAns, q);
       return {
-        status: hasSubstance ? 'correct' : 'incorrect',
+        status: isCorrect ? 'correct' : 'incorrect',
         studentAnswerText: typeof studentAns === 'string' ? studentAns : 'Respuesta abierta',
         correctAnswerText: q.referenceAnswer || 'Respuesta de desarrollo'
       };
@@ -1911,7 +1912,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
 
                     if (q.type === 'abierta') {
                       const text = typeof studentAns === 'string' ? studentAns : '';
-                      const isSubstantial = text.trim().length >= 10;
+                      const isSubstantial = evaluateOpenAnswer(studentAns, q);
 
                       return (
                         <div key={q.id} className="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 text-xs space-y-2">

@@ -26,6 +26,7 @@ import {
   PieChart
 } from 'lucide-react';
 import { Question, StudentExamState, QuestionType } from '../types';
+import { evaluateOpenAnswer } from '../services/openAnswerEvaluator';
 
 interface ExamStatisticsViewProps {
   examTitle: string;
@@ -100,8 +101,8 @@ export const ExamStatisticsView: React.FC<ExamStatisticsViewProps> = ({
     }
 
     if (q.type === 'abierta') {
-      const hasSubstance = typeof ans === 'string' && ans.trim().length >= 10;
-      return { isCorrect: hasSubstance, text: typeof ans === 'string' ? ans : 'Texto' };
+      const isCorrect = evaluateOpenAnswer(ans, q);
+      return { isCorrect, text: typeof ans === 'string' ? ans : 'Texto' };
     }
 
     return { isCorrect: false, text: String(ans) };

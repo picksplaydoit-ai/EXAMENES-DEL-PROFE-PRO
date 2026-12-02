@@ -73,6 +73,196 @@ export const CHEMISTRY_QUESTIONS: Question[] = [
 
 export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
   {
+    id: 'exam_extraordinario_analisis_alimentos',
+    title: 'Extraordinario Análisis de Alimentos',
+    description: '15 preguntas teóricas de opción múltiple (45 pts) + 3 ejercicios prácticos numéricos abiertos (60 pts). Total: 105 pts.',
+    questions: [
+      {
+        id: 'eaa_1',
+        type: 'opcion_multiple',
+        topic: 'Fundamentos de Análisis',
+        question: 'Tipo de análisis cuyo objetivo principal es identificar la presencia o ausencia de componentes, sustancias o grupos funcionales en una muestra alimentaria, sin determinar su cantidad exacta:',
+        options: ['Análisis cuantitativo', 'Análisis cualitativo', 'Gravimetría', 'Volumetría'],
+        correctAnswer: 1,
+        explanation: 'El análisis cualitativo determina qué sustancias están presentes en la muestra, sin cuantificar su proporción.',
+        points: 3
+      },
+      {
+        id: 'eaa_2',
+        type: 'opcion_multiple',
+        topic: 'Fundamentos de Análisis',
+        question: 'Tipo de análisis enfocado en determinar la concentración, proporción o cantidad exacta de un analito o nutriente presente en un alimento:',
+        options: ['Análisis cualitativo', 'Análisis cuantitativo', 'Butirómetro', 'pH'],
+        correctAnswer: 1,
+        explanation: 'El análisis cuantitativo mide con precisión la cantidad o concentración de los componentes presentes.',
+        points: 3
+      },
+      {
+        id: 'eaa_3',
+        type: 'opcion_multiple',
+        topic: 'Macromoléculas',
+        question: 'Macromoléculas formadas por cadenas de aminoácidos esenciales y no esenciales, fundamentales para la estructura, función enzimática y valor nutricional de los alimentos:',
+        options: ['Carbohidratos', 'Azúcares reductores', 'Proteínas', 'Acidez en bebidas'],
+        correctAnswer: 2,
+        explanation: 'Las proteínas son polímeros de aminoácidos unidos por enlaces peptídicos.',
+        points: 3
+      },
+      {
+        id: 'eaa_4',
+        type: 'opcion_multiple',
+        topic: 'Macromoléculas',
+        question: 'Biomoléculas compuestas principalmente por carbono, hidrógeno y oxígeno, que constituyen la principal fuente de energía en la dieta (incluyendo monosacáridos, disacáridos y polisacáridos):',
+        options: ['Proteínas', 'Carbohidratos', 'Métodos instrumentales', 'Gravimetría'],
+        correctAnswer: 1,
+        explanation: 'Los carbohidratos aportan energía inmediata y de reserva en la alimentación.',
+        points: 3
+      },
+      {
+        id: 'eaa_5',
+        type: 'opcion_multiple',
+        topic: 'Carbohidratos',
+        question: 'Monosacáridos y algunos disacáridos (como glucosa, fructosa, lactosa o maltosa) que poseen un grupo carbonilo libre capaz de reducir agentes oxidantes en medio alcalino:',
+        options: ['Proteínas', 'Carbohidratos', 'Azúcares reductores', 'pH'],
+        correctAnswer: 2,
+        explanation: 'Los azúcares reductores tienen un grupo aldehído o cetona libre capaz de ceder electrones a reactivos oxidantes.',
+        points: 3
+      },
+      {
+        id: 'eaa_6',
+        type: 'opcion_multiple',
+        topic: 'Proteínas',
+        question: 'Procedimiento clásico de referencia utilizado para determinar el contenido de nitrógeno total (y estimar el porcentaje de proteína cruda) mediante digestión con ácido sulfúrico, destilación y titulación:',
+        options: ['Método Sorensen', 'Método Kjeldahl', 'Butirómetro', 'Método de Fehling'],
+        correctAnswer: 1,
+        explanation: 'El método Kjeldahl convierte el nitrógeno orgánico en sulfato de amonio para cuantificar proteínas totales.',
+        points: 3
+      },
+      {
+        id: 'eaa_7',
+        type: 'opcion_multiple',
+        topic: 'Control de Calidad',
+        question: 'Parámetro fisicoquímico que mide la concentración total de ácidos orgánicos titulables presentes en jugos, refrescos, vinos o lácteos fermentados, influyendo en su sabor y conservación:',
+        options: ['pH', 'Acidez en bebidas', 'Azúcares reductores', 'Butirómetro'],
+        correctAnswer: 1,
+        explanation: 'La acidez titulable cuantifica el total de ácidos orgánicos presentes mediante neutralización con una base.',
+        points: 3
+      },
+      {
+        id: 'eaa_8',
+        type: 'opcion_multiple',
+        topic: 'Lípidos',
+        question: 'Instrumento de vidrio graduado especialmente diseñado para determinar el porcentaje de grasa (lípidos) en leche y productos lácteos mediante el método Gerber:',
+        options: ['pH', 'Método Kjeldahl', 'Butirómetro', 'Volumetría'],
+        correctAnswer: 2,
+        explanation: 'El butirómetro permite leer directamente el porcentaje de grasa separada por centrifugación en el método Gerber.',
+        points: 3
+      },
+      {
+        id: 'eaa_9',
+        type: 'opcion_multiple',
+        topic: 'Proteínas y Aminoácidos',
+        question: 'Técnica volumétrica (titulación con formol) que bloquea los grupos amino de los aminoácidos para permitir la cuantificación rápida de grupos carboxilo y estimar proteínas o aminoácidos libres:',
+        options: ['Método Kjeldahl', 'Método Sorensen', 'Gravimetría', 'Métodos instrumentales'],
+        correctAnswer: 1,
+        explanation: 'El método de Sorensen (titulación con formol) bloquea el grupo amino para titular el grupo carboxilo con NaOH.',
+        points: 3
+      },
+      {
+        id: 'eaa_10',
+        type: 'opcion_multiple',
+        topic: 'Fisicoquímica',
+        question: 'Escala logarítmica que expresa el grado de acidez o alcalinidad real (actividad de iones hidrógeno H⁺) de un alimento o solución acuosa:',
+        options: ['Acidez en bebidas', 'Volumetría', 'pH', 'Análisis cualitativo'],
+        correctAnswer: 2,
+        explanation: 'El pH se define como -log[H⁺] e indica la acidez activa del medio.',
+        points: 3
+      },
+      {
+        id: 'eaa_11',
+        type: 'opcion_multiple',
+        topic: 'Métodos Clásicos',
+        question: 'Técnica de análisis cuantitativo que consiste en medir con precisión el volumen de una solución patrón de concentración conocida necesario para reaccionar completamente con el analito (titulación):',
+        options: ['Gravimetría', 'Volumetría', 'Análisis cualitativo', 'Métodos instrumentales'],
+        correctAnswer: 1,
+        explanation: 'La volumetría determina la concentración de un analito midiendo el volumen gastado de titulante valorado.',
+        points: 3
+      },
+      {
+        id: 'eaa_12',
+        type: 'opcion_multiple',
+        topic: 'Métodos Clásicos',
+        question: 'Técnica clásica de análisis cuantitativo basada en la separación del analito (por precipitación, volatilización o secado) y la medición exacta de su masa en balanza analítica (ej. determinación de humedad o cenizas):',
+        options: ['Volumetría', 'Butirómetro', 'Gravimetría', 'Método Sorensen'],
+        correctAnswer: 2,
+        explanation: 'La gravimetría cuantifica el componente de interés a partir de la diferencia o medición directa de masa.',
+        points: 3
+      },
+      {
+        id: 'eaa_13',
+        type: 'opcion_multiple',
+        topic: 'Análisis Avanzado',
+        question: 'Conjunto de técnicas analíticas modernas que emplean equipos electrónicos u ópticos (como espectrofotometría, cromatografía HPLC/GC o potenciometría) para analizar componentes alimentarios con alta sensibilidad:',
+        options: ['Análisis cualitativo', 'Gravimetría', 'Volumetría', 'Métodos instrumentales'],
+        correctAnswer: 3,
+        explanation: 'Los métodos instrumentales utilizan señales físicas o fisicoquímicas medidas por instrumentos especializados.',
+        points: 3
+      },
+      {
+        id: 'eaa_14',
+        type: 'opcion_multiple',
+        topic: 'Carbohidratos',
+        question: 'Ensayo clásico basado en la reducción de iones cúpricos (Cu²⁺, color azul) a óxido cuproso (Cu₂O, precipitado rojo ladrillo) en medio alcalino caliente para identificar o cuantificar azúcares reductores:',
+        options: ['Método Kjeldahl', 'Método Sorensen', 'Método de Fehling', 'Gravimetría'],
+        correctAnswer: 2,
+        explanation: 'El reactivo de Fehling oxida al azúcar reductor formando un precipitado característico de óxido cuproso rojo ladrillo.',
+        points: 3
+      },
+      {
+        id: 'eaa_15',
+        type: 'opcion_multiple',
+        topic: 'Análisis Instrumental',
+        question: 'Gráfico y modelo matemático obtenido al medir la respuesta de un equipo o método frente a soluciones estándar de concentración conocida, utilizado para interpolar y calcular la concentración de una muestra problema:',
+        options: ['Butirómetro', 'Volumetría', 'Análisis cualitativo', 'Curva de calibración'],
+        correctAnswer: 3,
+        explanation: 'La curva de calibración relaciona la señal instrumental con concentraciones patrón conocidas mediante regresión.',
+        points: 3
+      },
+      {
+        id: 'eaa_16',
+        type: 'abierta',
+        topic: 'Titulación Ácido-Base 1:1',
+        question: 'Se titulan 25 mL de una solución de ácido clorhídrico (HCl) de concentración desconocida con hidróxido de sodio (NaOH) 2 N (relación estequiométrica 1:1), consumiéndose 50 mL de NaOH para alcanzar el punto de equivalencia. ¿Cuál es la normalidad (N) de la solución de HCl? (Escribe únicamente el número entero, sin unidades).',
+        formula: 'HCl + NaOH → NaCl + H₂O   |   N₁ · V₁ = N₂ · V₂',
+        referenceAnswer: '4',
+        explanation: 'Aplicando N₁·V₁ = N₂·V₂: N₁ = (2 N × 50 mL) / 25 mL = 4.',
+        points: 20
+      },
+      {
+        id: 'eaa_17',
+        type: 'abierta',
+        topic: 'Preparación de Soluciones con Pureza',
+        question: 'Se desea preparar 500 mL de una solución 2 M de hidróxido de sodio (NaOH, PM = 40 g/mol). Si en el laboratorio se dispone de NaOH sólido con una pureza del 80%, ¿cuántos gramos de este reactivo impuro se deben pesar? (Escribe únicamente el número entero, sin unidades).',
+        formula: 'm_puro = M · V(L) · PM   |   m_impuro = m_puro / (%pureza / 100)',
+        referenceAnswer: '50',
+        explanation: 'Se requieren 2 mol/L × 0.5 L × 40 g/mol = 40 g de NaOH puro. Al 80% de pureza: 40 / 0.80 = 50 g.',
+        points: 20
+      },
+      {
+        id: 'eaa_18',
+        type: 'abierta',
+        topic: 'Titulación 3:1 y Porcentaje de Acidez',
+        question: 'En el laboratorio de control de calidad se analiza una muestra de jugo de limón comercial para determinar su acidez titulable expresada como ácido cítrico (C₆H₈O₇, PM = 192 g/mol). Para ello, se pesan exactamente 16 g de jugo en un matraz Erlenmeyer, se diluyen con agua destilada libre de CO₂ y se agregan 3 gotas de fenolftaleína como indicador. Al titular con una solución valorada de NaOH 0.5 N desde la bureta hasta obtener un viraje rosa tenue persistente durante 30 segundos, se observa un gasto de 25 mL de NaOH. Con base en la ecuación balanceada, ¿cuál es el porcentaje de acidez de la muestra? (Escribe únicamente el número entero, sin unidades).',
+        formula: 'C₆H₈O₇ + 3 NaOH → Na₃C₆H₅O₇ + 3 H₂O',
+        referenceAnswer: '5',
+        explanation: 'Con relación 3:1, PEq = 192/3 = 64 g/eq (0.064 g/meq). % Acidez = [(25 mL × 0.5 N × 0.064) / 16 g] × 100 = (0.8 / 16) × 100 = 5%.',
+        points: 20
+      }
+    ],
+    durationMinutes: 45,
+    createdAt: Date.now() - 86400000 * 4,
+    updatedAt: Date.now() - 86400000 * 4
+  },
+  {
     id: 'exam_quimica_multi_reactivo',
     title: 'Examen Multi-Reactivo: Enlaces, V/F, Relacionar y Desarrollo',
     description: 'Evaluación integral combinada: Opción Múltiple, Verdadero/Falso, Relacionar Columnas y Pregunta Abierta.',

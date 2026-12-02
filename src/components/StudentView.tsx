@@ -27,6 +27,7 @@ import { Question, StudentExamState, CheatLog, StudentStatus, GlobalSessionState
 import { firebaseService, ExamDataPayload } from '../services/firebaseService';
 import { soundManager } from '../services/soundEffects';
 import { randomizeExamForStudent, RandomizedQuestion } from '../services/examRandomizer';
+import { evaluateOpenAnswer } from '../services/openAnswerEvaluator';
 import { StudentWaitingRoom } from './StudentWaitingRoom';
 import { QuestionCard } from './QuestionCard';
 import { RefreshCw } from 'lucide-react';
@@ -343,8 +344,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
         const pairScore = Math.round((q.points * rightPairs) / q.pairs.length);
         earnedPoints += pairScore;
       } else if (q.type === 'abierta') {
-        // Open-ended: gives provisional credit if answered with substance (> 10 chars)
-        if (typeof studentAns === 'string' && studentAns.trim().length >= 10) {
+        if (evaluateOpenAnswer(studentAns, q)) {
           earnedPoints += q.points;
         }
       }
@@ -1364,20 +1364,36 @@ export const StudentView: React.FC<StudentViewProps> = ({
                   )}
 
                   {/* Open-ended review */}
-                  {q.type === 'abierta' && (
-                    <div className="space-y-2 text-xs">
-                      <div className="p-3 bg-slate-900/70 rounded-xl border border-slate-800 text-slate-300">
-                        <span className="font-bold text-indigo-400 block mb-1">Tu respuesta escrita:</span>
-                        <p className="italic">{studentAnswer || 'Sin respuesta'}</p>
-                      </div>
-                      {q.referenceAnswer && (
-                        <div className="p-3 bg-emerald-950/20 rounded-xl border border-emerald-500/30 text-emerald-300">
-                          <span className="font-bold block mb-1">Respuesta modelo / Criterio:</span>
-                          <p>{q.referenceAnswer}</p>
+                  {q.type === 'abierta' && (() => {
+                    const isCorrect = evaluateOpenAnswer(studentAnswer, q);
+                    return (
+                      <div className="space-y-2 text-xs">
+                        <div className={`p-3 rounded-xl border ${
+                          isCorrect
+                            ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200'
+                            : studentAnswer
+                            ? 'bg-rose-500/10 border-rose-500/40 text-rose-200'
+                            : 'bg-slate-900/70 border-slate-800 text-slate-300'
+                        }`}>
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-bold text-indigo-300">Tu respuesta:</span>
+                            {studentAnswer && (
+                              <span className={`text-[11px] font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}`}>
+                                {isCorrect ? `✓ Correcta (+${q.points} pts)` : '✗ Incorrecta / Incompleta'}
+                              </span>
+                            )}
+                          </div>
+                          <p className="italic">{studentAnswer || 'Sin respuesta'}</p>
                         </div>
-                      )}
-                    </div>
-                  )}
+                        {q.referenceAnswer && (
+                          <div className="p-3 bg-emerald-950/20 rounded-xl border border-emerald-500/30 text-emerald-300">
+                            <span className="font-bold block mb-1">Respuesta modelo / Criterio:</span>
+                            <p>{q.referenceAnswer}</p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   {/* Pedagogical Explanation */}
                   <div className="bg-slate-900/80 rounded-2xl p-3.5 border border-slate-800 text-xs text-slate-300">

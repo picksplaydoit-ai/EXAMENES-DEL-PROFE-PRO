@@ -219,14 +219,14 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         <div className="mb-6 space-y-2">
           <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center">
             <AlignLeft className="w-3.5 h-3.5 mr-1.5 text-pink-400" />
-            <span>Tu respuesta desarrollada:</span>
+            <span>Tu respuesta (texto o valor numérico):</span>
           </label>
           <textarea
-            rows={5}
+            rows={4}
             disabled={disabled}
             value={currentAnswer || ''}
             onChange={(e) => onAnswerChange(question.id, e.target.value)}
-            placeholder="Escribe aquí tu respuesta argumentada con claridad técnica..."
+            placeholder="Escribe aquí tu respuesta argumentada o el resultado numérico (ej. 42, 3.14, 18 g/mol)..."
             className="w-full p-4 bg-slate-900/90 border border-slate-700 rounded-2xl text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all leading-relaxed"
           />
           <div className="flex justify-between text-[11px] text-slate-400">
