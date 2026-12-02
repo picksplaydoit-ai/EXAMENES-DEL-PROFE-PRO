@@ -967,8 +967,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Active Exam Metadata & Quick Switcher */}
           <div className="flex items-start space-x-4">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white shadow-lg shrink-0">
-              <BookOpen className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-2xl bg-[#1E3A5F] flex items-center justify-center text-white shadow-sm shrink-0">
+              <BookOpen className="w-5 h-5" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -1071,15 +1071,15 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
       </div>
 
       {/* Primary Navigation Tabs: Monitor en Vivo vs Estadísticas de Reactivos */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-950/70 p-2 rounded-2xl border border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-2 rounded-2xl border border-stone-200 shadow-xs">
         <div className="flex items-center space-x-2">
           <button
             type="button"
             onClick={() => setTeacherViewMode('proctor')}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center space-x-2 ${
               teacherViewMode === 'proctor'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                ? 'bg-[#1E3A5F] !text-white shadow-sm'
+                : 'text-stone-600 hover:text-slate-900 hover:bg-[#F6F3EB]'
             }`}
           >
             <Users className="w-4 h-4" />
@@ -1091,11 +1091,11 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
             onClick={() => setTeacherViewMode('statistics')}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center space-x-2 ${
               teacherViewMode === 'statistics'
-                ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md shadow-purple-600/30'
-                : 'text-purple-300 hover:text-white hover:bg-purple-500/10'
+                ? 'bg-[#1E3A5F] !text-white shadow-sm'
+                : 'text-stone-600 hover:text-slate-900 hover:bg-[#F6F3EB]'
             }`}
           >
-            <BarChart3 className="w-4 h-4 text-purple-400" />
+            <BarChart3 className="w-4 h-4" />
             <span>📊 Estadísticas y Dificultad de Reactivos ({activeQuestions.length} preguntas)</span>
           </button>
         </div>

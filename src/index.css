@@ -30,7 +30,10 @@
 .mrwhite-theme .bg-slate-950\/95,
 .mrwhite-theme .bg-slate-950\/90,
 .mrwhite-theme .bg-slate-950\/80,
-.mrwhite-theme .bg-slate-950\/60 {
+.mrwhite-theme .bg-slate-950\/70,
+.mrwhite-theme .bg-slate-950\/60,
+.mrwhite-theme .bg-slate-950\/50,
+.mrwhite-theme .bg-slate-950\/40 {
   background-color: #F7F4EC;
 }
 
@@ -108,30 +111,27 @@
 }
 
 .mrwhite-theme :is(
-  [class*="bg-indigo-6"]:not([class*="/"]),
-  [class*="bg-indigo-5"]:not([class*="/"]),
-  [class*="bg-emerald-6"]:not([class*="/"]),
-  [class*="bg-rose-6"]:not([class*="/"]),
-  [class*="bg-amber-6"]:not([class*="/"]),
-  [class*="bg-purple-6"]:not([class*="/"]),
-  [class*="bg-pink-6"]:not([class*="/"]),
-  [class*="bg-teal-6"]:not([class*="/"]),
-  [class*="bg-[#1E3A5F]"]:not([class*="/"]),
+  .bg-indigo-600,
+  .bg-indigo-500,
+  .bg-emerald-600,
+  .bg-rose-600,
+  .bg-amber-600,
+  .bg-purple-600,
+  .bg-pink-600,
+  .bg-teal-600,
+  .bg-\[\#1E3A5F\],
   [class*="bg-gradient-to-"]:not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-purple-9"]):not([class*="from-amber-9"])
-) {
-  color: #FFFFFF;
-}
-
+),
 .mrwhite-theme :is(
-  [class*="bg-indigo-6"]:not([class*="/"]),
-  [class*="bg-indigo-5"]:not([class*="/"]),
-  [class*="bg-emerald-6"]:not([class*="/"]),
-  [class*="bg-rose-6"]:not([class*="/"]),
-  [class*="bg-amber-6"]:not([class*="/"]),
-  [class*="bg-purple-6"]:not([class*="/"]),
-  [class*="bg-pink-6"]:not([class*="/"]),
-  [class*="bg-teal-6"]:not([class*="/"]),
-  [class*="bg-[#1E3A5F]"]:not([class*="/"]),
+  .bg-indigo-600,
+  .bg-indigo-500,
+  .bg-emerald-600,
+  .bg-rose-600,
+  .bg-amber-600,
+  .bg-purple-600,
+  .bg-pink-600,
+  .bg-teal-600,
+  .bg-\[\#1E3A5F\],
   [class*="bg-gradient-to-"]:not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-purple-9"]):not([class*="from-amber-9"])
 ) .text-white {
   color: #FFFFFF !important;
