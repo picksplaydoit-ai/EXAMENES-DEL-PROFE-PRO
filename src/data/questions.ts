@@ -252,7 +252,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         type: 'abierta',
         topic: 'Titulación 3:1 y Porcentaje de Acidez',
         question: 'En el laboratorio de control de calidad se analiza una muestra de jugo de limón comercial para determinar su acidez titulable expresada como ácido cítrico (C₆H₈O₇, PM = 192 g/mol). Para ello, se pesan exactamente 16 g de jugo en un matraz Erlenmeyer, se diluyen con agua destilada libre de CO₂ y se agregan 3 gotas de fenolftaleína como indicador. Al titular con una solución valorada de NaOH 0.5 N desde la bureta hasta obtener un viraje rosa tenue persistente durante 30 segundos, se observa un gasto de 25 mL de NaOH. Con base en la ecuación balanceada, ¿cuál es el porcentaje de acidez de la muestra? (Escribe únicamente el número entero, sin unidades).',
-        formula: 'C₆H₈O₇ + 3 NaOH → Na₃C₆H₅O₇ + 3 H₂O',
+        formula: 'C₆H₈O₇ + 3 NaOH → Na₃C₆H₅O₇ + 3 H₂O   |   % Acidez = [ (V_NaOH · N_NaOH · meq_ácido) / m_muestra ] × 100   (meq_ácido = PM / (n_eq · 1000))',
         referenceAnswer: '5',
         explanation: 'Con relación 3:1, PEq = 192/3 = 64 g/eq (0.064 g/meq). % Acidez = [(25 mL × 0.5 N × 0.064) / 16 g] × 100 = (0.8 / 16) × 100 = 5%.',
         points: 20
