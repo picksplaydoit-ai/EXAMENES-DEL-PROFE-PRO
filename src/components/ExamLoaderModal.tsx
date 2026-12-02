@@ -1496,14 +1496,33 @@ export const ExamLoaderModal: React.FC<ExamLoaderModalProps> = ({
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('create')}
-                  className="px-3.5 py-1.5 rounded-xl font-bold text-xs bg-indigo-600 hover:bg-indigo-500 text-white flex items-center space-x-1.5 transition-colors"
-                >
-                  <PlusCircle className="w-3.5 h-3.5" />
-                  <span>+ Crear Otro Examen</span>
-                </button>
+                <div className="flex items-center space-x-2">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const removed = await firebaseService.deduplicateSavedExams();
+                      setSavedExams(firebaseService.getSavedExams());
+                      setStatusMessage({
+                        text: removed > 0
+                          ? `✓ Se eliminaron ${removed} examen(es) duplicado(s) de la biblioteca y la nube.`
+                          : '✓ No se encontraron exámenes duplicados.',
+                        isError: false
+                      });
+                    }}
+                    className="px-3 py-1.5 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
+                    title="Conserva la versión más reciente de cada título repetido"
+                  >
+                    Limpiar Duplicados
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('create')}
+                    className="px-3.5 py-1.5 rounded-xl font-bold text-xs bg-indigo-600 hover:bg-indigo-500 text-white flex items-center space-x-1.5 transition-colors"
+                  >
+                    <PlusCircle className="w-3.5 h-3.5" />
+                    <span>+ Crear Otro Examen</span>
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-3">

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { 
   Users, 
   ShieldAlert, 
@@ -39,13 +39,13 @@ import {
   Minus,
   BarChart3
 } from 'lucide-react';
-import * as XLSX from 'xlsx';
 import { StudentExamState, Question, GlobalSessionState, SavedExam, CheatLog } from '../types';
 import { firebaseService, ExamDataPayload } from '../services/firebaseService';
 import { evaluateOpenAnswer } from '../services/openAnswerEvaluator';
-import { ExamLoaderModal } from './ExamLoaderModal';
-import { QRCodeModal } from './QRCodeModal';
-import { ExamStatisticsView } from './ExamStatisticsView';
+
+const ExamLoaderModal = lazy(() => import('./ExamLoaderModal').then((m) => ({ default: m.ExamLoaderModal })));
+const QRCodeModal = lazy(() => import('./QRCodeModal').then((m) => ({ default: m.QRCodeModal })));
+const ExamStatisticsView = lazy(() => import('./ExamStatisticsView').then((m) => ({ default: m.ExamStatisticsView })));
 
 interface TeacherViewProps {
   onOpenFirebaseConfig: () => void;
@@ -197,7 +197,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
   });
 
   // Helper to evaluate each question for a student (Palomita ✓ / Tache ✗ / Pendiente)
-  const evaluateStudentQuestion = (q: Question, studentAns: any): {
+  const evaluateStudentQuestion = (q: Question, studentAns: any, manualOverride?: boolean): {
     status: 'correct' | 'incorrect' | 'unanswered';
     studentAnswerText: string;
     correctAnswerText: string;
@@ -258,7 +258,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
     }
 
     if (q.type === 'abierta') {
-      const isCorrect = evaluateOpenAnswer(studentAns, q);
+      const isCorrect = evaluateOpenAnswer(studentAns, q, manualOverride);
       return {
         status: isCorrect ? 'correct' : 'incorrect',
         studentAnswerText: typeof studentAns === 'string' ? studentAns : 'Respuesta abierta',
@@ -273,12 +273,72 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
     };
   };
 
+  const handleToggleOpenGrade = async (student: StudentExamState, questionId: string, isApproved: boolean) => {
+    const updatedManual = {
+      ...(student.manualGrades || {}),
+      [questionId]: isApproved
+    };
+
+    let earnedPoints = 0;
+    const maxPts = activeQuestions.reduce((acc, q) => acc + (q.points || 0), 0) || student.maxScore || 100;
+
+    activeQuestions.forEach((q) => {
+      const ans = student.answers?.[q.id];
+      if (ans === undefined || ans === null) return;
+      if (q.type === 'opcion_multiple') {
+        if (ans === q.correctAnswer) earnedPoints += q.points;
+      } else if (q.type === 'verdadero_falso') {
+        const isMatch =
+          ans === q.correctAnswer ||
+          (ans === 0 && (q.correctAnswer === 0 || q.correctAnswer === true || q.correctAnswer === 'Verdadero')) ||
+          (ans === 1 && (q.correctAnswer === 1 || q.correctAnswer === false || q.correctAnswer === 'Falso'));
+        if (isMatch) earnedPoints += q.points;
+      } else if (q.type === 'relacionar' && q.pairs && q.pairs.length > 0) {
+        const matches: Record<string, string> = ans || {};
+        let rightPairs = 0;
+        q.pairs.forEach((p) => {
+          if (matches[p.id] === p.right) rightPairs++;
+        });
+        earnedPoints += Math.round((q.points * rightPairs) / q.pairs.length);
+      } else if (q.type === 'abierta') {
+        if (evaluateOpenAnswer(ans, q, updatedManual[q.id])) {
+          earnedPoints += q.points;
+        }
+      }
+    });
+
+    const percentage = maxPts > 0 ? Math.round((earnedPoints / maxPts) * 100) : 0;
+    const updatedStudent: StudentExamState = {
+      ...student,
+      manualGrades: updatedManual,
+      score: earnedPoints,
+      maxScore: maxPts,
+      percentage
+    };
+
+    setSelectedStudentForModal(updatedStudent);
+    await firebaseService.syncStudent(updatedStudent);
+    showNotification(
+      isApproved
+        ? `✓ Pregunta aprobada para ${student.fullName} (Nueva nota: ${percentage}%)`
+        : `✗ Pregunta rechazada para ${student.fullName} (Nueva nota: ${percentage}%)`
+    );
+  };
+
   const showNotification = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3500);
   };
 
   const handleQuickSwitchExam = async (examId: string) => {
+    if (!examId) return;
+    const activeStudentsCount = Object.values(students).filter((s) => s.status === 'in_progress').length;
+    if (activeStudentsCount > 0) {
+      const confirmed = window.confirm(
+        `⚠️ Hay ${activeStudentsCount} alumno(s) respondiendo el examen actual.\n\nSi cambias de examen ahora, se reiniciará la sala y se borrarán las respuestas en curso.\n\n¿Deseas continuar?`
+      );
+      if (!confirmed) return;
+    }
     const activated = await firebaseService.activateSavedExam(examId, true);
     if (activated) {
       setExamData({
@@ -340,7 +400,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
   };
 
   // Export to Excel (.xlsx) con 4 hojas: Resumen Calificaciones, Detalle de Respuestas, Auditoría Anti-Trampas y Datos del Examen
-  const handleExportExcel = (studentsOverride?: StudentExamState[] | unknown) => {
+  const handleExportExcel = async (studentsOverride?: StudentExamState[] | unknown) => {
+    const XLSX = await import('xlsx');
     const listToExport = (Array.isArray(studentsOverride) && studentsOverride.length > 0)
       ? studentsOverride
       : (studentList.length > 0 ? studentList : Object.values(students));
@@ -505,7 +566,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
       listToExport.forEach((st) => {
         const studentAns = st.answers ? st.answers[q.id] : undefined;
         if (studentAns !== undefined && studentAns !== null && studentAns !== '') {
-          const evalRes = evaluateStudentQuestion(q, studentAns);
+          const evalRes = evaluateStudentQuestion(q, studentAns, st.manualGrades?.[q.id]);
           if (evalRes.status === 'correct') correct++;
           else if (evalRes.status === 'incorrect') incorrect++;
         }
@@ -732,9 +793,9 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
       {/* ========================================================
           1. CONTROL DE SALA DE ESPERA KAHOOT & TEMPORIZADOR GLOBAL
           ======================================================== */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950/90 via-purple-950/90 to-slate-900/90 border-2 border-indigo-500/40 p-6 shadow-2xl backdrop-blur-xl">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-950/90 via-purple-950/90 to-slate-900/90 border-2 border-indigo-500/40 p-4 shadow-sm backdrop-blur-xl">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1">
             <div className="flex items-center space-x-2">
               <span className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider flex items-center space-x-1.5 ${
                 globalSession.status === 'active'
@@ -763,11 +824,11 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
               Control de Inicio & Temporizador Sincronizado
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
-              Los alumnos entran con su nombre y se forman en la sala de espera. Al presionar <strong>"Comenzar Examen para Todos"</strong>, todos los dispositivos inician la prueba con el temporizador al unísono.
+            <p className="text-xs text-slate-300 max-w-2xl hidden sm:block">
+              Los alumnos se forman en la sala de espera y al iniciar el examen todos los dispositivos arrancan al unísono.
             </p>
           </div>
 
@@ -902,8 +963,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
       </div>
 
       {/* EXAM CONTROL & QR COMMAND BAR */}
-      <div className="bg-gradient-to-br from-slate-800/90 via-slate-850 to-slate-900 rounded-3xl border border-slate-700/80 p-5 sm:p-6 shadow-2xl backdrop-blur-md">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="bg-gradient-to-br from-slate-800/90 via-slate-850 to-slate-900 rounded-2xl border border-slate-700/80 p-4 shadow-sm backdrop-blur-md">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Active Exam Metadata & Quick Switcher */}
           <div className="flex items-start space-x-4">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white shadow-lg shrink-0">
@@ -1048,13 +1109,15 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
 
       {/* Conditionally render Statistics View or Live Proctoring Board */}
       {teacherViewMode === 'statistics' ? (
-        <ExamStatisticsView
-          examTitle={examData.title}
-          questions={activeQuestions}
-          students={studentList}
-          onExportExcel={handleExportExcel}
-          onBackToProctor={() => setTeacherViewMode('proctor')}
-        />
+        <Suspense fallback={<div className="p-8 text-center text-sm text-stone-500">Cargando estadísticas...</div>}>
+          <ExamStatisticsView
+            examTitle={examData.title}
+            questions={activeQuestions}
+            students={studentList}
+            onExportExcel={handleExportExcel}
+            onBackToProctor={() => setTeacherViewMode('proctor')}
+          />
+        </Suspense>
       ) : (
         <>
       {/* Main Header & Real-time Indicator */}
@@ -1361,7 +1424,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
 
                 const evaluatedQuestions = activeQuestions.map((q, idx) => {
                   const studentAns = st.answers ? st.answers[q.id] : undefined;
-                  const evaluation = evaluateStudentQuestion(q, studentAns);
+                  const evaluation = evaluateStudentQuestion(q, studentAns, st.manualGrades?.[q.id]);
                   if (evaluation.status === 'correct') correctCount++;
                   else if (evaluation.status === 'incorrect') incorrectCount++;
                   else unansweredCount++;
@@ -1711,7 +1774,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                         <div className="flex flex-wrap items-center gap-1 max-w-xs">
                           {activeQuestions.slice(0, 15).map((q, idx) => {
                             const studentAns = st.answers ? st.answers[q.id] : undefined;
-                            const evaluation = evaluateStudentQuestion(q, studentAns);
+                            const evaluation = evaluateStudentQuestion(q, studentAns, st.manualGrades?.[q.id]);
                             const isCorrect = evaluation.status === 'correct';
                             const isIncorrect = evaluation.status === 'incorrect';
 
@@ -1912,17 +1975,23 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
 
                     if (q.type === 'abierta') {
                       const text = typeof studentAns === 'string' ? studentAns : '';
-                      const isSubstantial = evaluateOpenAnswer(studentAns, q);
+                      const isSubstantial = evaluateOpenAnswer(
+                        studentAns,
+                        q,
+                        selectedStudentForModal.manualGrades?.[q.id]
+                      );
 
                       return (
                         <div key={q.id} className="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 text-xs space-y-2">
-                          <div className="flex items-center justify-between">
+                          <div className="flex items-center justify-between gap-2">
                             <span className="font-bold text-white flex items-center space-x-1.5">
                               <AlignLeft className="w-3.5 h-3.5 text-purple-400" />
                               <span>{idx + 1}. {q.question}</span>
                             </span>
                             {hasAnswered ? (
-                              <span className="text-purple-400 font-bold shrink-0 ml-2">Respuesta Abierta (+{isSubstantial ? q.points : 0}pts)</span>
+                              <span className={`font-bold shrink-0 ml-2 ${isSubstantial ? 'text-emerald-400' : 'text-rose-400'}`}>
+                                {isSubstantial ? `✓ Correcta (+${q.points}pts)` : '✗ Incorrecta (0pts)'}
+                              </span>
                             ) : (
                               <span className="text-slate-500 italic shrink-0 ml-2">Sin responder</span>
                             )}
@@ -1931,7 +2000,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                           {hasAnswered && (
                             <div className="text-[11px] text-slate-300 space-y-1.5 pt-2 border-t border-slate-700/60 font-mono">
                               <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-700">
-                                <span className="text-[10px] text-slate-400 uppercase font-bold block mb-0.5">Texto del alumno:</span>
+                                <span className="text-[10px] text-slate-400 uppercase font-bold block mb-0.5">Respuesta del alumno:</span>
                                 <p className="text-slate-200">{text || '(Respuesta vacía)'}</p>
                               </div>
                               {(q.referenceAnswer || q.explanation) && (
@@ -1940,6 +2009,32 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                                   <p>{q.referenceAnswer || q.explanation}</p>
                                 </div>
                               )}
+                              <div className="flex items-center justify-end space-x-2 pt-1 font-sans">
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleOpenGrade(selectedStudentForModal, q.id, true)}
+                                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors flex items-center space-x-1 ${
+                                    isSubstantial
+                                      ? 'bg-emerald-600 text-white border-emerald-600'
+                                      : 'bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-50'
+                                  }`}
+                                >
+                                  <Check className="w-3 h-3" />
+                                  <span>Aprobar (+{q.points} pts)</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleOpenGrade(selectedStudentForModal, q.id, false)}
+                                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors flex items-center space-x-1 ${
+                                    !isSubstantial
+                                      ? 'bg-rose-600 text-white border-rose-600'
+                                      : 'bg-white text-rose-700 border-rose-300 hover:bg-rose-50'
+                                  }`}
+                                >
+                                  <X className="w-3 h-3" />
+                                  <span>Rechazar (0 pts)</span>
+                                </button>
+                              </div>
                             </div>
                           )}
                         </div>
@@ -2226,32 +2321,38 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
       )}
 
       {/* MODALS */}
-      <ExamLoaderModal
-        isOpen={isExamLoaderOpen}
-        initialTab={examLoaderTab}
-        onClose={() => setIsExamLoaderOpen(false)}
-        onExamLoaded={(title, questions, examId, durationMinutes) => {
-          const resolvedId = examId || `exam_${Date.now()}`;
-          setExamData({ examId: resolvedId, title, questions, updatedAt: Date.now() });
-          if (durationMinutes) {
-            setCustomDurationMinutes(durationMinutes);
-          }
-        }}
-      />
+      <Suspense fallback={null}>
+        {isExamLoaderOpen && (
+          <ExamLoaderModal
+            isOpen={isExamLoaderOpen}
+            initialTab={examLoaderTab}
+            onClose={() => setIsExamLoaderOpen(false)}
+            onExamLoaded={(title, questions, examId, durationMinutes) => {
+              const resolvedId = examId || `exam_${Date.now()}`;
+              setExamData({ examId: resolvedId, title, questions, updatedAt: Date.now() });
+              if (durationMinutes) {
+                setCustomDurationMinutes(durationMinutes);
+              }
+            }}
+          />
+        )}
 
-      <QRCodeModal
-        isOpen={isQrModalOpen}
-        onClose={() => setIsQrModalOpen(false)}
-        examTitle={examData.title}
-        examId={examData.examId}
-        globalSession={globalSession}
-        waitingStudentsCount={waitingStudents.length}
-        initialDurationMinutes={customDurationMinutes}
-        onStartExam={handleStartExamForEveryone}
-        onPauseExam={handleResetSessionToWaitingRoom}
-        onFinishExam={handleFinishExam}
-        onExportExcel={handleExportExcel}
-      />
+        {isQrModalOpen && (
+          <QRCodeModal
+            isOpen={isQrModalOpen}
+            onClose={() => setIsQrModalOpen(false)}
+            examTitle={examData.title}
+            examId={examData.examId}
+            globalSession={globalSession}
+            waitingStudentsCount={waitingStudents.length}
+            initialDurationMinutes={customDurationMinutes}
+            onStartExam={handleStartExamForEveryone}
+            onPauseExam={handleResetSessionToWaitingRoom}
+            onFinishExam={handleFinishExam}
+            onExportExcel={handleExportExcel}
+          />
+        )}
+      </Suspense>
 
       {/* CONFIRM CLEAR DATABASE MODAL */}
       {isClearConfirmOpen && (

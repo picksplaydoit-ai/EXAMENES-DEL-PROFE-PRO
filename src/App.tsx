@@ -3,14 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
-import { StudentView } from './components/StudentView';
-import { TeacherView } from './components/TeacherView';
-import { FirebaseModal } from './components/FirebaseModal';
-import { VercelDeployModal } from './components/VercelDeployModal';
 import { firebaseService } from './services/firebaseService';
-import { ShieldCheck, GraduationCap, Monitor, ExternalLink, HelpCircle, Sparkles } from 'lucide-react';
+import { ShieldCheck, ExternalLink, Loader2 } from 'lucide-react';
+
+const StudentView = lazy(() => import('./components/StudentView').then((m) => ({ default: m.StudentView })));
+const TeacherView = lazy(() => import('./components/TeacherView').then((m) => ({ default: m.TeacherView })));
+const FirebaseModal = lazy(() => import('./components/FirebaseModal').then((m) => ({ default: m.FirebaseModal })));
+const VercelDeployModal = lazy(() => import('./components/VercelDeployModal').then((m) => ({ default: m.VercelDeployModal })));
 
 export default function App() {
   const [currentRole, setCurrentRole] = useState<'student' | 'teacher'>('teacher');
@@ -75,17 +76,28 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1">
-        {currentRole === 'student' ? (
-          <StudentView 
-            isStudentOnly={isStudentOnly}
-            onSwitchToTeacher={isStudentOnly ? undefined : () => handleRoleChange('teacher')} 
-          />
-        ) : (
-          <TeacherView 
-            onOpenFirebaseConfig={() => setIsFirebaseModalOpen(true)}
-            isFirebaseConnected={isFirebaseConnected}
-          />
-        )}
+        <Suspense
+          fallback={
+            <div className="flex items-center justify-center min-h-[60vh]">
+              <div className="flex items-center space-x-3 px-5 py-3 rounded-2xl bg-white border border-stone-200 shadow-sm text-sm font-semibold text-[#1E3A5F]">
+                <Loader2 className="w-5 h-5 animate-spin" />
+                <span>Cargando módulo...</span>
+              </div>
+            </div>
+          }
+        >
+          {currentRole === 'student' ? (
+            <StudentView 
+              isStudentOnly={isStudentOnly}
+              onSwitchToTeacher={isStudentOnly ? undefined : () => handleRoleChange('teacher')} 
+            />
+          ) : (
+            <TeacherView 
+              onOpenFirebaseConfig={() => setIsFirebaseModalOpen(true)}
+              isFirebaseConnected={isFirebaseConnected}
+            />
+          )}
+        </Suspense>
       </main>
 
       {/* Bottom Footer */}
@@ -140,16 +152,22 @@ export default function App() {
       </footer>
 
       {/* Modals */}
-      <FirebaseModal
-        isOpen={isFirebaseModalOpen}
-        onClose={() => setIsFirebaseModalOpen(false)}
-        onConfigSaved={handleConfigSaved}
-      />
+      <Suspense fallback={null}>
+        {isFirebaseModalOpen && (
+          <FirebaseModal
+            isOpen={isFirebaseModalOpen}
+            onClose={() => setIsFirebaseModalOpen(false)}
+            onConfigSaved={handleConfigSaved}
+          />
+        )}
 
-      <VercelDeployModal
-        isOpen={isDeployModalOpen}
-        onClose={() => setIsDeployModalOpen(false)}
-      />
+        {isDeployModalOpen && (
+          <VercelDeployModal
+            isOpen={isDeployModalOpen}
+            onClose={() => setIsDeployModalOpen(false)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

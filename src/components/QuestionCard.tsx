@@ -213,28 +213,56 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       )}
 
       {/* ========================================================
-          TYPE 2: ABIERTA (DESARROLLO)
+          TYPE 2: ABIERTA (DESARROLLO O NUMÉRICA)
           ======================================================== */}
-      {question.type === 'abierta' && (
-        <div className="mb-6 space-y-2">
-          <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center">
-            <AlignLeft className="w-3.5 h-3.5 mr-1.5 text-pink-400" />
-            <span>Tu respuesta (texto o valor numérico):</span>
-          </label>
-          <textarea
-            rows={4}
-            disabled={disabled}
-            value={currentAnswer || ''}
-            onChange={(e) => onAnswerChange(question.id, e.target.value)}
-            placeholder="Escribe aquí tu respuesta argumentada o el resultado numérico (ej. 42, 3.14, 18 g/mol)..."
-            className="w-full p-4 bg-slate-900/90 border border-slate-700 rounded-2xl text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all leading-relaxed"
-          />
-          <div className="flex justify-between text-[11px] text-slate-400">
-            <span>Se evaluará de acuerdo a los criterios pedagógicos del tema.</span>
-            <span>{(currentAnswer || '').length} caracteres</span>
+      {question.type === 'abierta' && (() => {
+        const ref = (question.referenceAnswer || '').trim();
+        const isNumericExpected = /^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(ref);
+        return (
+          <div className="mb-6 space-y-2">
+            <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
+              <span className="flex items-center">
+                <AlignLeft className="w-3.5 h-3.5 mr-1.5 text-pink-400" />
+                <span>{isNumericExpected ? 'Tu resultado numérico:' : 'Tu respuesta (texto o valor numérico):'}</span>
+              </span>
+              {isNumericExpected && (
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EEF3F8] text-[#1E3A5F] border border-[#1E3A5F]/20 normal-case">
+                  Solo número (sin unidades)
+                </span>
+              )}
+            </label>
+            {isNumericExpected ? (
+              <input
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                disabled={disabled}
+                value={currentAnswer || ''}
+                onChange={(e) => onAnswerChange(question.id, e.target.value)}
+                placeholder="Ej. 4, 50, 3.14..."
+                className="w-full px-4 py-3.5 bg-slate-900/90 border border-slate-700 rounded-2xl text-white placeholder-slate-500 text-lg font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#1E3A5F] transition-all"
+              />
+            ) : (
+              <textarea
+                rows={4}
+                disabled={disabled}
+                value={currentAnswer || ''}
+                onChange={(e) => onAnswerChange(question.id, e.target.value)}
+                placeholder="Escribe aquí tu respuesta argumentada o el resultado numérico (ej. 42, 3.14, 18 g/mol)..."
+                className="w-full p-4 bg-slate-900/90 border border-slate-700 rounded-2xl text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all leading-relaxed"
+              />
+            )}
+            <div className="flex justify-between text-[11px] text-slate-400">
+              <span>
+                {isNumericExpected
+                  ? 'Ingresa únicamente el valor numérico correspondiente.'
+                  : 'Se evaluará de acuerdo a los criterios pedagógicos del tema.'}
+              </span>
+              <span>{(currentAnswer || '').length} caracteres</span>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* ========================================================
           TYPE 3: RELACIONAR COLUMNAS

@@ -818,6 +818,45 @@ class FirebaseDualService {
     await this.syncLibraryToFirestore();
   }
 
+  public async deduplicateSavedExams(): Promise<number> {
+    const beforeCount = this.savedExams.length;
+    const seenByTitle = new Map<string, SavedExam>();
+
+    // Keep the newest exam per normalized title (preserving order of first seen or latest updatedAt)
+    const sorted = [...this.savedExams].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    sorted.forEach((ex) => {
+      const key = (ex.title || '').trim().toLowerCase();
+      if (!seenByTitle.has(key)) {
+        seenByTitle.set(key, ex);
+      }
+    });
+
+    this.savedExams = Array.from(seenByTitle.values());
+    if (this.savedExams.length === 0) {
+      this.savedExams = [...PREDEFINED_SAVED_EXAMS];
+    }
+
+    const removed = Math.max(0, beforeCount - this.savedExams.length);
+    if (removed > 0) {
+      this.saveSavedExamsToStorage();
+      this.notifySavedExamsListeners();
+
+      if (this.broadcastChannel) {
+        try {
+          this.broadcastChannel.postMessage({
+            type: 'SAVED_EXAMS_UPDATE',
+            payload: this.savedExams
+          });
+        } catch {
+          // Ignore
+        }
+      }
+
+      await this.syncLibraryToFirestore();
+    }
+    return removed;
+  }
+
   private async syncLibraryToFirestore(): Promise<void> {
     if (!this.firestore) return;
     try {

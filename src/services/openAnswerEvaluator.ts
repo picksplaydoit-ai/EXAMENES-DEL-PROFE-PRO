@@ -69,7 +69,12 @@ function normalizeText(raw: string): string {
  *   gives provisional credit when the student wrote a substantive response (>= 10 chars)
  *   or matches the model answer.
  */
-export function evaluateOpenAnswer(studentAns: unknown, question: Question): boolean {
+export function evaluateOpenAnswer(
+  studentAns: unknown,
+  question: Question,
+  manualOverride?: boolean
+): boolean {
+  if (typeof manualOverride === 'boolean') return manualOverride;
   if (typeof studentAns !== 'string') return false;
   const studentTrimmed = studentAns.trim();
   if (!studentTrimmed) return false;

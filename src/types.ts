@@ -51,6 +51,7 @@ export interface StudentExamState {
   submittedAt?: number;
   currentQuestionIndex: number;
   answers: Record<string, any>; // questionId -> answer (number, string, or Record<string, string>)
+  manualGrades?: Record<string, boolean>; // questionId -> teacher manual override for open questions
   score: number;
   maxScore: number;
   percentage: number;
