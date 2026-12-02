@@ -1,1 +1,219 @@
 @import "tailwindcss";
+
+/* ============================================================================
+   QUÍMICA MrWHITE — LIGHT ACADEMIC THEME
+   Warm Ivory (#FAF8F4), Pure White Cards (#FFFFFF), Deep Navy (#1E3A5F),
+   Warm Gold (#D49B38) & Teal (#0F766E)
+   ============================================================================ */
+
+@layer base {
+  body {
+    background-color: #FAF8F4;
+    color: #0F172A;
+  }
+}
+
+/* Override dark-mode slate surfaces & text inside .mrwhite-theme */
+.mrwhite-theme .bg-slate-900,
+.mrwhite-theme .bg-slate-900\/95,
+.mrwhite-theme .bg-slate-900\/90,
+.mrwhite-theme .bg-slate-900\/85,
+.mrwhite-theme .bg-slate-900\/80,
+.mrwhite-theme .bg-slate-900\/70,
+.mrwhite-theme .bg-slate-900\/60,
+.mrwhite-theme .bg-slate-900\/50,
+.mrwhite-theme .bg-slate-900\/40 {
+  background-color: #FFFFFF;
+}
+
+.mrwhite-theme .bg-slate-950,
+.mrwhite-theme .bg-slate-950\/95,
+.mrwhite-theme .bg-slate-950\/90,
+.mrwhite-theme .bg-slate-950\/80,
+.mrwhite-theme .bg-slate-950\/60 {
+  background-color: #F7F4EC;
+}
+
+.mrwhite-theme .bg-slate-800,
+.mrwhite-theme .bg-slate-800\/90,
+.mrwhite-theme .bg-slate-800\/80,
+.mrwhite-theme .bg-slate-800\/70,
+.mrwhite-theme .bg-slate-800\/60,
+.mrwhite-theme .bg-slate-800\/50,
+.mrwhite-theme .bg-slate-800\/40 {
+  background-color: #F6F3EB;
+}
+
+.mrwhite-theme .hover\:bg-slate-800:hover,
+.mrwhite-theme .hover\:bg-slate-700:hover,
+.mrwhite-theme .hover\:bg-slate-900:hover {
+  background-color: #EDE8DC;
+}
+
+.mrwhite-theme .border-slate-800,
+.mrwhite-theme .border-slate-800\/80,
+.mrwhite-theme .border-slate-700,
+.mrwhite-theme .border-slate-700\/80,
+.mrwhite-theme .border-slate-700\/60,
+.mrwhite-theme .border-slate-600 {
+  border-color: #E5E0D5;
+}
+
+.mrwhite-theme .divide-slate-800 > :not(:last-child) {
+  border-color: #EAE5DA;
+}
+
+/* Crisp dark ink typography */
+.mrwhite-theme .text-slate-100,
+.mrwhite-theme .text-slate-200 {
+  color: #0F172A;
+}
+
+.mrwhite-theme .text-slate-300 {
+  color: #334155;
+}
+
+.mrwhite-theme .text-slate-400,
+.mrwhite-theme .text-slate-500 {
+  color: #64748B;
+}
+
+.mrwhite-theme .text-slate-600 {
+  color: #475569;
+}
+
+/* Convert text-white on light cards to dark ink, preserving white text on colored/gradient buttons & badges */
+.mrwhite-theme .text-white {
+  color: #0F172A;
+}
+
+.mrwhite-theme [class*="bg-indigo-6"],
+.mrwhite-theme [class*="bg-indigo-5"],
+.mrwhite-theme [class*="bg-emerald-6"],
+.mrwhite-theme [class*="bg-rose-6"],
+.mrwhite-theme [class*="bg-amber-6"],
+.mrwhite-theme [class*="bg-purple-6"],
+.mrwhite-theme [class*="bg-pink-6"],
+.mrwhite-theme [class*="bg-teal-6"],
+.mrwhite-theme [class*="bg-[#1E3A5F]"],
+.mrwhite-theme [class*="bg-gradient-to-"]:not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-amber-9"]),
+.mrwhite-theme [class*="bg-indigo-6"] .text-white,
+.mrwhite-theme [class*="bg-indigo-5"] .text-white,
+.mrwhite-theme [class*="bg-emerald-6"] .text-white,
+.mrwhite-theme [class*="bg-rose-6"] .text-white,
+.mrwhite-theme [class*="bg-amber-6"] .text-white,
+.mrwhite-theme [class*="bg-purple-6"] .text-white,
+.mrwhite-theme [class*="bg-pink-6"] .text-white,
+.mrwhite-theme [class*="bg-teal-6"] .text-white,
+.mrwhite-theme [class*="bg-[#1E3A5F]"] .text-white,
+.mrwhite-theme [class*="bg-gradient-to-"]:not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-amber-9"]) .text-white {
+  color: #FFFFFF !important;
+}
+
+/* Primary Navy Accent (#1E3A5F) matching Química MrWHITE */
+.mrwhite-theme .bg-indigo-600 {
+  background-color: #1E3A5F;
+}
+.mrwhite-theme .hover\:bg-indigo-500:hover,
+.mrwhite-theme .hover\:bg-indigo-700:hover {
+  background-color: #162D4A;
+}
+.mrwhite-theme .from-indigo-600 {
+  --tw-gradient-from: #1E3A5F;
+}
+.mrwhite-theme .to-indigo-500,
+.mrwhite-theme .to-purple-600 {
+  --tw-gradient-to: #274B7A;
+}
+
+.mrwhite-theme .text-indigo-400,
+.mrwhite-theme .text-indigo-300,
+.mrwhite-theme .text-indigo-200 {
+  color: #1E3A5F;
+}
+
+.mrwhite-theme .text-emerald-400,
+.mrwhite-theme .text-emerald-300,
+.mrwhite-theme .text-emerald-200 {
+  color: #047857;
+}
+
+.mrwhite-theme .text-amber-400,
+.mrwhite-theme .text-amber-300,
+.mrwhite-theme .text-amber-200 {
+  color: #B45309;
+}
+
+.mrwhite-theme .text-rose-400,
+.mrwhite-theme .text-rose-300,
+.mrwhite-theme .text-rose-200 {
+  color: #BE123C;
+}
+
+.mrwhite-theme .text-purple-400,
+.mrwhite-theme .text-purple-300 {
+  color: #6D28D9;
+}
+
+.mrwhite-theme .text-pink-400,
+.mrwhite-theme .text-pink-300 {
+  color: #BE185D;
+}
+
+/* Soft tinted status cards on light backgrounds */
+.mrwhite-theme .bg-indigo-500\/10,
+.mrwhite-theme .bg-indigo-500\/15,
+.mrwhite-theme .bg-indigo-500\/20,
+.mrwhite-theme .bg-indigo-600\/10,
+.mrwhite-theme .bg-indigo-600\/20,
+.mrwhite-theme .bg-indigo-950\/40 {
+  background-color: #EEF3F8;
+}
+
+.mrwhite-theme .bg-emerald-500\/10,
+.mrwhite-theme .bg-emerald-500\/15,
+.mrwhite-theme .bg-emerald-500\/20,
+.mrwhite-theme .bg-emerald-950\/20,
+.mrwhite-theme .bg-emerald-950\/30 {
+  background-color: #ECFDF5;
+}
+
+.mrwhite-theme .bg-amber-500\/10,
+.mrwhite-theme .bg-amber-500\/15,
+.mrwhite-theme .bg-amber-500\/20,
+.mrwhite-theme .bg-amber-950\/30 {
+  background-color: #FDF6E7;
+}
+
+.mrwhite-theme .bg-rose-500\/10,
+.mrwhite-theme .bg-rose-500\/15,
+.mrwhite-theme .bg-rose-500\/20,
+.mrwhite-theme .bg-rose-950\/30 {
+  background-color: #FFF1F2;
+}
+
+.mrwhite-theme .bg-purple-500\/10,
+.mrwhite-theme .bg-purple-500\/20,
+.mrwhite-theme .bg-pink-500\/10,
+.mrwhite-theme .bg-pink-500\/20 {
+  background-color: #F5F3FF;
+}
+
+/* Form inputs & selects */
+.mrwhite-theme input:not([type="checkbox"]):not([type="radio"]),
+.mrwhite-theme textarea,
+.mrwhite-theme select {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  border-color: #D6D0C4;
+}
+
+.mrwhite-theme input::placeholder,
+.mrwhite-theme textarea::placeholder {
+  color: #94A3B8;
+}
+
+/* Subtle card elevation like Química MrWHITE */
+.mrwhite-theme .rounded-3xl {
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.045);
+}

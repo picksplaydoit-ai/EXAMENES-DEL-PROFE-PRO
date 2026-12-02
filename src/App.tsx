@@ -62,7 +62,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col font-['Plus_Jakarta_Sans',sans-serif]">
+    <div className="mrwhite-theme min-h-screen bg-[#FAF8F4] text-slate-900 flex flex-col font-['Plus_Jakarta_Sans',sans-serif]">
       {/* Top Navigation */}
       <Navbar
         currentRole={currentRole}
@@ -89,17 +89,17 @@ export default function App() {
       </main>
 
       {/* Bottom Footer */}
-      <footer className="border-t border-slate-800 bg-slate-950/60 py-6 px-4 text-xs text-slate-500">
+      <footer className="border-t border-stone-200/90 bg-white/80 backdrop-blur-sm py-6 px-4 text-xs text-stone-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2">
-            <span className="font-bold text-slate-300">QuímicaQuiz Anti-Trampas</span>
+            <span className="font-extrabold text-[#1E3A5F]">Química MrWHITE · Exámenes</span>
             <span>•</span>
-            <span>Supervisión proctoring con <code className="text-indigo-400">visibilitychange</code> + Generador QR</span>
+            <span>Supervisión proctoring con <code className="text-[#1E3A5F] font-semibold">visibilitychange</code> + Generador QR</span>
           </div>
 
           {isStudentOnly ? (
-            <div className="flex items-center space-x-3 text-slate-400 text-xs">
-              <span className="flex items-center space-x-1.5 text-emerald-400 font-semibold">
+            <div className="flex items-center space-x-3 text-stone-600 text-xs">
+              <span className="flex items-center space-x-1.5 text-emerald-700 font-semibold">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Examen Supervisado en Tiempo Real</span>
               </span>
@@ -110,7 +110,7 @@ export default function App() {
                   setIsStudentOnly(false);
                   handleRoleChange('teacher');
                 }}
-                className="text-[11px] text-slate-600 hover:text-slate-400 transition-colors"
+                className="text-[11px] text-stone-400 hover:text-stone-700 transition-colors"
                 title="Acceso exclusivo para el docente"
               >
                 Acceso Docente
@@ -121,7 +121,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsDeployModalOpen(true)}
-                className="text-indigo-400 hover:text-indigo-300 transition-colors flex items-center space-x-1"
+                className="text-[#1E3A5F] hover:text-[#162C49] font-semibold transition-colors flex items-center space-x-1"
               >
                 <span>Descargar HTML Autónomo / Vercel</span>
                 <ExternalLink className="w-3 h-3" />
@@ -130,7 +130,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsFirebaseModalOpen(true)}
-                className="text-amber-400 hover:text-amber-300 transition-colors"
+                className="text-amber-700 hover:text-amber-800 font-semibold transition-colors"
               >
                 {isFirebaseConnected ? 'Firebase Conectado' : 'Configurar Firebase RTDB'}
               </button>

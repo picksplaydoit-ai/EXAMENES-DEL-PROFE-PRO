@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlaskConical, ShieldAlert, Monitor, GraduationCap, Database, UploadCloud, Download, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { FlaskConical, ShieldAlert, Monitor, GraduationCap, Database, UploadCloud, AlertTriangle } from 'lucide-react';
 
 interface NavbarProps {
   currentRole: 'student' | 'teacher';
@@ -19,26 +19,26 @@ export const Navbar: React.FC<NavbarProps> = ({
   isStudentOnly = false
 }) => {
   return (
-    <header className="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/90 shadow-[0_1px_6px_rgba(15,23,42,0.04)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand Logo & Title */}
+          {/* Brand Logo & Title (Química MrWHITE style) */}
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+            <div className="w-10 h-10 rounded-full bg-[#1E3A5F] flex items-center justify-center shadow-sm border-2 border-[#D49B38]/40">
               <FlaskConical className="w-5 h-5 text-white" />
             </div>
             <div>
-              <div className="flex items-center space-x-2">
-                <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white">
-                  Química<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400">Quiz</span>
+              <div className="flex items-center space-x-2.5">
+                <span className="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">
+                  Química <span className="text-[#1E3A5F]">MrWHITE</span>
                 </span>
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                  <ShieldAlert className="w-3 h-3 mr-1 text-emerald-400" />
-                  Anti-Trampas v2.4
+                <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-[#FDF6E7] text-[#B47B1B] border border-[#EED9AE]">
+                  <ShieldAlert className="w-3 h-3 mr-1 text-[#D49B38]" />
+                  Exámenes Pro
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 hidden sm:block">
-                Evaluaciones con supervisión en vivo por cambio de pestañas
+              <p className="text-[11px] text-stone-500 hidden sm:block">
+                Evaluaciones interactivas con supervisión en vivo y anti-trampas
               </p>
             </div>
           </div>
@@ -46,22 +46,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Navigation Controls */}
           <div className="flex items-center space-x-2 sm:space-x-3">
             {isStudentOnly ? (
-              /* When in student mode (e.g. from QR code), no teacher switcher or admin controls are visible */
-              <div className="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-bold shadow-sm">
-                <GraduationCap className="w-4 h-4 text-indigo-400" />
+              <div className="flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#1E3A5F]/10 border border-[#1E3A5F]/20 text-[#1E3A5F] text-xs font-bold shadow-xs">
+                <GraduationCap className="w-4 h-4 text-[#1E3A5F]" />
                 <span>Portal Alumno (Examen Oficial)</span>
               </div>
             ) : (
               <>
                 {/* Role Switcher Pill */}
-                <div className="bg-slate-800/90 p-1 rounded-xl border border-slate-700/60 flex items-center">
+                <div className="bg-[#F3EFE6] p-1 rounded-full border border-stone-200 flex items-center">
                   <button
                     type="button"
                     onClick={() => onRoleChange('student')}
-                    className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    className={`flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
                       currentRole === 'student'
-                        ? 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white shadow-md shadow-indigo-600/30'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'bg-[#1E3A5F] text-white shadow-sm'
+                        : 'text-stone-600 hover:text-slate-900'
                     }`}
                   >
                     <GraduationCap className="w-3.5 h-3.5" />
@@ -70,10 +69,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <button
                     type="button"
                     onClick={() => onRoleChange('teacher')}
-                    className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    className={`flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
                       currentRole === 'teacher'
-                        ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-600/30'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'bg-[#1E3A5F] text-white shadow-sm'
+                        : 'text-stone-600 hover:text-slate-900'
                     }`}
                   >
                     <Monitor className="w-3.5 h-3.5" />
@@ -85,23 +84,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={onOpenFirebaseConfig}
-                  title="Configuración de Firebase Realtime Database"
-                  className={`hidden md:flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                  title="Configuración de Firebase"
+                  className={`hidden md:flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                     isFirebaseConnected
-                      ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/20'
-                      : 'bg-amber-500/10 text-amber-300 border-amber-500/30 hover:bg-amber-500/20'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                      : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'
                   }`}
                 >
                   {isFirebaseConnected ? (
                     <>
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      <Database className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Firebase RTDB</span>
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                      <Database className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>Nube Activa</span>
                     </>
                   ) : (
                     <>
-                      <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Modo Local / Configurar</span>
+                      <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+                      <span>Modo Local</span>
                     </>
                   )}
                 </button>
@@ -110,12 +109,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={onOpenDeployModal}
-                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-600 transition-all shadow-sm"
+                  className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-stone-50 text-slate-700 border border-stone-200 hover:border-stone-300 transition-all shadow-xs"
                   title="Desplegar en Vercel y descargar código"
                 >
-                  <UploadCloud className="w-3.5 h-3.5 text-indigo-400" />
-                  <span className="hidden sm:inline">Desplegar en Vercel</span>
-                  <span className="sm:hidden">Vercel</span>
+                  <UploadCloud className="w-3.5 h-3.5 text-[#1E3A5F]" />
+                  <span className="hidden sm:inline">Vercel</span>
                 </button>
               </>
             )}
