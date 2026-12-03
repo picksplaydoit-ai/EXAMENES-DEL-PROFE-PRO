@@ -519,7 +519,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
     setCheatLogs(updatedLogs);
     setActiveWarningModal(newWarningNum);
 
-    if (newWarningNum >= 3) {
+    if (newWarningNum >= 2) {
       soundManager.playCriticalAlarm();
       setExamStatus('forced_submission_cheat');
       setExamSubmittedTime(Date.now());
@@ -838,7 +838,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
                       <strong>Detección de pestañas:</strong> Si sales de la pestaña o minimizas el navegador, se registrará una infracción.
                     </li>
                     <li>
-                      <strong className="text-rose-400">Límite de 3 faltas:</strong> A la 3ra falta el examen se enviará automáticamente.
+                      <strong className="text-rose-400">Límite de 2 faltas:</strong> A la 2da falta el examen se enviará automáticamente.
                     </li>
                   </ul>
                 </div>
@@ -951,7 +951,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
                 }`}
               >
                 <ShieldAlert className="w-4 h-4" />
-                <span>Faltas: {warningsCount} / 3</span>
+                <span>Faltas: {warningsCount} / 2</span>
               </div>
 
               {/* Synchronized Global Timer */}
@@ -1087,7 +1087,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
             </span>
 
             <h3 className="text-xl sm:text-2xl font-black text-white mt-1">
-              ADVERTENCIA #{activeWarningModal} DE 3
+              ADVERTENCIA #{activeWarningModal} DE 2
             </h3>
 
             <p className="text-slate-300 text-sm mt-3 leading-relaxed">
@@ -1101,7 +1101,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
               </div>
               <p className="font-mono text-slate-400">• Alumno: {fullName} ({matricula})</p>
               <p className="font-mono text-slate-400">• Evento: Salida de pestaña a las {new Date().toLocaleTimeString()}</p>
-              <p className="font-mono text-rose-400 font-semibold">• Faltas acumuladas: {activeWarningModal} de 3 permitidas.</p>
+              <p className="font-mono text-rose-400 font-semibold">• Faltas acumuladas: {activeWarningModal} de 2 permitidas.</p>
             </div>
 
             <button
@@ -1170,7 +1170,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
                     Examen Cancelado y Enviado Automáticamente
                   </h2>
                   <p className="text-sm text-slate-300 mt-1.5 leading-relaxed">
-                    Alcanzaste el límite de <strong>3 advertencias por cambio de pestaña</strong>. El sistema bloqueó la prueba y envió tus respuestas hasta la última falta registrada.
+                    Alcanzaste el límite de <strong>2 advertencias por cambio de pestaña</strong>. El sistema bloqueó la prueba y envió tus respuestas hasta la última falta registrada.
                   </p>
                 </div>
               </div>

@@ -174,7 +174,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
   const waitingStudents = studentList.filter((s) => s.status === 'waiting');
   const inProgressCount = studentList.filter((s) => s.status === 'in_progress').length;
   const completedCount = studentList.filter((s) => s.status === 'submitted').length;
-  const cheatedCount = studentList.filter((s) => s.status === 'forced_submission_cheat' || s.cheatWarningsCount >= 3).length;
+  const cheatedCount = studentList.filter((s) => s.status === 'forced_submission_cheat' || s.cheatWarningsCount >= 2).length;
   
   const averageScore = totalStudents > 0
     ? Math.round(studentList.reduce((acc, s) => acc + (s.score || 0), 0) / totalStudents)
@@ -1419,7 +1419,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                   <div
                     key={st.id}
                     className={`rounded-2xl border p-4 sm:p-5 transition-all shadow-lg ${
-                      st.cheatWarningsCount >= 3
+                      st.cheatWarningsCount >= 2
                         ? 'bg-rose-950/25 border-rose-500/60 ring-1 ring-rose-500/40'
                         : hasFaltas
                         ? 'bg-slate-850/90 border-amber-500/50'
@@ -1466,7 +1466,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                             ) : st.status === 'forced_submission_cheat' ? (
                               <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-600 text-white">
                                 <AlertOctagon className="w-3 h-3 mr-1" />
-                                Expulsado (3 faltas)
+                                Expulsado (2 faltas)
                               </span>
                             ) : (
                               <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
@@ -1493,19 +1493,14 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                               0 Faltas (Limpio)
                             </span>
                           ) : st.cheatWarningsCount === 1 ? (
-                            <span className="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse">
-                              <AlertTriangle className="w-3.5 h-3.5 mr-1 text-amber-400" />
-                              1 / 3 Falta
-                            </span>
-                          ) : st.cheatWarningsCount === 2 ? (
                             <span className="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-bold bg-orange-500/25 text-orange-300 border border-orange-500/50 animate-pulse">
                               <AlertTriangle className="w-3.5 h-3.5 mr-1 text-orange-400" />
-                              2 / 3 Faltas (En Riesgo)
+                              1 / 2 Falta (En Riesgo)
                             </span>
                           ) : (
                             <span className="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-black bg-rose-600 text-white shadow-md shadow-rose-600/40 animate-bounce">
                               <AlertOctagon className="w-3.5 h-3.5 mr-1 text-white" />
-                              3 FALTAS (BLOQUEADO)
+                              2 / 2 FALTAS (BLOQUEADO)
                             </span>
                           )}
                         </div>
@@ -1641,7 +1636,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                     <tr 
                       key={st.id} 
                       className={`hover:bg-slate-700/30 transition-colors ${
-                        st.cheatWarningsCount >= 3 ? 'bg-rose-950/15' : ''
+                        st.cheatWarningsCount >= 2 ? 'bg-rose-950/15' : ''
                       }`}
                     >
                       {/* Name & Matricula */}
@@ -1684,7 +1679,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                         ) : st.status === 'forced_submission_cheat' ? (
                           <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40 animate-pulse">
                             <ShieldAlert className="w-3.5 h-3.5 mr-1 text-rose-400" />
-                            Expulsado (3 faltas)
+                            Expulsado (2 faltas)
                           </span>
                         ) : (
                           <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">
@@ -1729,19 +1724,14 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                               0 Faltas (Limpio)
                             </span>
                           ) : st.cheatWarningsCount === 1 ? (
-                            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                              <AlertTriangle className="w-3 h-3 mr-1 text-amber-400" />
-                              1 / 3 Falta
-                            </span>
-                          ) : st.cheatWarningsCount === 2 ? (
                             <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-500/20 text-orange-300 border border-orange-500/40">
                               <AlertTriangle className="w-3 h-3 mr-1 text-orange-400" />
-                              2 / 3 Faltas (En Riesgo)
+                              1 / 2 Falta (En Riesgo)
                             </span>
                           ) : (
                             <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-black bg-rose-600 text-white shadow-md shadow-rose-600/30">
                               <AlertOctagon className="w-3 h-3 mr-1 text-white animate-bounce" />
-                              3 / 3 FALTAS (BLOQUEADO)
+                              2 / 2 FALTAS (BLOQUEADO)
                             </span>
                           )}
                         </div>
@@ -1878,7 +1868,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                 <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
                   <span className="text-xs text-slate-400 uppercase font-bold tracking-wider">Infracciones Registradas</span>
                   <div className={`text-2xl font-black mt-1 ${
-                    selectedStudentForModal.cheatWarningsCount >= 3 ? 'text-rose-400' : selectedStudentForModal.cheatWarningsCount > 0 ? 'text-amber-400' : 'text-emerald-400'
+                    selectedStudentForModal.cheatWarningsCount >= 2 ? 'text-rose-400' : selectedStudentForModal.cheatWarningsCount > 0 ? 'text-amber-400' : 'text-emerald-400'
                   }`}>
                     {selectedStudentForModal.cheatWarningsCount} / 3
                   </div>

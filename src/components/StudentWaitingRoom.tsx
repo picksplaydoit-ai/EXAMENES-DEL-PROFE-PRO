@@ -188,7 +188,7 @@ export const StudentWaitingRoom: React.FC<StudentWaitingRoomProps> = ({
         <div className="flex items-center space-x-2.5">
           <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0" />
           <span>
-            <strong>Recordatorio de Proctoring:</strong> Durante el examen está prohibido cambiar de pestaña o salir del navegador. A la 3ra advertencia se enviará automáticamente.
+            <strong>Recordatorio de Proctoring:</strong> Durante el examen está prohibido cambiar de pestaña o salir del navegador. A la 2da advertencia se enviará automáticamente.
           </span>
         </div>
         <button
