@@ -75,7 +75,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
   {
     id: 'exam_extraordinario_toxicologia_alimentos',
     title: 'Extraordinario de Toxicología de Alimentos',
-    description: 'Examen Extraordinario Integrado (30 pts): Opción Múltiple, Completa la Oración, Toxicidad Comparada y Cálculos Dosis-Respuesta.',
+    description: 'Examen Extraordinario Integrado (100 pts): Opción Múltiple (36), Completa la Oración (15), Toxicidad Comparada (18) y Cálculos Dosis-Respuesta (31).',
     questions: [
       // SECCIÓN I: OPCIÓN MÚLTIPLE (12 pts / 1 pt c/u)
       {
@@ -91,7 +91,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'Un xenobiótico es cualquier sustancia química ajena al metabolismo normal del organismo que ingresa por la dieta o el ambiente.',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_2',
@@ -106,7 +106,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 2,
         explanation: 'El metabolismo o biotransformación hepática convierte los xenobióticos liposolubles en metabolitos más polares (hidrosolubles).',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_3',
@@ -121,7 +121,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 0,
         explanation: 'La absorción es el paso del compuesto desde el lumen gastrointestinal hacia la circulación sanguínea o linfática.',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_4',
@@ -136,7 +136,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'El órgano diana es el sitio anatómico donde el tóxico ejerce su efecto adverso principal o se acumula preferentemente.',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_5',
@@ -151,7 +151,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 0,
         explanation: 'Los tóxicos causan daño celular o sistémico directo, mientras que los antinutrientes interfieren con la digestión o absorción de nutrientes.',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_6',
@@ -166,7 +166,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 0,
         explanation: 'La bioacumulación sucede en un organismo a lo largo de su vida; la biomagnificación incrementa la concentración entre niveles tróficos.',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_7',
@@ -181,7 +181,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'La tetrodotoxina es una potente neurotoxina termoestable que bloquea los canales de sodio dependientes de voltaje.',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_8',
@@ -196,7 +196,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 0,
         explanation: 'La ciguatoxina es producida por dinoflagelados (microalgas marinas) como Gambierdiscus toxicus.',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_9',
@@ -211,7 +211,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'Las aflatoxinas (Aspergillus flavus y A. parasiticus) son altamente hepatotóxicas y carcinogénicas.',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_10',
@@ -226,7 +226,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'La acrilamida se forma a altas temperaturas (> 120 °C) por reacción entre asparagina libre y azúcares reductores.',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_11',
@@ -241,7 +241,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'Los nitritos preservan el color curado y previenen el crecimiento de Clostridium botulinum y su toxina.',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_12',
@@ -256,7 +256,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'El exceso de nitritos con aminas secundarias a alta temperatura genera nitrosaminas, compuestos altamente carcinogénicos.',
-        points: 1
+        points: 3
       },
 
       // SECCIÓN II: COMPLETA LA ORACIÓN (5 pts)
@@ -264,7 +264,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         id: 'tox_13',
         type: 'relacionar',
         topic: 'Completa la Oración',
-        question: 'Relaciona cada enunciado con la palabra correcta del banco de respuestas para completar la oración (1 pt por cada pareja):',
+        question: 'Relaciona cada enunciado con la palabra correcta del banco de respuestas para completar la oración (3 pts por cada pareja):',
         pairs: [
           {
             id: 'tp_1',
@@ -293,7 +293,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
           }
         ],
         explanation: '1) Termolábil, 2) Excreción, 3) IDA, 4) Biomagnificación, 5) Termoestable.',
-        points: 5
+        points: 15
       },
 
       // SECCIÓN III-A: SELECCIÓN DEL ALIMENTO MÁS TÓXICO (2 pts / 1 pt c/u)
@@ -308,7 +308,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'Los cacahuates con moho contienen aflatoxinas (micotoxinas termoestables hepatotóxicas), mientras los frijoles cocidos ya perdieron sus antinutrientes termolábiles.',
-        points: 1
+        points: 3
       },
       {
         id: 'tox_15',
@@ -321,7 +321,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'La barracuda grande está en la cima de la cadena trófica y biomagnifica ciguatoxina termoestable proveniente de peces pequeños y microalgas.',
-        points: 1
+        points: 3
       },
 
       // SECCIÓN III-B: ORDENAMIENTO DE TOXICIDAD AGUDA (3 pts)
@@ -337,7 +337,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
           { id: 'ord_4', left: 'Tetrodotoxina (DL50 = 0.01 mg/kg)', right: '4 (Más tóxica)' }
         ],
         explanation: 'A menor DL50, mayor toxicidad aguda. Orden de menor a mayor toxicidad: Solanina (1) < Cafeína (2) < Aflatoxina B1 (3) < Tetrodotoxina (4).',
-        points: 3
+        points: 12
       },
 
       // SECCIÓN IV-A: INTERPRETACIÓN DOSIS-RESPUESTA E IDA (3 pts)
@@ -348,7 +348,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'En una prueba con animales: de 0 a 15 mg/kg ningún animal presentó efectos dañinos; a 30 mg/kg aparecieron síntomas leves en el hígado; y a 120 mg/kg murió el 50%. ¿Cuál es el valor numérico del NOAEL en mg/kg? (Solo número, sin unidades).',
         referenceAnswer: '15',
         explanation: 'El NOAEL (Nivel sin Efecto Adverso Observado) es la dosis máxima sin efectos dañinos: 15 mg/kg.',
-        points: 0.5
+        points: 2
       },
       {
         id: 'tox_18',
@@ -357,7 +357,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'Con los mismos datos (0 a 15 mg/kg sin efectos; 30 mg/kg primeros síntomas leves en hígado; 120 mg/kg murió el 50%), ¿cuál es el valor numérico del LOAEL en mg/kg? (Solo número, sin unidades).',
         referenceAnswer: '30',
         explanation: 'El LOAEL (Nivel Mínimo con Efecto Adverso Observado) es 30 mg/kg.',
-        points: 0.5
+        points: 2
       },
       {
         id: 'tox_19',
@@ -366,7 +366,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'Con los mismos datos (0 a 15 mg/kg sin efectos; 30 mg/kg síntomas leves; 120 mg/kg murió el 50% de los animales), ¿cuál es el valor numérico de la DL50 en mg/kg? (Solo número, sin unidades).',
         referenceAnswer: '120',
         explanation: 'La Dosis Letal Media (DL50) es la dosis que provoca la muerte del 50% de los animales evaluados: 120 mg/kg.',
-        points: 0.5
+        points: 2
       },
       {
         id: 'tox_20',
@@ -376,7 +376,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         formula: 'IDA = NOAEL / 100',
         referenceAnswer: '0.15',
         explanation: 'IDA = 15 / 100 = 0.15 mg/kg/día.',
-        points: 0.5
+        points: 2
       },
       {
         id: 'tox_21',
@@ -386,7 +386,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         formula: 'Consumo máximo (mg/día) = IDA × Peso (kg)',
         referenceAnswer: '7.5',
         explanation: '0.15 mg/kg/día × 50 kg = 7.5 mg/día.',
-        points: 1
+        points: 3
       },
 
       // SECCIÓN IV-B: CASOS DE CÁLCULO (5 pts / 2.5 pts c/u)
@@ -398,7 +398,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         formula: 'Tóxico ingerido (mg) = Concentración (mg/kg) × Cantidad consumida (kg)',
         referenceAnswer: '100',
         explanation: '400 mg/kg × 0.25 kg = 100 mg de solanina.',
-        points: 1
+        points: 4
       },
       {
         id: 'tox_23',
@@ -408,7 +408,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         formula: 'Dosis recibida (mg/kg) = Cantidad total ingerida (mg) / Peso (kg)',
         referenceAnswer: '1.66',
         explanation: '100 mg / 60 kg = 1.66 mg/kg (1.666... mg/kg).',
-        points: 1
+        points: 4
       },
       {
         id: 'tox_24',
@@ -423,7 +423,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 0,
         explanation: 'Al quedar entre el NOAEL (1 mg/kg) y el LOAEL (2 mg/kg), está en zona de precaución sin síntomas claros de intoxicación aguda.',
-        points: 0.5
+        points: 2
       },
       {
         id: 'tox_25',
@@ -433,7 +433,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         formula: 'Tóxico ingerido (mg) = Concentración (mg/kg) × Cantidad consumida (kg)',
         referenceAnswer: '1',
         explanation: '20 mg/kg × 0.05 kg = 1 mg de tetrodotoxina.',
-        points: 1
+        points: 4
       },
       {
         id: 'tox_26',
@@ -443,7 +443,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         formula: 'Dosis recibida (mg/kg) = Cantidad total ingerida (mg) / Peso (kg)',
         referenceAnswer: '0.0133',
         explanation: '1 mg / 75 kg = 0.0133 mg/kg.',
-        points: 1
+        points: 4
       },
       {
         id: 'tox_27',
@@ -458,7 +458,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 0,
         explanation: 'Su dosis recibida (0.0133 mg/kg) supera la DL50 (0.01 mg/kg), por lo que representa un riesgo mortal.',
-        points: 0.5
+        points: 2
       }
     ],
     durationMinutes: 60,
