@@ -73,6 +73,399 @@ export const CHEMISTRY_QUESTIONS: Question[] = [
 
 export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
   {
+    id: 'exam_extraordinario_toxicologia_alimentos',
+    title: 'Extraordinario de Toxicología de Alimentos',
+    description: 'Examen Extraordinario Integrado (30 pts): Opción Múltiple, Completa la Oración, Toxicidad Comparada y Cálculos Dosis-Respuesta.',
+    questions: [
+      // SECCIÓN I: OPCIÓN MÚLTIPLE (12 pts / 1 pt c/u)
+      {
+        id: 'tox_1',
+        type: 'opcion_multiple',
+        topic: 'Conceptos Básicos',
+        question: '¿Cómo se define correctamente el término xenobiótico dentro del estudio de los alimentos?',
+        options: [
+          'Nutriente esencial presente de forma natural en frutas y verduras frescas.',
+          'Sustancia química extraña al organismo que ingresa por dieta o ambiente.',
+          'Microorganismo benéfico empleado para fermentar productos lácteos.',
+          'Enzima digestiva producida por el páncreas para degradar las grasas.'
+        ],
+        correctAnswer: 1,
+        explanation: 'Un xenobiótico es cualquier sustancia química ajena al metabolismo normal del organismo que ingresa por la dieta o el ambiente.',
+        points: 1
+      },
+      {
+        id: 'tox_2',
+        type: 'opcion_multiple',
+        topic: 'Ruta ADME',
+        question: 'Durante el recorrido de un tóxico en el cuerpo (ruta ADME), ¿qué etapa corresponde al conjunto de reacciones enzimáticas en el hígado que modifican la sustancia para volverla más soluble en agua y facilitar su salida?',
+        options: [
+          'Absorción intestinal hacia los capilares sanguíneos.',
+          'Distribución plasmática hacia los tejidos periféricos.',
+          'Metabolismo o biotransformación química del compuesto.',
+          'Excreción definitiva a través de la orina o las heces.'
+        ],
+        correctAnswer: 2,
+        explanation: 'El metabolismo o biotransformación hepática convierte los xenobióticos liposolubles en metabolitos más polares (hidrosolubles).',
+        points: 1
+      },
+      {
+        id: 'tox_3',
+        type: 'opcion_multiple',
+        topic: 'Ruta ADME',
+        question: 'En la misma ruta ADME, ¿cómo se denomina la etapa en la que la sustancia tóxica atraviesa las paredes del intestino delgado para ingresar al torrente sanguíneo?',
+        options: [
+          'Absorción a través de la mucosa del tubo digestivo.',
+          'Distribución selectiva mediante proteínas de la sangre.',
+          'Metabolismo oxidativo realizado por enzimas hepáticas.',
+          'Excreción biliar hacia el contenido del intestino grueso.'
+        ],
+        correctAnswer: 0,
+        explanation: 'La absorción es el paso del compuesto desde el lumen gastrointestinal hacia la circulación sanguínea o linfática.',
+        points: 1
+      },
+      {
+        id: 'tox_4',
+        type: 'opcion_multiple',
+        topic: 'Toxicocinética',
+        question: 'En toxicología, ¿qué significa el concepto de órgano diana (u órgano blanco)?',
+        options: [
+          'El órgano digestivo por donde ingresa el alimento contaminado al cuerpo.',
+          'El tejido u órgano específico donde un tóxico se acumula y causa su daño principal.',
+          'La glándula encargada de producir enzimas para digerir los carbohidratos.',
+          'El órgano encargado exclusivamente de filtrar la sangre para formar orina.'
+        ],
+        correctAnswer: 1,
+        explanation: 'El órgano diana es el sitio anatómico donde el tóxico ejerce su efecto adverso principal o se acumula preferentemente.',
+        points: 1
+      },
+      {
+        id: 'tox_5',
+        type: 'opcion_multiple',
+        topic: 'Tóxicos vs Antinutrientes',
+        question: '¿Cuál es la diferencia fundamental entre un compuesto tóxico y un factor antinutricional (antinutriente)?',
+        options: [
+          'El tóxico daña células u órganos, mientras el antinutriente impide absorber nutrientes.',
+          'El tóxico solo tiene origen sintético, mientras el antinutriente es siempre natural.',
+          'El tóxico actúa de forma lenta, mientras el antinutriente causa la muerte inmediata.',
+          'El tóxico se elimina al hervir el alimento, mientras el antinutriente nunca se destruye.'
+        ],
+        correctAnswer: 0,
+        explanation: 'Los tóxicos causan daño celular o sistémico directo, mientras que los antinutrientes interfieren con la digestión o absorción de nutrientes.',
+        points: 1
+      },
+      {
+        id: 'tox_6',
+        type: 'opcion_multiple',
+        topic: 'Ecotoxicología',
+        question: '¿Qué diferencia existe entre bioacumulación y biomagnificación en un ecosistema acuático?',
+        options: [
+          'La bioacumulación ocurre dentro de un individuo en su vida; la biomagnificación aumenta al subir en la cadena alimentaria.',
+          'La bioacumulación solo ocurre en plantas terrestres; la biomagnificación sucede únicamente en aves marinas.',
+          'La bioacumulación destruye las toxinas con el tiempo; la biomagnificación las vuelve nutrientes esenciales.',
+          'La bioacumulación ocurre al cocinar el pescado; la biomagnificación sucede durante su congelación.'
+        ],
+        correctAnswer: 0,
+        explanation: 'La bioacumulación sucede en un organismo a lo largo de su vida; la biomagnificación incrementa la concentración entre niveles tróficos.',
+        points: 1
+      },
+      {
+        id: 'tox_7',
+        type: 'opcion_multiple',
+        topic: 'Toxinas Marinas',
+        question: '¿Cuál de las siguientes toxinas marinas se concentra en vísceras y piel del pez globo (fugu) y bloquea los canales de sodio provocando parálisis muscular?',
+        options: [
+          'Solanina producida por brotes verdes en tubérculos almacenados.',
+          'Tetrodotoxina acumulada en tejidos de peces tetraodóntidos.',
+          'Aflatoxina generada por mohos en granos almacenados con humedad.',
+          'Acrilamida formada al freír alimentos ricos en almidón y azúcares.'
+        ],
+        correctAnswer: 1,
+        explanation: 'La tetrodotoxina es una potente neurotoxina termoestable que bloquea los canales de sodio dependientes de voltaje.',
+        points: 1
+      },
+      {
+        id: 'tox_8',
+        type: 'opcion_multiple',
+        topic: 'Toxinas Marinas',
+        question: 'La ciguatoxina es una toxina marina termoestable que se biomagnifica en peces grandes de arrecife (como barracuda o mero) y tiene su origen en:',
+        options: [
+          'Microalgas marinas tóxicas consumidas por peces herbívoros pequeños.',
+          'Metales pesados vertidos al océano por industrias petroquímicas.',
+          'Bacterias que descomponen el pescado cuando pierde la cadena de frío.',
+          'Microplásticos degradados que flotan en zonas costeras tropicales.'
+        ],
+        correctAnswer: 0,
+        explanation: 'La ciguatoxina es producida por dinoflagelados (microalgas marinas) como Gambierdiscus toxicus.',
+        points: 1
+      },
+      {
+        id: 'tox_9',
+        type: 'opcion_multiple',
+        topic: 'Micotoxinas',
+        question: '¿Cuál de los siguientes ejemplos corresponde a una micotoxina producida por hongos en cereales y cacahuates mal almacenados cuyo órgano diana principal es el hígado?',
+        options: [
+          'Amigdalina presente en las semillas amargas de durazno y almendra.',
+          'Aflatoxina generada por especies de Aspergillus en ambientes húmedos.',
+          'Ciguatoxina acumulada en la carne de barracudas y meros tropicales.',
+          'Histamina formada en el atún fresco cuando se deja sin refrigerar.'
+        ],
+        correctAnswer: 1,
+        explanation: 'Las aflatoxinas (Aspergillus flavus y A. parasiticus) son altamente hepatotóxicas y carcinogénicas.',
+        points: 1
+      },
+      {
+        id: 'tox_10',
+        type: 'opcion_multiple',
+        topic: 'Tóxicos por Procesamiento',
+        question: 'Durante la fritura u horneado a más de 120 °C de papas o pan, ocurre la Reacción de Maillard, la cual origina un compuesto tóxico llamado:',
+        options: [
+          'Histamina derivada de la descomposición bacteriana de aminoácidos.',
+          'Acrilamida formada entre azúcares reductores y el aminoácido asparagina.',
+          'Tetrodotoxina concentrada en los tejidos internos de especies marinas.',
+          'Solanina sintetizada por la exposición prolongada de tubérculos a la luz.'
+        ],
+        correctAnswer: 1,
+        explanation: 'La acrilamida se forma a altas temperaturas (> 120 °C) por reacción entre asparagina libre y azúcares reductores.',
+        points: 1
+      },
+      {
+        id: 'tox_11',
+        type: 'opcion_multiple',
+        topic: 'Aditivos Alimentarios',
+        question: '¿Cuál es la función tecnológica principal de agregar nitritos de sodio durante la elaboración de embutidos como jamón y salchicha?',
+        options: [
+          'Endulzar la mezcla cárnica y aportar una textura crujiente al freírse.',
+          'Fijar el color rosado típico e inhibir a Clostridium botulinum.',
+          'Reducir el porcentaje de grasa saturada y aumentar el valor proteico.',
+          'Eliminar la humedad interna para evitar la refrigeración del producto.'
+        ],
+        correctAnswer: 1,
+        explanation: 'Los nitritos preservan el color curado y previenen el crecimiento de Clostridium botulinum y su toxina.',
+        points: 1
+      },
+      {
+        id: 'tox_12',
+        type: 'opcion_multiple',
+        topic: 'Aditivos Alimentarios',
+        question: '¿Qué riesgo toxicológico ocurre si se excede el límite de nitritos en embutidos y estos se someten a fritura con temperaturas muy altas?',
+        options: [
+          'Se transforman en vitaminas hidrosolubles que alteran el metabolismo.',
+          'Reaccionan con aminas secundarias formando nitrosaminas carcinogénicas.',
+          'Generan compuestos amargos que destruyen las proteínas del músculo.',
+          'Producen una fermentación ácida que hincha el empaque al vacío.'
+        ],
+        correctAnswer: 1,
+        explanation: 'El exceso de nitritos con aminas secundarias a alta temperatura genera nitrosaminas, compuestos altamente carcinogénicos.',
+        points: 1
+      },
+
+      // SECCIÓN II: COMPLETA LA ORACIÓN (5 pts)
+      {
+        id: 'tox_13',
+        type: 'relacionar',
+        topic: 'Completa la Oración',
+        question: 'Relaciona cada enunciado con la palabra correcta del banco de respuestas para completar la oración (1 pt por cada pareja):',
+        pairs: [
+          {
+            id: 'tp_1',
+            left: 'Los inhibidores de tripsina en frijoles crudos se destruyen al hervirlos; por ello son compuestos de tipo:',
+            right: 'Termolábil'
+          },
+          {
+            id: 'tp_2',
+            left: 'Etapa final de la ruta ADME donde se expulsan metabolitos tóxicos por orina o heces:',
+            right: 'Excreción'
+          },
+          {
+            id: 'tp_3',
+            left: 'Cantidad máxima de aditivo que se puede consumir diariamente toda la vida sin riesgo:',
+            right: 'IDA'
+          },
+          {
+            id: 'tp_4',
+            left: 'Fenómeno en que un depredador grande acumula altísimas concentraciones de mercurio o ciguatoxina:',
+            right: 'Biomagnificación'
+          },
+          {
+            id: 'tp_5',
+            left: 'La tetrodotoxina del pez globo no se destruye al hervir ni freír; es una toxina:',
+            right: 'Termoestable'
+          }
+        ],
+        explanation: '1) Termolábil, 2) Excreción, 3) IDA, 4) Biomagnificación, 5) Termoestable.',
+        points: 5
+      },
+
+      // SECCIÓN III-A: SELECCIÓN DEL ALIMENTO MÁS TÓXICO (2 pts / 1 pt c/u)
+      {
+        id: 'tox_14',
+        type: 'opcion_multiple',
+        topic: 'Comparación de Riesgo',
+        question: 'Pareja 1: Selecciona el alimento que representa un MAYOR riesgo toxicológico:',
+        options: [
+          'Frijoles bien cocidos y hervidos durante 45 minutos.',
+          'Cacahuates almacenados en bodega húmeda con manchas de moho verde.'
+        ],
+        correctAnswer: 1,
+        explanation: 'Los cacahuates con moho contienen aflatoxinas (micotoxinas termoestables hepatotóxicas), mientras los frijoles cocidos ya perdieron sus antinutrientes termolábiles.',
+        points: 1
+      },
+      {
+        id: 'tox_15',
+        type: 'opcion_multiple',
+        topic: 'Comparación de Riesgo',
+        question: 'Pareja 2: Selecciona el alimento que representa un MAYOR riesgo toxicológico:',
+        options: [
+          'Filete de pez pequeño herbívoro capturado en aguas limpias.',
+          'Filete de barracuda grande capturada en arrecife tropical.'
+        ],
+        correctAnswer: 1,
+        explanation: 'La barracuda grande está en la cima de la cadena trófica y biomagnifica ciguatoxina termoestable proveniente de peces pequeños y microalgas.',
+        points: 1
+      },
+
+      // SECCIÓN III-B: ORDENAMIENTO DE TOXICIDAD AGUDA (3 pts)
+      {
+        id: 'tox_16',
+        type: 'relacionar',
+        topic: 'Ordenamiento por DL50',
+        question: 'Ordena las siguientes sustancias de menor a mayor toxicidad aguda según su DL50 oral (1 = MENOS tóxica, 4 = MÁS tóxica):',
+        pairs: [
+          { id: 'ord_1', left: 'Solanina (DL50 = 590 mg/kg)', right: '1 (Menos tóxica)' },
+          { id: 'ord_2', left: 'Cafeína (DL50 = 192 mg/kg)', right: '2' },
+          { id: 'ord_3', left: 'Aflatoxina B1 (DL50 = 0.5 mg/kg)', right: '3' },
+          { id: 'ord_4', left: 'Tetrodotoxina (DL50 = 0.01 mg/kg)', right: '4 (Más tóxica)' }
+        ],
+        explanation: 'A menor DL50, mayor toxicidad aguda. Orden de menor a mayor toxicidad: Solanina (1) < Cafeína (2) < Aflatoxina B1 (3) < Tetrodotoxina (4).',
+        points: 3
+      },
+
+      // SECCIÓN IV-A: INTERPRETACIÓN DOSIS-RESPUESTA E IDA (3 pts)
+      {
+        id: 'tox_17',
+        type: 'abierta',
+        topic: 'Dosis-Respuesta (NOAEL)',
+        question: 'En una prueba con animales: de 0 a 15 mg/kg ningún animal presentó efectos dañinos; a 30 mg/kg aparecieron síntomas leves en el hígado; y a 120 mg/kg murió el 50%. ¿Cuál es el valor numérico del NOAEL en mg/kg? (Solo número, sin unidades).',
+        referenceAnswer: '15',
+        explanation: 'El NOAEL (Nivel sin Efecto Adverso Observado) es la dosis máxima sin efectos dañinos: 15 mg/kg.',
+        points: 0.5
+      },
+      {
+        id: 'tox_18',
+        type: 'abierta',
+        topic: 'Dosis-Respuesta (LOAEL)',
+        question: 'Con los mismos datos (0 a 15 mg/kg sin efectos; 30 mg/kg primeros síntomas leves en hígado; 120 mg/kg murió el 50%), ¿cuál es el valor numérico del LOAEL en mg/kg? (Solo número, sin unidades).',
+        referenceAnswer: '30',
+        explanation: 'El LOAEL (Nivel Mínimo con Efecto Adverso Observado) es 30 mg/kg.',
+        points: 0.5
+      },
+      {
+        id: 'tox_19',
+        type: 'abierta',
+        topic: 'Dosis-Respuesta (DL50)',
+        question: 'Con los mismos datos (0 a 15 mg/kg sin efectos; 30 mg/kg síntomas leves; 120 mg/kg murió el 50% de los animales), ¿cuál es el valor numérico de la DL50 en mg/kg? (Solo número, sin unidades).',
+        referenceAnswer: '120',
+        explanation: 'La Dosis Letal Media (DL50) es la dosis que provoca la muerte del 50% de los animales evaluados: 120 mg/kg.',
+        points: 0.5
+      },
+      {
+        id: 'tox_20',
+        type: 'abierta',
+        topic: 'Cálculo de IDA',
+        question: 'Con base en el NOAEL anterior (15 mg/kg), calcula la Ingesta Diaria Admisible (IDA) en mg/kg/día. (Solo número, sin unidades).',
+        formula: 'IDA = NOAEL / 100',
+        referenceAnswer: '0.15',
+        explanation: 'IDA = 15 / 100 = 0.15 mg/kg/día.',
+        points: 0.5
+      },
+      {
+        id: 'tox_21',
+        type: 'abierta',
+        topic: 'Cálculo de Exposición',
+        question: 'Usando la IDA calculada (0.15 mg/kg/día), ¿cuántos miligramos máximos al día puede consumir una persona de 50 kg sin rebasar su IDA? (Solo número, sin unidades).',
+        formula: 'Consumo máximo (mg/día) = IDA × Peso (kg)',
+        referenceAnswer: '7.5',
+        explanation: '0.15 mg/kg/día × 50 kg = 7.5 mg/día.',
+        points: 1
+      },
+
+      // SECCIÓN IV-B: CASOS DE CÁLCULO (5 pts / 2.5 pts c/u)
+      {
+        id: 'tox_22',
+        type: 'abierta',
+        topic: 'Caso 1: Solanina',
+        question: 'Caso 1 (Papas verdes): Un estudiante de 60 kg come 250 g (0.25 kg) de papas con 400 mg/kg de solanina. ¿Cuántos miligramos totales de solanina ingirió? (Solo número, sin unidades).',
+        formula: 'Tóxico ingerido (mg) = Concentración (mg/kg) × Cantidad consumida (kg)',
+        referenceAnswer: '100',
+        explanation: '400 mg/kg × 0.25 kg = 100 mg de solanina.',
+        points: 1
+      },
+      {
+        id: 'tox_23',
+        type: 'abierta',
+        topic: 'Caso 1: Solanina',
+        question: 'Caso 1 (continuación): Si el estudiante pesa 60 kg e ingirió 100 mg de solanina, ¿cuál fue la dosis recibida por kilogramo de peso corporal en mg/kg? (Solo número, truncado/redondeado a 2 decimales, ej. 1.66).',
+        formula: 'Dosis recibida (mg/kg) = Cantidad total ingerida (mg) / Peso (kg)',
+        referenceAnswer: '1.66',
+        explanation: '100 mg / 60 kg = 1.66 mg/kg (1.666... mg/kg).',
+        points: 1
+      },
+      {
+        id: 'tox_24',
+        type: 'opcion_multiple',
+        topic: 'Caso 1: Solanina',
+        question: 'Caso 1 (evaluación): Sabiendo que para solanina NOAEL = 1 mg/kg y LOAEL = 2 mg/kg, y su dosis fue ~1.66 mg/kg, ¿presentará síntomas claros de intoxicación aguda?',
+        options: [
+          'No presentará síntomas claros, porque su dosis (1.66 mg/kg) es menor que el LOAEL (2 mg/kg), aunque superó el NOAEL.',
+          'Sí presentará intoxicación aguda grave, porque superó el NOAEL (1 mg/kg).',
+          'No hay ningún riesgo ni precaución, porque está por debajo del NOAEL.',
+          'Sufrirá muerte inmediata por superar la dosis letal.'
+        ],
+        correctAnswer: 0,
+        explanation: 'Al quedar entre el NOAEL (1 mg/kg) y el LOAEL (2 mg/kg), está en zona de precaución sin síntomas claros de intoxicación aguda.',
+        points: 0.5
+      },
+      {
+        id: 'tox_25',
+        type: 'abierta',
+        topic: 'Caso 2: Pez Globo',
+        question: 'Caso 2 (Pez globo): Un turista de 75 kg consume 50 g (0.05 kg) de pez globo con 20 mg/kg de tetrodotoxina. ¿Cuántos miligramos totales de tetrodotoxina ingirió? (Solo número, sin unidades).',
+        formula: 'Tóxico ingerido (mg) = Concentración (mg/kg) × Cantidad consumida (kg)',
+        referenceAnswer: '1',
+        explanation: '20 mg/kg × 0.05 kg = 1 mg de tetrodotoxina.',
+        points: 1
+      },
+      {
+        id: 'tox_26',
+        type: 'abierta',
+        topic: 'Caso 2: Pez Globo',
+        question: 'Caso 2 (continuación): Si el turista pesa 75 kg e ingirió 1 mg de tetrodotoxina, ¿qué dosis recibió por kilogramo de peso en mg/kg? (Solo número con 4 decimales, sin unidades).',
+        formula: 'Dosis recibida (mg/kg) = Cantidad total ingerida (mg) / Peso (kg)',
+        referenceAnswer: '0.0133',
+        explanation: '1 mg / 75 kg = 0.0133 mg/kg.',
+        points: 1
+      },
+      {
+        id: 'tox_27',
+        type: 'opcion_multiple',
+        topic: 'Caso 2: Pez Globo',
+        question: 'Caso 2 (evaluación): Considerando que la DL50 de la tetrodotoxina es 0.01 mg/kg y recibió 0.0133 mg/kg, ¿su vida corre peligro mortal?',
+        options: [
+          'Sí corre peligro mortal, porque su dosis (0.0133 mg/kg) supera el valor de la DL50 (0.01 mg/kg).',
+          'No corre peligro, porque 1 mg es una cantidad muy pequeña.',
+          'Solo presentará síntomas leves porque la tetrodotoxina se destruye en el estómago.',
+          'No corre peligro porque su peso de 75 kg lo protege completamente.'
+        ],
+        correctAnswer: 0,
+        explanation: 'Su dosis recibida (0.0133 mg/kg) supera la DL50 (0.01 mg/kg), por lo que representa un riesgo mortal.',
+        points: 0.5
+      }
+    ],
+    durationMinutes: 60,
+    createdAt: Date.now(),
+    updatedAt: Date.now()
+  },
+  {
     id: 'exam_extraordinario_analisis_alimentos',
     title: 'Extraordinario Análisis de Alimentos',
     description: '15 preguntas teóricas de opción múltiple (45 pts) + 3 ejercicios prácticos numéricos abiertos (60 pts). Total: 105 pts.',
