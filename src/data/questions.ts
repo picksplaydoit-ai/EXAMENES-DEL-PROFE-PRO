@@ -73,6 +73,206 @@ export const CHEMISTRY_QUESTIONS: Question[] = [
 
 export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
   {
+    id: 'exam_normatividad_aguas',
+    title: 'Extraordinario de Normatividad de Aguas',
+    description: 'Evaluación integral (100 pts): 16 preguntas teóricas de normatividad y calidad del agua (61 pts) + 3 ejercicios de balance hídrico NOM-011-CONAGUA-2015 (39 pts).',
+    questions: [
+      {
+        id: 'agua_1',
+        type: 'opcion_multiple',
+        topic: 'Normatividad SEMARNAT',
+        question: 'Norma Oficial Mexicana que establece los límites permisibles de contaminantes en las descargas de aguas residuales en aguas y bienes nacionales (ríos, lagos, embalses y zonas marinas):',
+        options: ['NOM-002-SEMARNAT', 'NOM-001-SEMARNAT', 'NOM-003-SEMARNAT', 'NOM-127-SSA1'],
+        correctAnswer: 1,
+        explanation: 'La NOM-001-SEMARNAT regula las descargas de aguas residuales en cuerpos receptores propiedad de la Nación.',
+        points: 4
+      },
+      {
+        id: 'agua_2',
+        type: 'opcion_multiple',
+        topic: 'Agua Potable',
+        question: 'Norma Oficial Mexicana que establece los límites permisibles de calidad y tratamientos que debe cumplir el agua para uso y consumo humano (agua potable):',
+        options: ['NOM-001-SEMARNAT', 'NOM-003-CONAGUA', 'NOM-127-SSA1', 'NOM-002-SEMARNAT'],
+        correctAnswer: 2,
+        explanation: 'La NOM-127-SSA1 fija los estándares físicos, químicos y microbiológicos del agua para uso y consumo humano.',
+        points: 4
+      },
+      {
+        id: 'agua_3',
+        type: 'opcion_multiple',
+        topic: 'Reúso de Aguas',
+        question: 'Norma Oficial Mexicana de SEMARNAT que establece los límites máximos permisibles de contaminantes para las aguas residuales tratadas que se reúsen en servicios al público:',
+        options: ['NOM-001-SEMARNAT', 'NOM-002-SEMARNAT', 'NOM-003-SEMARNAT', 'NOM-004-CONAGUA'],
+        correctAnswer: 2,
+        explanation: 'La NOM-003-SEMARNAT regula la calidad de las aguas residuales tratadas destinadas al reúso en servicios al público.',
+        points: 4
+      },
+      {
+        id: 'agua_4',
+        type: 'opcion_multiple',
+        topic: 'Alcantarillado',
+        question: 'Norma Oficial Mexicana que establece los límites máximos permisibles de contaminantes en las descargas de aguas residuales a los sistemas de alcantarillado urbano o municipal:',
+        options: ['NOM-002-SEMARNAT', 'NOM-001-SEMARNAT', 'NOM-011-CONAGUA', 'NOM-127-SSA1'],
+        correctAnswer: 0,
+        explanation: 'La NOM-002-SEMARNAT protege la infraestructura de alcantarillado y las plantas de tratamiento municipales.',
+        points: 4
+      },
+      {
+        id: 'agua_5',
+        type: 'opcion_multiple',
+        topic: 'Autoridad del Agua',
+        question: 'Organismo administrativo desconcentrado de la SEMARNAT encargado de administrar, regular, controlar y proteger las aguas nacionales y sus bienes públicos inherentes en México:',
+        options: ['PROFEPA', 'CONAGUA', 'COFEPRIS', 'INECC'],
+        correctAnswer: 1,
+        explanation: 'La Comisión Nacional del Agua (CONAGUA) es la autoridad federal rectora en materia de aguas nacionales.',
+        points: 4
+      },
+      {
+        id: 'agua_6',
+        type: 'opcion_multiple',
+        topic: 'Clasificación Hidrológica',
+        question: '¿Cómo se clasifican respectivamente los cuerpos de agua superficiales según su dinámica: aguas corrientes en movimiento continuo (ríos, arroyos) frente a aguas estancadas o de flujo muy lento (lagos, presas, lagunas)?',
+        options: ['Lótico y Léntico', 'Freático y Confinado', 'Salobre y Dulce', 'Superficial y Subterráneo'],
+        correctAnswer: 0,
+        explanation: 'Los ecosistemas lóticos corresponden a aguas en movimiento (ríos) y los lénticos a aguas estancadas o quietas (lagos y presas).',
+        points: 4
+      },
+      {
+        id: 'agua_7',
+        type: 'opcion_multiple',
+        topic: 'Normatividad CONAGUA',
+        question: 'Norma Oficial Mexicana que establece los requisitos mínimos de construcción para pozos de extracción de agua con el fin de prevenir la contaminación de acuíferos:',
+        options: ['NOM-004-CONAGUA', 'NOM-003-CONAGUA', 'NOM-011-CONAGUA', 'NOM-001-SEMARNAT'],
+        correctAnswer: 1,
+        explanation: 'La NOM-003-CONAGUA regula las especificaciones sanitarias y constructivas durante la perforación de pozos de extracción.',
+        points: 4
+      },
+      {
+        id: 'agua_8',
+        type: 'opcion_multiple',
+        topic: 'Normatividad CONAGUA',
+        question: 'Norma Oficial Mexicana que establece los requisitos para la protección de acuíferos durante el mantenimiento y rehabilitación de pozos de extracción de agua y para el cierre de pozos en general:',
+        options: ['NOM-003-CONAGUA', 'NOM-004-CONAGUA', 'NOM-011-CONAGUA', 'NOM-002-SEMARNAT'],
+        correctAnswer: 1,
+        explanation: 'La NOM-004-CONAGUA protege los acuíferos durante la rehabilitación, mantenimiento y clausura definitiva de pozos.',
+        points: 4
+      },
+      {
+        id: 'agua_9',
+        type: 'opcion_multiple',
+        topic: 'Disponibilidad Hídrica',
+        question: 'Norma Oficial Mexicana que establece el método oficial para determinar la disponibilidad media anual de las aguas nacionales (tanto superficiales como subterráneas):',
+        options: ['NOM-003-CONAGUA', 'NOM-004-CONAGUA', 'NOM-011-CONAGUA', 'NOM-127-SSA1'],
+        correctAnswer: 2,
+        explanation: 'La NOM-011-CONAGUA-2015 define las ecuaciones de balance hídrico para dictaminar superávit o déficit en cuencas y acuíferos.',
+        points: 4
+      },
+      {
+        id: 'agua_10',
+        type: 'opcion_multiple',
+        topic: 'Parámetros de Calidad',
+        question: 'Parámetro analítico que mide la cantidad total de oxígeno equivalente requerido para oxidar químicamente la materia orgánica (biodegradable y no biodegradable) mediante un agente oxidante fuerte como el dicromato:',
+        options: ['DBO5', 'DQO', 'Temperatura', 'Metales pesados'],
+        correctAnswer: 1,
+        explanation: 'La Demanda Química de Oxígeno (DQO) cuantifica toda la materia orgánica oxidable por vía química en pocas horas.',
+        points: 4
+      },
+      {
+        id: 'agua_11',
+        type: 'opcion_multiple',
+        topic: 'Marco Legal',
+        question: 'Precepto constitucional mexicano que reconoce que toda persona tiene derecho al acceso, disposición y saneamiento de agua para consumo personal y doméstico en forma suficiente, salubre, aceptable y asequible:',
+        options: ['Artículo 27 Constitucional', 'Artículo 4° Constitucional', 'Artículo 73 Constitucional', 'Artículo 115 Constitucional'],
+        correctAnswer: 1,
+        explanation: 'El Artículo 4° de la Constitución Política de los Estados Unidos Mexicanos consagra el derecho humano al agua y al saneamiento.',
+        points: 4
+      },
+      {
+        id: 'agua_12',
+        type: 'opcion_multiple',
+        topic: 'Parámetros Físicos',
+        question: 'Parámetro físico regulado en las descargas de aguas residuales cuya elevación reduce drásticamente la solubilidad del oxígeno disuelto y provoca contaminación térmica en el cuerpo receptor:',
+        options: ['DQO', 'Temperatura', 'DBO5', 'Metales pesados'],
+        correctAnswer: 1,
+        explanation: 'La temperatura condiciona la solubilidad del oxígeno y el equilibrio biológico de los ecosistemas acuáticos.',
+        points: 4
+      },
+      {
+        id: 'agua_13',
+        type: 'opcion_multiple',
+        topic: 'Parámetros Biológicos',
+        question: 'Parámetro que cuantifica el oxígeno consumido por los microorganismos aeróbicos para degradar biológicamente la materia orgánica presente en una muestra de agua durante un periodo estándar de incubación de cinco días a 20 °C:',
+        options: ['DQO', 'DBO5', 'Temperatura', 'Contacto directo'],
+        correctAnswer: 1,
+        explanation: 'La Demanda Bioquímica de Oxígeno a cinco días (DBO5) evalúa la fracción de materia orgánica biodegradable.',
+        points: 4
+      },
+      {
+        id: 'agua_14',
+        type: 'opcion_multiple',
+        topic: 'Reúso (NOM-003-SEMARNAT)',
+        question: 'Tipo de reúso en servicios al público contemplado en la NOM-003-SEMARNAT donde la población puede tener exposición o roce físico frecuente con el agua tratada (ej. riego de parques públicos, fuentes ornamentales, lavado de vehículos):',
+        options: ['Contacto indirecto', 'Contacto directo', 'Cuerpo lótico', 'Descarga municipal'],
+        correctAnswer: 1,
+        explanation: 'El reúso con contacto directo exige límites microbiológicos más estrictos por la exposición física directa de las personas.',
+        points: 3
+      },
+      {
+        id: 'agua_15',
+        type: 'opcion_multiple',
+        topic: 'Reúso (NOM-003-SEMARNAT)',
+        question: 'Tipo de reúso en servicios al público en el que no existe exposición física directa y habitual de la población con el agua tratada (ej. riego de camellones cerrados, áreas industriales restringidas o barreras hidráulicas):',
+        options: ['Contacto directo', 'Contacto indirecto', 'Cuerpo léntico', 'Agua potable'],
+        correctAnswer: 1,
+        explanation: 'El reúso con contacto indirecto u ocasional aplica cuando el público no entra en contacto directo con el agua tratada.',
+        points: 3
+      },
+      {
+        id: 'agua_16',
+        type: 'opcion_multiple',
+        topic: 'Contaminantes Tóxicos',
+        question: 'Grupo de contaminantes inorgánicos persistentes, no biodegradables y bioacumulables (como plomo, mercurio, cadmio, arsénico y cromo) estrictamente regulados tanto en descargas residuales como en agua potable:',
+        options: ['Coliformes fecales', 'Metales pesados', 'Sólidos sedimentables', 'Grasas y aceites'],
+        correctAnswer: 1,
+        explanation: 'Los metales pesados y metaloides tóxicos se acumulan en tejidos vivos y representan alto riesgo sanitario y ecológico.',
+        points: 3
+      },
+      {
+        id: 'agua_17',
+        type: 'abierta',
+        topic: 'Balance Superficial (NOM-011-CONAGUA-2015)',
+        question: 'Ejercicio 1 (Superficial): En un tramo de una cuenca superficial, las estaciones hidrométricas registran un escurrimiento natural medio propio (A) de 240 hm³/año. Los títulos de concesión inscritos en el REPDA (C) suman 175 hm³/año y la reserva ambiental obligatoria (R) es de 45 hm³/año. Calcula la disponibilidad media anual (D) en hm³/año. (Escribe únicamente el número entero, sin unidades).',
+        formula: 'D = A - (C + R)',
+        referenceAnswer: '20',
+        explanation: 'D = 240 - (175 + 45) = 240 - 220 = 20 hm³/año (superávit).',
+        points: 13
+      },
+      {
+        id: 'agua_18',
+        type: 'abierta',
+        topic: 'Balance Subterráneo (NOM-011-CONAGUA-2015)',
+        question: 'Ejercicio 2 (Subterráneo): Un acuífero tiene una recarga total media anual (Rt) de 85 hm³/año. La descarga natural hacia manantiales y cuerpos superficiales (Dn) es de 18 hm³/año, mientras que los pozos censados en el REPDA extraen un total anual (E) de 79 hm³/año. Calcula la disponibilidad media anual (D) en hm³/año (incluye signo negativo si hay déficit). (Escribe únicamente el número entero, sin unidades).',
+        formula: 'D = Rt - (Dn + E)',
+        referenceAnswer: '-12',
+        explanation: 'D = 85 - (18 + 79) = 85 - 97 = -12 hm³/año (déficit / acuífero sobreexplotado).',
+        points: 13
+      },
+      {
+        id: 'agua_19',
+        type: 'abierta',
+        topic: 'Dictamen de Disponibilidad (NOM-011-CONAGUA-2015)',
+        question: 'Ejercicio 3 (Balance con nueva solicitud): Una cuenca presenta un escurrimiento natural medio (A) de 315 hm³/año, concesiones vigentes (C) por 215 hm³/año y una reserva ecológica (R) de 60 hm³/año. Si un parque industrial solicita una nueva concesión por 15 hm³/año, ¿cuántos hm³/año quedarían aún disponibles después de autorizar dicha concesión? (Escribe únicamente el número entero, sin unidades).',
+        formula: 'D_restante = A - (C + R) - C_nueva',
+        referenceAnswer: '25',
+        explanation: 'Disponibilidad inicial: 315 - (215 + 60) = 40 hm³/año. Tras restar la solicitud de 15 hm³/año quedan 25 hm³/año.',
+        points: 13
+      }
+    ],
+    durationMinutes: 60,
+    createdAt: Date.now(),
+    updatedAt: Date.now()
+  },
+  {
     id: 'exam_extraordinario_toxicologia_alimentos',
     title: 'Extraordinario de Toxicología de Alimentos',
     description: 'Examen Extraordinario Integrado (100 pts): Opción Múltiple (36), Completa la Oración (15), Toxicidad Comparada (18) y Cálculos Dosis-Respuesta (31).',
