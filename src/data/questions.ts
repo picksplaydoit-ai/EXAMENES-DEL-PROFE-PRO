@@ -80,9 +80,9 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
       {
         id: 'agua_1',
         type: 'opcion_multiple',
-        topic: 'Normatividad SEMARNAT',
+        topic: 'Normatividad de Aguas',
         question: 'Norma Oficial Mexicana que establece los límites permisibles de contaminantes en las descargas de aguas residuales en aguas y bienes nacionales (ríos, lagos, embalses y zonas marinas):',
-        options: ['NOM-002-SEMARNAT', 'NOM-001-SEMARNAT', 'NOM-003-SEMARNAT', 'NOM-127-SSA1'],
+        options: ['NOM-002', 'NOM-001', 'NOM-003', 'NOM-127'],
         correctAnswer: 1,
         explanation: 'La NOM-001-SEMARNAT regula las descargas de aguas residuales en cuerpos receptores propiedad de la Nación.',
         points: 4
@@ -92,7 +92,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         type: 'opcion_multiple',
         topic: 'Agua Potable',
         question: 'Norma Oficial Mexicana que establece los límites permisibles de calidad y tratamientos que debe cumplir el agua para uso y consumo humano (agua potable):',
-        options: ['NOM-001-SEMARNAT', 'NOM-003-CONAGUA', 'NOM-127-SSA1', 'NOM-002-SEMARNAT'],
+        options: ['NOM-001', 'NOM-003', 'NOM-127', 'NOM-002'],
         correctAnswer: 2,
         explanation: 'La NOM-127-SSA1 fija los estándares físicos, químicos y microbiológicos del agua para uso y consumo humano.',
         points: 4
@@ -101,8 +101,8 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         id: 'agua_3',
         type: 'opcion_multiple',
         topic: 'Reúso de Aguas',
-        question: 'Norma Oficial Mexicana de SEMARNAT que establece los límites máximos permisibles de contaminantes para las aguas residuales tratadas que se reúsen en servicios al público:',
-        options: ['NOM-001-SEMARNAT', 'NOM-002-SEMARNAT', 'NOM-003-SEMARNAT', 'NOM-004-CONAGUA'],
+        question: 'Norma Oficial Mexicana que establece los límites máximos permisibles de contaminantes para las aguas residuales tratadas que se reúsen en servicios al público:',
+        options: ['NOM-001', 'NOM-002', 'NOM-003', 'NOM-127'],
         correctAnswer: 2,
         explanation: 'La NOM-003-SEMARNAT regula la calidad de las aguas residuales tratadas destinadas al reúso en servicios al público.',
         points: 4
@@ -112,7 +112,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         type: 'opcion_multiple',
         topic: 'Alcantarillado',
         question: 'Norma Oficial Mexicana que establece los límites máximos permisibles de contaminantes en las descargas de aguas residuales a los sistemas de alcantarillado urbano o municipal:',
-        options: ['NOM-002-SEMARNAT', 'NOM-001-SEMARNAT', 'NOM-011-CONAGUA', 'NOM-127-SSA1'],
+        options: ['NOM-002', 'NOM-001', 'NOM-003', 'NOM-127'],
         correctAnswer: 0,
         explanation: 'La NOM-002-SEMARNAT protege la infraestructura de alcantarillado y las plantas de tratamiento municipales.',
         points: 4
@@ -142,7 +142,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         type: 'opcion_multiple',
         topic: 'Normatividad CONAGUA',
         question: 'Norma Oficial Mexicana que establece los requisitos mínimos de construcción para pozos de extracción de agua con el fin de prevenir la contaminación de acuíferos:',
-        options: ['NOM-004-CONAGUA', 'NOM-003-CONAGUA', 'NOM-011-CONAGUA', 'NOM-001-SEMARNAT'],
+        options: ['NOM-004-CONAGUA', 'NOM-003-CONAGUA', 'NOM-011-CONAGUA', 'NOM-001-CONAGUA'],
         correctAnswer: 1,
         explanation: 'La NOM-003-CONAGUA regula las especificaciones sanitarias y constructivas durante la perforación de pozos de extracción.',
         points: 4
@@ -152,7 +152,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         type: 'opcion_multiple',
         topic: 'Normatividad CONAGUA',
         question: 'Norma Oficial Mexicana que establece los requisitos para la protección de acuíferos durante el mantenimiento y rehabilitación de pozos de extracción de agua y para el cierre de pozos en general:',
-        options: ['NOM-003-CONAGUA', 'NOM-004-CONAGUA', 'NOM-011-CONAGUA', 'NOM-002-SEMARNAT'],
+        options: ['NOM-003-CONAGUA', 'NOM-004-CONAGUA', 'NOM-011-CONAGUA', 'NOM-001-CONAGUA'],
         correctAnswer: 1,
         explanation: 'La NOM-004-CONAGUA protege los acuíferos durante la rehabilitación, mantenimiento y clausura definitiva de pozos.',
         points: 4
@@ -162,7 +162,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         type: 'opcion_multiple',
         topic: 'Disponibilidad Hídrica',
         question: 'Norma Oficial Mexicana que establece el método oficial para determinar la disponibilidad media anual de las aguas nacionales (tanto superficiales como subterráneas):',
-        options: ['NOM-003-CONAGUA', 'NOM-004-CONAGUA', 'NOM-011-CONAGUA', 'NOM-127-SSA1'],
+        options: ['NOM-003-CONAGUA', 'NOM-004-CONAGUA', 'NOM-011-CONAGUA', 'NOM-001-CONAGUA'],
         correctAnswer: 2,
         explanation: 'La NOM-011-CONAGUA-2015 define las ecuaciones de balance hídrico para dictaminar superávit o déficit en cuencas y acuíferos.',
         points: 4
