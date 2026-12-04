@@ -280,10 +280,10 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         topic: 'Conceptos Básicos',
         question: '¿Cómo se define un xenobiótico dentro de la toxicología alimentaria?',
         options: [
-          'Nutriente esencial que aporta energía inmediata al metabolismo celular.',
-          'Sustancia química extraña al organismo (natural o sintética) que ingresa por dieta o ambiente sin función nutricional.',
+          'Nutriente esencial presente en frutas y verduras que aporta energía celular.',
+          'Sustancia química extraña al organismo que ingresa por dieta o ambiente sin nutrir.',
           'Enzima digestiva producida por el intestino delgado para absorber vitaminas.',
-          'Microorganismo probiótico utilizado en la fermentación de lácteos.'
+          'Microorganismo probiótico utilizado en la fermentación de productos lácteos.'
         ],
         correctAnswer: 1,
         explanation: 'Un xenobiótico es cualquier compuesto químico extraño al organismo humano que ingresa por alimentos, agua o ambiente y no aporta nutrientes ni energía.',
@@ -296,7 +296,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'En toxicología, el tejido u órgano específico donde una sustancia se concentra o ejerce su efecto adverso principal (por ejemplo, el sistema nervioso para la tetrodotoxina) se denomina:',
         options: [
           'Sitio de excreción',
-          'Órgano diana (u órgano blanco)',
+          'Órgano diana',
           'Barrera enzimática',
           'Factor antinutricional'
         ],
@@ -311,7 +311,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'Durante la etapa de absorción en la ruta ADME, ¿qué tipo de sustancias atraviesan con mayor facilidad las membranas celulares de las vellosidades del intestino delgado?',
         options: [
           'Las sustancias insolubles de muy alto peso molecular.',
-          'Las sustancias liposolubles (afines a las grasas).',
+          'Las sustancias liposolubles con afinidad por las grasas.',
           'Únicamente los minerales inorgánicos ionizados.',
           'Las proteínas intactas sin digestión enzimática.'
         ],
@@ -340,10 +340,10 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         topic: 'Ruta ADME: Metabolismo',
         question: '¿Cuál es el propósito principal del metabolismo o biotransformación hepática frente a un xenobiótico?',
         options: [
-          'Almacenarlo de forma permanente en el tejido adiposo.',
-          'Modificar su estructura química para volverlo más polar e hidrosoluble y facilitar su eliminación.',
+          'Almacenarlo de forma permanente dentro del tejido adiposo.',
+          'Volverlo más polar e hidrosoluble para facilitar su salida.',
           'Convertirlo en un nutriente esencial para el crecimiento celular.',
-          'Impedir su llegada a los riñones y a la vía biliar.'
+          'Impedir su llegada hacia los riñones y hacia la vía biliar.'
         ],
         correctAnswer: 1,
         explanation: 'Las enzimas hepáticas transforman el xenobiótico en metabolitos más hidrosolubles para poder excretarlo, aunque a veces generen metabolitos más reactivos.',
@@ -356,9 +356,9 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: '¿Cuáles son las dos vías principales mediante las cuales el organismo realiza la excreción definitiva de un tóxico o sus metabolitos?',
         options: [
           'Vía pulmonar y vía cutánea exclusivamente.',
-          'Vía renal (orina) y vía biliar/fecal (heces).',
-          'Vía linfática y secreción salival.',
-          'Vía gástrica y absorción intestinal.'
+          'Vía renal por orina y vía biliar por heces.',
+          'Vía linfática y secreción salival continua.',
+          'Vía gástrica y absorción en el intestino.'
         ],
         correctAnswer: 1,
         explanation: 'La eliminación ocurre principalmente a través de la orina (vía renal) y las heces (vía biliar/fecal).',
@@ -371,7 +371,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'Los fitatos y oxalatos presentes en cereales y semillas atrapan minerales como hierro, calcio y zinc impidiendo su absorción intestinal, sin destruir directamente células u órganos. Por ello se clasifican como:',
         options: [
           'Micotoxinas hepatotóxicas',
-          'Factores antinutricionales (antinutrientes)',
+          'Factores antinutricionales',
           'Compuestos neurotóxicos agudos',
           'Contaminantes de Maillard'
         ],
@@ -440,9 +440,9 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         topic: 'Ecotoxicología',
         question: '¿Por qué los depredadores situados en la cima de la red trófica (tiburones, peces espada o barracudas) presentan concentraciones miles de veces mayores de toxinas que el agua o las microalgas?',
         options: [
-          'Por el fenómeno de biomagnificación (magnificación trófica) al consumir cientos de presas contaminadas.',
+          'Por la biomagnificación al consumir cientos de presas contaminadas.',
           'Porque sintetizan metales pesados en su hígado de forma natural.',
-          'Porque las toxinas se vuelven hidrosolubles al subir en la cadena alimentaria.',
+          'Porque las toxinas se vuelven hidrosolubles en la red alimentaria.',
           'Porque la cocción del pescado concentra los nutrientes en el músculo.'
         ],
         correctAnswer: 0,
@@ -455,10 +455,10 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         topic: 'Tóxicos Vegetales',
         question: '¿Qué condición favorece la síntesis de solanina en las papas (Solanum tuberosum) y cuál es su comportamiento frente al calor?',
         options: [
-          'Refrigeración a 4 °C; se destruye por completo al hervirlas 5 minutos.',
-          'Almacenamiento iluminado o prolongado (zonas verdes y brotes); es resistente al calor.',
-          'Falta de humedad en bodega; se elimina pelando superficialmente la cáscara cocida.',
-          'Fermentación láctica; actúa únicamente como factor antinutricional termolábil.'
+          'Refrigeración a baja temperatura; se destruye al hervirlas 5 minutos.',
+          'Almacenamiento iluminado o prolongado; es resistente al calor.',
+          'Falta de humedad en bodega; se elimina pelando la cáscara cocida.',
+          'Fermentación láctica; actúa como factor antinutricional termolábil.'
         ],
         correctAnswer: 1,
         explanation: 'La luz y el envejecimiento disparan la solanina (zonas verdes/brotes), un glicoalcaloide termoestable que irrita la mucosa e inhibe enzimas nerviosas.',
@@ -486,8 +486,8 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: '¿Por qué limpiar superficialmente el moho o tostar maíz y cacahuates contaminados por Aspergillus flavus NO elimina el riesgo para el consumidor?',
         options: [
           'Porque el hongo convierte las proteínas en inhibidores de tripsina.',
-          'Porque las aflatoxinas son termoestables, difunden al interior y tienen potente efecto hepatotóxico y carcinogénico.',
-          'Porque al tostarlos las aflatoxinas se transforman en nitrosaminas volátiles.',
+          'Porque las aflatoxinas son termoestables y causan daño hepático.',
+          'Porque al tostarlos las aflatoxinas se vuelven nitrosaminas volátiles.',
           'Porque los mohos son termolábiles pero producen acrilamida en frío.'
         ],
         correctAnswer: 1,
@@ -501,9 +501,9 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'Además de dolor abdominal y debilidad muscular, ¿qué síntoma neurológico peculiar caracteriza a la intoxicación por ciguatoxina (ciguatera)?',
         options: [
           'Pérdida inmediata de la visión nocturna.',
-          'Inversión térmica (sentir ardor o quemazón al tocar objetos fríos).',
-          'Coloración azulada de las uñas sin afectación nerviosa.',
-          'Aumento brusco de la temperatura corporal mayor a 42 °C.'
+          'Inversión térmica al tocar objetos fríos.',
+          'Coloración azulada en las uñas de las manos.',
+          'Aumento brusco de la fiebre mayor a 42 °C.'
         ],
         correctAnswer: 1,
         explanation: 'La ciguatera produce parestesias e inversión térmica característica al contacto con objetos o líquidos fríos.',
@@ -546,7 +546,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: '¿Cuáles son los tres objetivos tecnológicos y sanitarios de añadir nitritos de sodio/potasio en embutidos curados (jamón, salchicha, tocino)?',
         options: [
           'Endulzar el producto, eliminar grasas saturadas y aportar fibra dietética.',
-          'Fijar el color rosado (con mioglobina), dar sabor típico de curado e inhibir esporas de Clostridium botulinum.',
+          'Fijar el color rosado, dar sabor de curado e inhibir a Clostridium botulinum.',
           'Acelerar la Reacción de Maillard, blanquear la carne y evitar la congelación.',
           'Neutralizar aflatoxinas, reducir el pH y aumentar la vida útil sin empaque.'
         ],
