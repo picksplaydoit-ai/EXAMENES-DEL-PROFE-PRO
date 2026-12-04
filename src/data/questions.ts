@@ -272,7 +272,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
   {
     id: 'exam_extraordinario_toxicologia_alimentos',
     title: 'Extraordinario de Toxicología de Alimentos',
-    description: 'Evaluación Integral (30 reactivos · 100 pts): 23 reactivos teóricos basados en la guía (72 pts) + 7 ejercicios numéricos enteros (28 pts).',
+    description: 'Evaluación Integral (30 reactivos · 100 pts): 23 reactivos teóricos basados en la guía (65 pts) + 7 ejercicios numéricos enteros de 5 pts c/u (35 pts).',
     questions: [
       {
         id: 'tox_1',
@@ -462,7 +462,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'La luz y el envejecimiento disparan la solanina (zonas verdes/brotes), un glicoalcaloide termoestable que irrita la mucosa e inhibe enzimas nerviosas.',
-        points: 3
+        points: 2
       },
       {
         id: 'tox_14',
@@ -477,7 +477,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'La patulina es sintetizada por Penicillium expansum en manzanas dañadas y resiste la pasteurización.',
-        points: 3
+        points: 2
       },
       {
         id: 'tox_15',
@@ -492,7 +492,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'Las aflatoxinas resisten el tostado y tienen al hígado como órgano diana principal.',
-        points: 3
+        points: 2
       },
       {
         id: 'tox_16',
@@ -507,7 +507,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'La ciguatera produce parestesias e inversión térmica característica al contacto con objetos o líquidos fríos.',
-        points: 3
+        points: 2
       },
       {
         id: 'tox_17',
@@ -522,7 +522,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'La tetrodotoxina bloquea los canales de Na+ en neuronas motoras, interrumpiendo el impulso nervioso y causando parálisis ascendente.',
-        points: 3
+        points: 2
       },
       {
         id: 'tox_18',
@@ -537,7 +537,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'La acrilamida se origina a > 120 °C por reacción entre azúcares reductores y asparagina libre.',
-        points: 3
+        points: 2
       },
       {
         id: 'tox_19',
@@ -552,7 +552,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'Los nitritos fijan el color curado, desarrollan el sabor característico y previenen el botulismo.',
-        points: 3
+        points: 2
       },
       {
         id: 'tox_20',
@@ -567,7 +567,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         ],
         correctAnswer: 1,
         explanation: 'El exceso de nitritos reacciona con aminas secundarias de las proteínas a alta temperatura formando nitrosaminas carcinogénicas.',
-        points: 3
+        points: 2
       },
       {
         id: 'tox_21',
@@ -610,7 +610,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
           { id: 'r3_e', left: 'Tetrodotoxina (DL50 = 0.01 mg/kg)', right: '5 (Más tóxica)' }
         ],
         explanation: 'A menor valor numérico de DL50, mayor potencia tóxica aguda: NaCl (1) < Solanina (2) < Ocratoxina A (3) < Aflatoxina B1 (4) < Tetrodotoxina (5).',
-        points: 4
+        points: 5
       },
 
       // 7 EJERCICIOS DE CÁLCULO (4 pts c/u = 28 pts; respuestas enteras sin unidades, independientes y sin fórmulas)
@@ -618,10 +618,10 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         id: 'tox_24',
         type: 'abierta',
         topic: 'Cálculo 1: Curva Dosis-Respuesta (IDA)',
-        question: 'Cálculo 1: En un ensayo toxicológico de un antioxidante para aceites, las ratas no presentaron efectos a 300 mg/kg/día (dosis máxima sin alteraciones), mostraron enzimas hepáticas elevadas a 600 mg/kg/día y murió el 50% a 1800 mg/kg/día. Calcula la Ingesta Diaria Admisible (IDA) en mg/kg/día aplicando el factor de seguridad estándar. (Escribe solo el número entero, sin unidades).',
+        question: 'Cálculo 1: En un ensayo toxicológico de un antioxidante para aceites, las ratas no presentaron efectos a 300 mg/kg/día (dosis máxima sin alteraciones), mostraron enzimas hepáticas elevadas a 600 mg/kg/día y murió el 50% a 1800 mg/kg/día. Calcula la Ingesta Diaria Admisible (IDA) en mg/kg/día aplicando el factor de seguridad de 100. (Escribe solo el número entero, sin unidades).',
         referenceAnswer: '3',
         explanation: 'El NOAEL es 300 mg/kg/día; dividiendo entre el factor de seguridad 100: IDA = 300 / 100 = 3 mg/kg/día.',
-        points: 4
+        points: 5
       },
       {
         id: 'tox_25',
@@ -630,7 +630,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'Cálculo 2: Si un conservador alimentario tiene una IDA de 4 mg/kg/día, ¿cuántos miligramos máximos al día puede consumir un adulto de 70 kg sin rebasar su IDA? (Escribe solo el número entero, sin unidades).',
         referenceAnswer: '280',
         explanation: '4 mg/kg/día × 70 kg = 280 mg/día.',
-        points: 4
+        points: 5
       },
       {
         id: 'tox_26',
@@ -639,7 +639,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'Cálculo 3: Un joven prepara un platillo con 300 g (0.3 kg) de papas verdes cuyo análisis indica 400 mg de solanina por kilogramo (400 mg/kg). ¿Cuántos miligramos totales de solanina ingirió? (Escribe solo el número entero, sin unidades).',
         referenceAnswer: '120',
         explanation: '400 mg/kg × 0.3 kg = 120 mg de solanina.',
-        points: 4
+        points: 5
       },
       {
         id: 'tox_27',
@@ -648,7 +648,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'Cálculo 4: Una persona de 65 kg consume una porción de alimento contaminado que le aporta en total 195 mg de un alcaloide vegetal. ¿Cuál fue la dosis recibida por kilogramo de peso corporal en mg/kg? (Escribe solo el número entero, sin unidades).',
         referenceAnswer: '3',
         explanation: '195 mg / 65 kg = 3 mg/kg.',
-        points: 4
+        points: 5
       },
       {
         id: 'tox_28',
@@ -657,7 +657,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'Cálculo 5: Una niña de 20 kg bebe 500 mL (0.5 L) de jugo de manzana artesanal contaminado con 120 µg/L de patulina. ¿Cuántos microgramos (µg) totales de patulina consumió? (Escribe solo el número entero, sin unidades).',
         referenceAnswer: '60',
         explanation: '120 µg/L × 0.5 L = 60 µg de patulina.',
-        points: 4
+        points: 5
       },
       {
         id: 'tox_29',
@@ -666,7 +666,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'Cálculo 6: Una estudiante de 50 kg consume 2 latas de bebida energética durante la noche; cada lata aporta 200 mg de cafeína. ¿Qué dosis total por kilogramo de peso corporal recibió en mg/kg? (Escribe solo el número entero, sin unidades).',
         referenceAnswer: '8',
         explanation: '(2 × 200 mg) / 50 kg = 400 mg / 50 kg = 8 mg/kg.',
-        points: 4
+        points: 5
       },
       {
         id: 'tox_30',
@@ -675,7 +675,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         question: 'Cálculo 7: Un deportista de 75 kg consume 250 g (0.25 kg) de filete de tiburón que contiene 1,200 µg/kg de metilmercurio. ¿Cuál es la dosis recibida por kilogramo de peso en µg/kg? (Escribe solo el número entero, sin unidades).',
         referenceAnswer: '4',
         explanation: '(1,200 µg/kg × 0.25 kg) / 75 kg = 300 µg / 75 kg = 4 µg/kg.',
-        points: 4
+        points: 5
       }
     ],
     durationMinutes: 60,
