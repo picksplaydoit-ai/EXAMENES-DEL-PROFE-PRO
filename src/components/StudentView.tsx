@@ -292,7 +292,8 @@ export const StudentView: React.FC<StudentViewProps> = ({
     cheatLogs,
     activeQuestions,
     totalExamPoints,
-    examTitle: examData.title
+    examTitle: examData.title,
+    activeWarningModal
   });
 
   useEffect(() => {
@@ -308,7 +309,8 @@ export const StudentView: React.FC<StudentViewProps> = ({
       cheatLogs,
       activeQuestions,
       totalExamPoints,
-      examTitle: examData.title
+      examTitle: examData.title,
+      activeWarningModal
     };
   });
 
@@ -504,8 +506,10 @@ export const StudentView: React.FC<StudentViewProps> = ({
     if (typeof navigator !== 'undefined' && !navigator.onLine && reason.includes('blur')) {
       return;
     }
-    const { isExamStarted, examStatus, warningsCount, cheatLogs } = stateRef.current;
+    const { isExamStarted, examStatus, warningsCount, cheatLogs, activeWarningModal } = stateRef.current;
     if (!isExamStarted || examStatus !== 'in_progress') return;
+    // Do not stack a second violation while the student has not dismissed the current warning modal
+    if (activeWarningModal !== null) return;
 
     const newWarningNum = warningsCount + 1;
     const newLog: CheatLog = {
@@ -535,34 +539,63 @@ export const StudentView: React.FC<StudentViewProps> = ({
     }
   }, [syncToCloud]);
 
-  // Anti-Cheat Event Listeners (visibilitychange & window blur)
+  // Anti-Cheat Event Listeners (visibilitychange & window blur with mobile grace period)
   useEffect(() => {
-    let lastBlurTimestamp = 0;
+    let lastViolationTimestamp = 0;
+    let blurGraceTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const clearBlurTimer = () => {
+      if (blurGraceTimer) {
+        clearTimeout(blurGraceTimer);
+        blurGraceTimer = null;
+      }
+    };
 
     const handleVisibilityChange = () => {
       if (document.hidden || document.visibilityState === 'hidden') {
+        clearBlurTimer();
         const now = Date.now();
-        if (now - lastBlurTimestamp > 1000) {
-          lastBlurTimestamp = now;
+        if (now - lastViolationTimestamp > 3000) {
+          lastViolationTimestamp = now;
           handleViolationDetected('Cambio de pestaña o navegador minimizado (visibilitychange)');
         }
+      } else {
+        clearBlurTimer();
       }
     };
 
     const handleWindowBlur = () => {
-      const now = Date.now();
-      if (now - lastBlurTimestamp > 1000) {
-        lastBlurTimestamp = now;
-        handleViolationDetected('Ventana de examen desenfocada o cambio de aplicación (blur)');
+      // Ignore brief focus shifts caused by native <select> dropdowns, mobile keyboards, or notifications
+      const activeTag = document.activeElement?.tagName?.toLowerCase();
+      if (activeTag === 'select' || activeTag === 'input' || activeTag === 'textarea') {
+        return;
       }
+      clearBlurTimer();
+      blurGraceTimer = setTimeout(() => {
+        // Only penalize if the window is still unfocused or hidden after 1.5 seconds
+        if (document.hidden || !document.hasFocus()) {
+          const now = Date.now();
+          if (now - lastViolationTimestamp > 3000) {
+            lastViolationTimestamp = now;
+            handleViolationDetected('Ventana de examen desenfocada o cambio de aplicación (blur)');
+          }
+        }
+      }, 1500);
+    };
+
+    const handleWindowFocus = () => {
+      clearBlurTimer();
     };
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('blur', handleWindowBlur);
+    window.addEventListener('focus', handleWindowFocus);
 
     return () => {
+      clearBlurTimer();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('blur', handleWindowBlur);
+      window.removeEventListener('focus', handleWindowFocus);
     };
   }, [handleViolationDetected]);
 

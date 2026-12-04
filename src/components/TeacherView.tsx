@@ -1740,7 +1740,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                       {/* Live Question-by-Question Palomitas and Taches column */}
                       <td className="py-4 px-4">
                         <div className="flex flex-wrap items-center gap-1 max-w-xs">
-                          {activeQuestions.slice(0, 15).map((q, idx) => {
+                          {activeQuestions.map((q, idx) => {
                             const studentAns = st.answers ? st.answers[q.id] : undefined;
                             const evaluation = evaluateStudentQuestion(q, studentAns, st.manualGrades?.[q.id]);
                             const isCorrect = evaluation.status === 'correct';
@@ -1865,13 +1865,36 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
-                  <span className="text-xs text-slate-400 uppercase font-bold tracking-wider">Infracciones Registradas</span>
-                  <div className={`text-2xl font-black mt-1 ${
-                    selectedStudentForModal.cheatWarningsCount >= 2 ? 'text-rose-400' : selectedStudentForModal.cheatWarningsCount > 0 ? 'text-amber-400' : 'text-emerald-400'
-                  }`}>
-                    {selectedStudentForModal.cheatWarningsCount} / 3
+                <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700 flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-xs text-slate-400 uppercase font-bold tracking-wider">Infracciones Registradas</span>
+                    <div className={`text-2xl font-black mt-1 ${
+                      selectedStudentForModal.cheatWarningsCount >= 2 ? 'text-rose-400' : selectedStudentForModal.cheatWarningsCount > 0 ? 'text-amber-400' : 'text-emerald-400'
+                    }`}>
+                      {selectedStudentForModal.cheatWarningsCount} / 2
+                    </div>
                   </div>
+                  {selectedStudentForModal.status === 'forced_submission_cheat' && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const restored: StudentExamState = {
+                          ...selectedStudentForModal,
+                          status: 'in_progress',
+                          cheatWarningsCount: 0,
+                          cheatLogs: [],
+                          submittedAt: undefined,
+                          lastActive: Date.now()
+                        };
+                        setSelectedStudentForModal(restored);
+                        await firebaseService.syncStudent(restored);
+                        showNotification(`✓ Examen reactivado para ${restored.fullName} (faltas reiniciadas a 0).`);
+                      }}
+                      className="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#1E3A5F] text-white hover:bg-[#162D4A] transition-colors shrink-0"
+                    >
+                      Reactivar Examen
+                    </button>
+                  )}
                 </div>
               </div>
 
