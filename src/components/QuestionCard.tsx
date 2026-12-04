@@ -232,16 +232,40 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               )}
             </label>
             {isNumericExpected ? (
-              <input
-                type="text"
-                inputMode="decimal"
-                autoComplete="off"
-                disabled={disabled}
-                value={currentAnswer || ''}
-                onChange={(e) => onAnswerChange(question.id, e.target.value)}
-                placeholder="Ej. 4, 50, 3.14..."
-                className="w-full px-4 py-3.5 bg-slate-900/90 border border-slate-700 rounded-2xl text-white placeholder-slate-500 text-lg font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#1E3A5F] transition-all"
-              />
+              <div className="flex items-center space-x-2">
+                <button
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => {
+                    const str = String(currentAnswer || '').trim();
+                    if (str.startsWith('-')) {
+                      onAnswerChange(question.id, str.slice(1));
+                    } else if (str.startsWith('+')) {
+                      onAnswerChange(question.id, `-${str.slice(1)}`);
+                    } else {
+                      onAnswerChange(question.id, `-${str}`);
+                    }
+                  }}
+                  title="Cambiar signo positivo / negativo"
+                  className={`px-4 py-3.5 rounded-2xl border font-mono font-black text-lg transition-all shrink-0 ${
+                    String(currentAnswer || '').trim().startsWith('-')
+                      ? 'bg-[#1E3A5F] text-white border-[#1E3A5F] shadow-sm'
+                      : 'bg-[#F6F3EB] text-[#1E3A5F] border-stone-300 hover:bg-[#EAE4D7]'
+                  }`}
+                >
+                  +/−
+                </button>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  disabled={disabled}
+                  value={currentAnswer || ''}
+                  onChange={(e) => onAnswerChange(question.id, e.target.value)}
+                  placeholder="Ej. 4, -12, 50..."
+                  className="w-full px-4 py-3.5 bg-slate-900/90 border border-slate-700 rounded-2xl text-white placeholder-slate-500 text-lg font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#1E3A5F] transition-all"
+                />
+              </div>
             ) : (
               <textarea
                 rows={4}
