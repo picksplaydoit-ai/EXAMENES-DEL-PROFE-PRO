@@ -120,7 +120,7 @@
   .bg-pink-600,
   .bg-teal-600,
   .bg-\[\#1E3A5F\],
-  [class*="bg-gradient-to-"]:not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-purple-9"]):not([class*="from-amber-9"])
+  [class*="bg-gradient-to-"]:not(.bg-clip-text):not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-purple-9"]):not([class*="from-amber-9"])
 ),
 .mrwhite-theme :is(
   .bg-indigo-600,
@@ -132,7 +132,7 @@
   .bg-pink-600,
   .bg-teal-600,
   .bg-\[\#1E3A5F\],
-  [class*="bg-gradient-to-"]:not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-purple-9"]):not([class*="from-amber-9"])
+  [class*="bg-gradient-to-"]:not(.bg-clip-text):not([class*="from-slate-"]):not([class*="from-emerald-9"]):not([class*="from-rose-9"]):not([class*="from-indigo-9"]):not([class*="from-purple-9"]):not([class*="from-amber-9"])
 ) .text-white {
   color: #FFFFFF !important;
 }
