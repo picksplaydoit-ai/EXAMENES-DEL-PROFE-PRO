@@ -345,56 +345,56 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         id: 'tox_17',
         type: 'abierta',
         topic: 'Dosis-Respuesta (NOAEL)',
-        question: 'En una prueba con animales: de 0 a 15 mg/kg ningún animal presentó efectos dañinos; a 30 mg/kg aparecieron síntomas leves en el hígado; y a 120 mg/kg murió el 50%. ¿Cuál es el valor numérico del NOAEL en mg/kg? (Solo número, sin unidades).',
-        referenceAnswer: '15',
-        explanation: 'El NOAEL (Nivel sin Efecto Adverso Observado) es la dosis máxima sin efectos dañinos: 15 mg/kg.',
+        question: 'En una prueba con animales: de 0 a 200 mg/kg ningún animal presentó efectos dañinos; a 400 mg/kg aparecieron síntomas leves en el hígado; y a 1200 mg/kg murió el 50%. ¿Cuál es el valor numérico del NOAEL en mg/kg? (Escribe solo el número entero, sin unidades).',
+        referenceAnswer: '200',
+        explanation: 'El NOAEL (Nivel sin Efecto Adverso Observado) es la dosis máxima sin efectos dañinos: 200 mg/kg.',
         points: 2
       },
       {
         id: 'tox_18',
         type: 'abierta',
         topic: 'Dosis-Respuesta (LOAEL)',
-        question: 'Con los mismos datos (0 a 15 mg/kg sin efectos; 30 mg/kg primeros síntomas leves en hígado; 120 mg/kg murió el 50%), ¿cuál es el valor numérico del LOAEL en mg/kg? (Solo número, sin unidades).',
-        referenceAnswer: '30',
-        explanation: 'El LOAEL (Nivel Mínimo con Efecto Adverso Observado) es 30 mg/kg.',
+        question: 'Con los mismos datos (0 a 200 mg/kg sin efectos; 400 mg/kg primeros síntomas leves en hígado; 1200 mg/kg murió el 50%), ¿cuál es el valor numérico del LOAEL en mg/kg? (Escribe solo el número entero, sin unidades).',
+        referenceAnswer: '400',
+        explanation: 'El LOAEL (Nivel Mínimo con Efecto Adverso Observado) es 400 mg/kg.',
         points: 2
       },
       {
         id: 'tox_19',
         type: 'abierta',
         topic: 'Dosis-Respuesta (DL50)',
-        question: 'Con los mismos datos (0 a 15 mg/kg sin efectos; 30 mg/kg síntomas leves; 120 mg/kg murió el 50% de los animales), ¿cuál es el valor numérico de la DL50 en mg/kg? (Solo número, sin unidades).',
-        referenceAnswer: '120',
-        explanation: 'La Dosis Letal Media (DL50) es la dosis que provoca la muerte del 50% de los animales evaluados: 120 mg/kg.',
+        question: 'Con los mismos datos (0 a 200 mg/kg sin efectos; 400 mg/kg síntomas leves; 1200 mg/kg murió el 50% de los animales), ¿cuál es el valor numérico de la DL50 en mg/kg? (Escribe solo el número entero, sin unidades).',
+        referenceAnswer: '1200',
+        explanation: 'La Dosis Letal Media (DL50) es la dosis que provoca la muerte del 50% de los animales evaluados: 1200 mg/kg.',
         points: 2
       },
       {
         id: 'tox_20',
         type: 'abierta',
         topic: 'Cálculo de IDA',
-        question: 'Con base en el NOAEL anterior (15 mg/kg), calcula la Ingesta Diaria Admisible (IDA) en mg/kg/día. (Solo número, sin unidades).',
+        question: 'Con base en el NOAEL anterior (200 mg/kg), calcula la Ingesta Diaria Admisible (IDA) en mg/kg/día. (Escribe solo el número entero, sin unidades).',
         formula: 'IDA = NOAEL / 100',
-        referenceAnswer: '0.15',
-        explanation: 'IDA = 15 / 100 = 0.15 mg/kg/día.',
+        referenceAnswer: '2',
+        explanation: 'IDA = 200 / 100 = 2 mg/kg/día.',
         points: 2
       },
       {
         id: 'tox_21',
         type: 'abierta',
         topic: 'Cálculo de Exposición',
-        question: 'Usando la IDA calculada (0.15 mg/kg/día), ¿cuántos miligramos máximos al día puede consumir una persona de 50 kg sin rebasar su IDA? (Solo número, sin unidades).',
+        question: 'Usando la IDA calculada (2 mg/kg/día), ¿cuántos miligramos máximos al día puede consumir una persona de 50 kg sin rebasar su IDA? (Escribe solo el número entero, sin unidades).',
         formula: 'Consumo máximo (mg/día) = IDA × Peso (kg)',
-        referenceAnswer: '7.5',
-        explanation: '0.15 mg/kg/día × 50 kg = 7.5 mg/día.',
+        referenceAnswer: '100',
+        explanation: '2 mg/kg/día × 50 kg = 100 mg/día.',
         points: 3
       },
 
-      // SECCIÓN IV-B: CASOS DE CÁLCULO (5 pts / 2.5 pts c/u)
+      // SECCIÓN IV-B: CASOS DE CÁLCULO (20 pts / 10 pts c/u)
       {
         id: 'tox_22',
         type: 'abierta',
         topic: 'Caso 1: Solanina',
-        question: 'Caso 1 (Papas verdes): Un estudiante de 60 kg come 250 g (0.25 kg) de papas con 400 mg/kg de solanina. ¿Cuántos miligramos totales de solanina ingirió? (Solo número, sin unidades).',
+        question: 'Caso 1 (Papas verdes): Un estudiante de 50 kg come 250 g (0.25 kg) de papas con 400 mg/kg de solanina. ¿Cuántos miligramos totales de solanina ingirió? (Escribe solo el número entero, sin unidades).',
         formula: 'Tóxico ingerido (mg) = Concentración (mg/kg) × Cantidad consumida (kg)',
         referenceAnswer: '100',
         explanation: '400 mg/kg × 0.25 kg = 100 mg de solanina.',
@@ -404,60 +404,60 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         id: 'tox_23',
         type: 'abierta',
         topic: 'Caso 1: Solanina',
-        question: 'Caso 1 (continuación): Si el estudiante pesa 60 kg e ingirió 100 mg de solanina, ¿cuál fue la dosis recibida por kilogramo de peso corporal en mg/kg? (Solo número, truncado/redondeado a 2 decimales, ej. 1.66).',
+        question: 'Caso 1 (continuación): Si el estudiante pesa 50 kg e ingirió 100 mg de solanina, ¿cuál fue la dosis recibida por kilogramo de peso corporal en mg/kg? (Escribe solo el número entero, sin unidades).',
         formula: 'Dosis recibida (mg/kg) = Cantidad total ingerida (mg) / Peso (kg)',
-        referenceAnswer: '1.66',
-        explanation: '100 mg / 60 kg = 1.66 mg/kg (1.666... mg/kg).',
+        referenceAnswer: '2',
+        explanation: '100 mg / 50 kg = 2 mg/kg.',
         points: 4
       },
       {
         id: 'tox_24',
         type: 'opcion_multiple',
         topic: 'Caso 1: Solanina',
-        question: 'Caso 1 (evaluación): Sabiendo que para solanina NOAEL = 1 mg/kg y LOAEL = 2 mg/kg, y su dosis fue ~1.66 mg/kg, ¿presentará síntomas claros de intoxicación aguda?',
+        question: 'Caso 1 (evaluación): Sabiendo que para solanina NOAEL = 1 mg/kg y LOAEL = 3 mg/kg, y su dosis fue 2 mg/kg, ¿presentará síntomas claros de intoxicación aguda?',
         options: [
-          'No presentará síntomas claros, porque su dosis (1.66 mg/kg) es menor que el LOAEL (2 mg/kg), aunque superó el NOAEL.',
+          'No presentará síntomas claros, porque su dosis (2 mg/kg) es menor que el LOAEL (3 mg/kg), aunque superó el NOAEL.',
           'Sí presentará intoxicación aguda grave, porque superó el NOAEL (1 mg/kg).',
           'No hay ningún riesgo ni precaución, porque está por debajo del NOAEL.',
           'Sufrirá muerte inmediata por superar la dosis letal.'
         ],
         correctAnswer: 0,
-        explanation: 'Al quedar entre el NOAEL (1 mg/kg) y el LOAEL (2 mg/kg), está en zona de precaución sin síntomas claros de intoxicación aguda.',
+        explanation: 'Al quedar entre el NOAEL (1 mg/kg) y el LOAEL (3 mg/kg), está en zona de precaución sin síntomas claros de intoxicación aguda.',
         points: 2
       },
       {
         id: 'tox_25',
         type: 'abierta',
         topic: 'Caso 2: Pez Globo',
-        question: 'Caso 2 (Pez globo): Un turista de 75 kg consume 50 g (0.05 kg) de pez globo con 20 mg/kg de tetrodotoxina. ¿Cuántos miligramos totales de tetrodotoxina ingirió? (Solo número, sin unidades).',
-        formula: 'Tóxico ingerido (mg) = Concentración (mg/kg) × Cantidad consumida (kg)',
-        referenceAnswer: '1',
-        explanation: '20 mg/kg × 0.05 kg = 1 mg de tetrodotoxina.',
+        question: 'Caso 2 (Pez globo): Un turista de 50 kg consume 50 g (0.05 kg) de pez globo con 20,000 µg/kg de tetrodotoxina. ¿Cuántos microgramos (µg) totales de tetrodotoxina ingirió? (Escribe solo el número entero, sin unidades).',
+        formula: 'Tóxico ingerido (µg) = Concentración (µg/kg) × Cantidad consumida (kg)',
+        referenceAnswer: '1000',
+        explanation: '20,000 µg/kg × 0.05 kg = 1000 µg de tetrodotoxina.',
         points: 4
       },
       {
         id: 'tox_26',
         type: 'abierta',
         topic: 'Caso 2: Pez Globo',
-        question: 'Caso 2 (continuación): Si el turista pesa 75 kg e ingirió 1 mg de tetrodotoxina, ¿qué dosis recibió por kilogramo de peso en mg/kg? (Solo número con 4 decimales, sin unidades).',
-        formula: 'Dosis recibida (mg/kg) = Cantidad total ingerida (mg) / Peso (kg)',
-        referenceAnswer: '0.0133',
-        explanation: '1 mg / 75 kg = 0.0133 mg/kg.',
+        question: 'Caso 2 (continuación): Si el turista pesa 50 kg e ingirió 1000 µg de tetrodotoxina, ¿qué dosis recibió por kilogramo de peso en µg/kg? (Escribe solo el número entero, sin unidades).',
+        formula: 'Dosis recibida (µg/kg) = Cantidad total ingerida (µg) / Peso (kg)',
+        referenceAnswer: '20',
+        explanation: '1000 µg / 50 kg = 20 µg/kg.',
         points: 4
       },
       {
         id: 'tox_27',
         type: 'opcion_multiple',
         topic: 'Caso 2: Pez Globo',
-        question: 'Caso 2 (evaluación): Considerando que la DL50 de la tetrodotoxina es 0.01 mg/kg y recibió 0.0133 mg/kg, ¿su vida corre peligro mortal?',
+        question: 'Caso 2 (evaluación): Considerando que la DL50 de la tetrodotoxina es 10 µg/kg y recibió 20 µg/kg, ¿su vida corre peligro mortal?',
         options: [
-          'Sí corre peligro mortal, porque su dosis (0.0133 mg/kg) supera el valor de la DL50 (0.01 mg/kg).',
-          'No corre peligro, porque 1 mg es una cantidad muy pequeña.',
+          'Sí corre peligro mortal, porque su dosis (20 µg/kg) supera el valor de la DL50 (10 µg/kg).',
+          'No corre peligro, porque 1000 µg es una cantidad muy pequeña.',
           'Solo presentará síntomas leves porque la tetrodotoxina se destruye en el estómago.',
-          'No corre peligro porque su peso de 75 kg lo protege completamente.'
+          'No corre peligro porque su peso de 50 kg lo protege completamente.'
         ],
         correctAnswer: 0,
-        explanation: 'Su dosis recibida (0.0133 mg/kg) supera la DL50 (0.01 mg/kg), por lo que representa un riesgo mortal.',
+        explanation: 'Su dosis recibida (20 µg/kg) supera la DL50 (10 µg/kg), por lo que representa un riesgo mortal.',
         points: 2
       }
     ],
