@@ -242,7 +242,6 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         type: 'abierta',
         topic: 'Balance Superficial (NOM-011-CONAGUA-2015)',
         question: 'Ejercicio 1 (Superficial): En un tramo de una cuenca superficial, las estaciones hidrométricas registran un escurrimiento natural medio propio (A) de 240 hm³/año. Los títulos de concesión inscritos en el REPDA (C) suman 175 hm³/año y la reserva ambiental obligatoria (R) es de 45 hm³/año. Calcula la disponibilidad media anual (D) en hm³/año. (Escribe únicamente el número entero, sin unidades).',
-        formula: 'D = A - (C + R)',
         referenceAnswer: '20',
         explanation: 'D = 240 - (175 + 45) = 240 - 220 = 20 hm³/año (superávit).',
         points: 13
@@ -252,7 +251,6 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         type: 'abierta',
         topic: 'Balance Subterráneo (NOM-011-CONAGUA-2015)',
         question: 'Ejercicio 2 (Subterráneo): Un acuífero tiene una recarga total media anual (Rt) de 85 hm³/año. La descarga natural hacia manantiales y cuerpos superficiales (Dn) es de 18 hm³/año, mientras que los pozos censados en el REPDA extraen un total anual (E) de 79 hm³/año. Calcula la disponibilidad media anual (D) en hm³/año (incluye signo negativo si hay déficit). (Escribe únicamente el número entero, sin unidades).',
-        formula: 'D = Rt - (Dn + E)',
         referenceAnswer: '-12',
         explanation: 'D = 85 - (18 + 79) = 85 - 97 = -12 hm³/año (déficit / acuífero sobreexplotado).',
         points: 13
@@ -262,7 +260,6 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         type: 'abierta',
         topic: 'Dictamen de Disponibilidad (NOM-011-CONAGUA-2015)',
         question: 'Ejercicio 3 (Balance con nueva solicitud): Una cuenca presenta un escurrimiento natural medio (A) de 315 hm³/año, concesiones vigentes (C) por 215 hm³/año y una reserva ecológica (R) de 60 hm³/año. Si un parque industrial solicita una nueva concesión por 15 hm³/año, ¿cuántos hm³/año quedarían aún disponibles después de autorizar dicha concesión? (Escribe únicamente el número entero, sin unidades).',
-        formula: 'D_restante = A - (C + R) - C_nueva',
         referenceAnswer: '25',
         explanation: 'Disponibilidad inicial: 315 - (215 + 60) = 40 hm³/año. Tras restar la solicitud de 15 hm³/año quedan 25 hm³/año.',
         points: 13
@@ -616,13 +613,12 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         points: 4
       },
 
-      // 7 EJERCICIOS DE CÁLCULO (4 pts c/u = 28 pts; respuestas enteras sin unidades)
+      // 7 EJERCICIOS DE CÁLCULO (4 pts c/u = 28 pts; respuestas enteras sin unidades, independientes y sin fórmulas)
       {
         id: 'tox_24',
         type: 'abierta',
         topic: 'Cálculo 1: Curva Dosis-Respuesta (IDA)',
-        question: 'Cálculo 1: En un ensayo toxicológico de un antioxidante para aceites, las ratas no presentaron efectos a 300 mg/kg/día (dosis máxima sin alteraciones), mostraron enzimas hepáticas elevadas a 600 mg/kg/día y murió el 50% a 1800 mg/kg/día. Calcula la Ingesta Diaria Admisible (IDA) en mg/kg/día aplicando el factor de seguridad de 100. (Escribe solo el número entero, sin unidades).',
-        formula: 'IDA = NOAEL / 100',
+        question: 'Cálculo 1: En un ensayo toxicológico de un antioxidante para aceites, las ratas no presentaron efectos a 300 mg/kg/día (dosis máxima sin alteraciones), mostraron enzimas hepáticas elevadas a 600 mg/kg/día y murió el 50% a 1800 mg/kg/día. Calcula la Ingesta Diaria Admisible (IDA) en mg/kg/día aplicando el factor de seguridad estándar. (Escribe solo el número entero, sin unidades).',
         referenceAnswer: '3',
         explanation: 'El NOAEL es 300 mg/kg/día; dividiendo entre el factor de seguridad 100: IDA = 300 / 100 = 3 mg/kg/día.',
         points: 4
@@ -631,8 +627,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         id: 'tox_25',
         type: 'abierta',
         topic: 'Cálculo 2: Límite Diario por Peso',
-        question: 'Cálculo 2: Si un aditivo alimentario tiene una IDA de 4 mg/kg/día, ¿cuántos miligramos máximos al día puede consumir un adulto de 70 kg sin rebasar su IDA? (Escribe solo el número entero, sin unidades).',
-        formula: 'Consumo máximo (mg/día) = IDA × Peso (kg)',
+        question: 'Cálculo 2: Si un conservador alimentario tiene una IDA de 4 mg/kg/día, ¿cuántos miligramos máximos al día puede consumir un adulto de 70 kg sin rebasar su IDA? (Escribe solo el número entero, sin unidades).',
         referenceAnswer: '280',
         explanation: '4 mg/kg/día × 70 kg = 280 mg/día.',
         points: 4
@@ -641,8 +636,7 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         id: 'tox_26',
         type: 'abierta',
         topic: 'Cálculo 3: Solanina Total',
-        question: 'Cálculo 3: Un joven de 60 kg prepara un platillo con 300 g (0.3 kg) de papas verdes cuyo análisis indica 400 mg de solanina por kilogramo (400 mg/kg). ¿Cuántos miligramos totales de solanina ingirió? (Escribe solo el número entero, sin unidades).',
-        formula: 'Tóxico ingerido (mg) = Concentración (mg/kg) × Cantidad consumida (kg)',
+        question: 'Cálculo 3: Un joven prepara un platillo con 300 g (0.3 kg) de papas verdes cuyo análisis indica 400 mg de solanina por kilogramo (400 mg/kg). ¿Cuántos miligramos totales de solanina ingirió? (Escribe solo el número entero, sin unidades).',
         referenceAnswer: '120',
         explanation: '400 mg/kg × 0.3 kg = 120 mg de solanina.',
         points: 4
@@ -650,11 +644,10 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
       {
         id: 'tox_27',
         type: 'abierta',
-        topic: 'Cálculo 4: Dosis de Solanina por Peso',
-        question: 'Cálculo 4: Con los datos del problema anterior (el joven pesa 60 kg e ingirió 120 mg de solanina), ¿cuál fue la dosis recibida por kilogramo de peso corporal en mg/kg? (Escribe solo el número entero, sin unidades).',
-        formula: 'Dosis recibida (mg/kg) = Cantidad total ingerida (mg) / Peso (kg)',
-        referenceAnswer: '2',
-        explanation: '120 mg / 60 kg = 2 mg/kg (igualando el LOAEL de la solanina).',
+        topic: 'Cálculo 4: Dosis por Peso Corporal',
+        question: 'Cálculo 4: Una persona de 65 kg consume una porción de alimento contaminado que le aporta en total 195 mg de un alcaloide vegetal. ¿Cuál fue la dosis recibida por kilogramo de peso corporal en mg/kg? (Escribe solo el número entero, sin unidades).',
+        referenceAnswer: '3',
+        explanation: '195 mg / 65 kg = 3 mg/kg.',
         points: 4
       },
       {
@@ -662,7 +655,6 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         type: 'abierta',
         topic: 'Cálculo 5: Patulina en Jugo Artesanal',
         question: 'Cálculo 5: Una niña de 20 kg bebe 500 mL (0.5 L) de jugo de manzana artesanal contaminado con 120 µg/L de patulina. ¿Cuántos microgramos (µg) totales de patulina consumió? (Escribe solo el número entero, sin unidades).',
-        formula: 'Tóxico ingerido (µg) = Concentración (µg/L) × Volumen consumido (L)',
         referenceAnswer: '60',
         explanation: '120 µg/L × 0.5 L = 60 µg de patulina.',
         points: 4
@@ -672,19 +664,17 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
         type: 'abierta',
         topic: 'Cálculo 6: Cafeína en Bebidas Energéticas',
         question: 'Cálculo 6: Una estudiante de 50 kg consume 2 latas de bebida energética durante la noche; cada lata aporta 200 mg de cafeína. ¿Qué dosis total por kilogramo de peso corporal recibió en mg/kg? (Escribe solo el número entero, sin unidades).',
-        formula: 'Dosis (mg/kg) = (Latas × mg/lata) / Peso (kg)',
         referenceAnswer: '8',
-        explanation: '(2 × 200 mg) / 50 kg = 400 mg / 50 kg = 8 mg/kg (superando el LOAEL de 6 mg/kg).',
+        explanation: '(2 × 200 mg) / 50 kg = 400 mg / 50 kg = 8 mg/kg.',
         points: 4
       },
       {
         id: 'tox_30',
         type: 'abierta',
         topic: 'Cálculo 7: Metilmercurio en Tiburón',
-        question: 'Cálculo 7: Un deportista de 75 kg consume 250 g (0.25 kg) de filete de tiburón que contiene 1,200 µg/kg de metilmercurio (1.2 mg/kg). ¿Cuál es la dosis recibida por kilogramo de peso en µg/kg? (Escribe solo el número entero, sin unidades).',
-        formula: 'Dosis (µg/kg) = (Concentración (µg/kg) × Cantidad (kg)) / Peso (kg)',
+        question: 'Cálculo 7: Un deportista de 75 kg consume 250 g (0.25 kg) de filete de tiburón que contiene 1,200 µg/kg de metilmercurio. ¿Cuál es la dosis recibida por kilogramo de peso en µg/kg? (Escribe solo el número entero, sin unidades).',
         referenceAnswer: '4',
-        explanation: '(1,200 µg/kg × 0.25 kg) / 75 kg = 300 µg / 75 kg = 4 µg/kg (0.004 mg/kg).',
+        explanation: '(1,200 µg/kg × 0.25 kg) / 75 kg = 300 µg / 75 kg = 4 µg/kg.',
         points: 4
       }
     ],
