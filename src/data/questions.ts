@@ -275,390 +275,417 @@ export const PREDEFINED_SAVED_EXAMS: SavedExam[] = [
   {
     id: 'exam_extraordinario_toxicologia_alimentos',
     title: 'Extraordinario de Toxicología de Alimentos',
-    description: 'Examen Extraordinario Integrado (100 pts): Opción Múltiple (36), Completa la Oración (15), Toxicidad Comparada (18) y Cálculos Dosis-Respuesta (31).',
+    description: 'Evaluación Integral (30 reactivos · 100 pts): 23 reactivos teóricos basados en la guía (72 pts) + 7 ejercicios numéricos enteros (28 pts).',
     questions: [
-      // SECCIÓN I: OPCIÓN MÚLTIPLE (12 pts / 1 pt c/u)
       {
         id: 'tox_1',
         type: 'opcion_multiple',
         topic: 'Conceptos Básicos',
-        question: '¿Cómo se define correctamente el término xenobiótico dentro del estudio de los alimentos?',
+        question: '¿Cómo se define un xenobiótico dentro de la toxicología alimentaria?',
         options: [
-          'Nutriente esencial presente de forma natural en frutas y verduras frescas.',
-          'Sustancia química extraña al organismo que ingresa por dieta o ambiente.',
-          'Microorganismo benéfico empleado para fermentar productos lácteos.',
-          'Enzima digestiva producida por el páncreas para degradar las grasas.'
+          'Nutriente esencial que aporta energía inmediata al metabolismo celular.',
+          'Sustancia química extraña al organismo (natural o sintética) que ingresa por dieta o ambiente sin función nutricional.',
+          'Enzima digestiva producida por el intestino delgado para absorber vitaminas.',
+          'Microorganismo probiótico utilizado en la fermentación de lácteos.'
         ],
         correctAnswer: 1,
-        explanation: 'Un xenobiótico es cualquier sustancia química ajena al metabolismo normal del organismo que ingresa por la dieta o el ambiente.',
+        explanation: 'Un xenobiótico es cualquier compuesto químico extraño al organismo humano que ingresa por alimentos, agua o ambiente y no aporta nutrientes ni energía.',
         points: 3
       },
       {
         id: 'tox_2',
         type: 'opcion_multiple',
-        topic: 'Ruta ADME',
-        question: 'Durante el recorrido de un tóxico en el cuerpo (ruta ADME), ¿qué etapa corresponde al conjunto de reacciones enzimáticas en el hígado que modifican la sustancia para volverla más soluble en agua y facilitar su salida?',
+        topic: 'Órgano Diana',
+        question: 'En toxicología, el tejido u órgano específico donde una sustancia se concentra o ejerce su efecto adverso principal (por ejemplo, el sistema nervioso para la tetrodotoxina) se denomina:',
         options: [
-          'Absorción intestinal hacia los capilares sanguíneos.',
-          'Distribución plasmática hacia los tejidos periféricos.',
-          'Metabolismo o biotransformación química del compuesto.',
-          'Excreción definitiva a través de la orina o las heces.'
+          'Sitio de excreción',
+          'Órgano diana (u órgano blanco)',
+          'Barrera enzimática',
+          'Factor antinutricional'
         ],
-        correctAnswer: 2,
-        explanation: 'El metabolismo o biotransformación hepática convierte los xenobióticos liposolubles en metabolitos más polares (hidrosolubles).',
+        correctAnswer: 1,
+        explanation: 'El órgano diana u órgano blanco es aquel tejido donde el tóxico tiene mayor afinidad y causa su daño principal.',
         points: 3
       },
       {
         id: 'tox_3',
         type: 'opcion_multiple',
-        topic: 'Ruta ADME',
-        question: 'En la misma ruta ADME, ¿cómo se denomina la etapa en la que la sustancia tóxica atraviesa las paredes del intestino delgado para ingresar al torrente sanguíneo?',
+        topic: 'Ruta ADME: Absorción',
+        question: 'Durante la etapa de absorción en la ruta ADME, ¿qué tipo de sustancias atraviesan con mayor facilidad las membranas celulares de las vellosidades del intestino delgado?',
         options: [
-          'Absorción a través de la mucosa del tubo digestivo.',
-          'Distribución selectiva mediante proteínas de la sangre.',
-          'Metabolismo oxidativo realizado por enzimas hepáticas.',
-          'Excreción biliar hacia el contenido del intestino grueso.'
+          'Las sustancias insolubles de muy alto peso molecular.',
+          'Las sustancias liposolubles (afines a las grasas).',
+          'Únicamente los minerales inorgánicos ionizados.',
+          'Las proteínas intactas sin digestión enzimática.'
         ],
-        correctAnswer: 0,
-        explanation: 'La absorción es el paso del compuesto desde el lumen gastrointestinal hacia la circulación sanguínea o linfática.',
+        correctAnswer: 1,
+        explanation: 'Debido a la naturaleza lipídica de las membranas celulares, las sustancias liposolubles se absorben con mayor facilidad.',
         points: 3
       },
       {
         id: 'tox_4',
         type: 'opcion_multiple',
-        topic: 'Toxicocinética',
-        question: 'En toxicología, ¿qué significa el concepto de órgano diana (u órgano blanco)?',
+        topic: 'Ruta ADME: Distribución',
+        question: '¿Qué etapa de la ruta ADME corresponde al transporte del xenobiótico a través del torrente sanguíneo hacia distintos tejidos, dependiendo de su afinidad química y unión a proteínas plasmáticas?',
         options: [
-          'El órgano digestivo por donde ingresa el alimento contaminado al cuerpo.',
-          'El tejido u órgano específico donde un tóxico se acumula y causa su daño principal.',
-          'La glándula encargada de producir enzimas para digerir los carbohidratos.',
-          'El órgano encargado exclusivamente de filtrar la sangre para formar orina.'
+          'Absorción',
+          'Distribución',
+          'Biotransformación',
+          'Excreción'
         ],
         correctAnswer: 1,
-        explanation: 'El órgano diana es el sitio anatómico donde el tóxico ejerce su efecto adverso principal o se acumula preferentemente.',
+        explanation: 'La distribución es el traslado del compuesto por la sangre hacia los órganos y tejidos del cuerpo.',
         points: 3
       },
       {
         id: 'tox_5',
         type: 'opcion_multiple',
-        topic: 'Tóxicos vs Antinutrientes',
-        question: '¿Cuál es la diferencia fundamental entre un compuesto tóxico y un factor antinutricional (antinutriente)?',
+        topic: 'Ruta ADME: Metabolismo',
+        question: '¿Cuál es el propósito principal del metabolismo o biotransformación hepática frente a un xenobiótico?',
         options: [
-          'El tóxico daña células u órganos, mientras el antinutriente impide absorber nutrientes.',
-          'El tóxico solo tiene origen sintético, mientras el antinutriente es siempre natural.',
-          'El tóxico actúa de forma lenta, mientras el antinutriente causa la muerte inmediata.',
-          'El tóxico se elimina al hervir el alimento, mientras el antinutriente nunca se destruye.'
+          'Almacenarlo de forma permanente en el tejido adiposo.',
+          'Modificar su estructura química para volverlo más polar e hidrosoluble y facilitar su eliminación.',
+          'Convertirlo en un nutriente esencial para el crecimiento celular.',
+          'Impedir su llegada a los riñones y a la vía biliar.'
         ],
-        correctAnswer: 0,
-        explanation: 'Los tóxicos causan daño celular o sistémico directo, mientras que los antinutrientes interfieren con la digestión o absorción de nutrientes.',
+        correctAnswer: 1,
+        explanation: 'Las enzimas hepáticas transforman el xenobiótico en metabolitos más hidrosolubles para poder excretarlo, aunque a veces generen metabolitos más reactivos.',
         points: 3
       },
       {
         id: 'tox_6',
         type: 'opcion_multiple',
-        topic: 'Ecotoxicología',
-        question: '¿Qué diferencia existe entre bioacumulación y biomagnificación en un ecosistema acuático?',
+        topic: 'Ruta ADME: Excreción',
+        question: '¿Cuáles son las dos vías principales mediante las cuales el organismo realiza la excreción definitiva de un tóxico o sus metabolitos?',
         options: [
-          'La bioacumulación ocurre dentro de un individuo en su vida; la biomagnificación aumenta al subir en la cadena alimentaria.',
-          'La bioacumulación solo ocurre en plantas terrestres; la biomagnificación sucede únicamente en aves marinas.',
-          'La bioacumulación destruye las toxinas con el tiempo; la biomagnificación las vuelve nutrientes esenciales.',
-          'La bioacumulación ocurre al cocinar el pescado; la biomagnificación sucede durante su congelación.'
+          'Vía pulmonar y vía cutánea exclusivamente.',
+          'Vía renal (orina) y vía biliar/fecal (heces).',
+          'Vía linfática y secreción salival.',
+          'Vía gástrica y absorción intestinal.'
         ],
-        correctAnswer: 0,
-        explanation: 'La bioacumulación sucede en un organismo a lo largo de su vida; la biomagnificación incrementa la concentración entre niveles tróficos.',
+        correctAnswer: 1,
+        explanation: 'La eliminación ocurre principalmente a través de la orina (vía renal) y las heces (vía biliar/fecal).',
         points: 3
       },
       {
         id: 'tox_7',
         type: 'opcion_multiple',
-        topic: 'Toxinas Marinas',
-        question: '¿Cuál de las siguientes toxinas marinas se concentra en vísceras y piel del pez globo (fugu) y bloquea los canales de sodio provocando parálisis muscular?',
+        topic: 'Tóxicos vs Antinutrientes',
+        question: 'Los fitatos y oxalatos presentes en cereales y semillas atrapan minerales como hierro, calcio y zinc impidiendo su absorción intestinal, sin destruir directamente células u órganos. Por ello se clasifican como:',
         options: [
-          'Solanina producida por brotes verdes en tubérculos almacenados.',
-          'Tetrodotoxina acumulada en tejidos de peces tetraodóntidos.',
-          'Aflatoxina generada por mohos en granos almacenados con humedad.',
-          'Acrilamida formada al freír alimentos ricos en almidón y azúcares.'
+          'Micotoxinas hepatotóxicas',
+          'Factores antinutricionales (antinutrientes)',
+          'Compuestos neurotóxicos agudos',
+          'Contaminantes de Maillard'
         ],
         correctAnswer: 1,
-        explanation: 'La tetrodotoxina es una potente neurotoxina termoestable que bloquea los canales de sodio dependientes de voltaje.',
+        explanation: 'Los antinutrientes interfieren con la digestión o absorción de nutrientes esenciales sin causar daño celular directo.',
         points: 3
       },
       {
         id: 'tox_8',
         type: 'opcion_multiple',
-        topic: 'Toxinas Marinas',
-        question: 'La ciguatoxina es una toxina marina termoestable que se biomagnifica en peces grandes de arrecife (como barracuda o mero) y tiene su origen en:',
+        topic: 'Estabilidad Térmica',
+        question: 'Los inhibidores de tripsina presentes en frijoles y soya crudos pierden su actividad tras una cocción húmeda completa. Esto demuestra que son agentes:',
         options: [
-          'Microalgas marinas tóxicas consumidas por peces herbívoros pequeños.',
-          'Metales pesados vertidos al océano por industrias petroquímicas.',
-          'Bacterias que descomponen el pescado cuando pierde la cadena de frío.',
-          'Microplásticos degradados que flotan en zonas costeras tropicales.'
+          'Termoestables',
+          'Termolábiles',
+          'Bioacumulables',
+          'Carcinogénicos'
         ],
-        correctAnswer: 0,
-        explanation: 'La ciguatoxina es producida por dinoflagelados (microalgas marinas) como Gambierdiscus toxicus.',
+        correctAnswer: 1,
+        explanation: 'Los agentes termolábiles se desnaturalizan o destruyen por acción del calor durante la cocción.',
         points: 3
       },
       {
         id: 'tox_9',
-        type: 'opcion_multiple',
-        topic: 'Micotoxinas',
-        question: '¿Cuál de los siguientes ejemplos corresponde a una micotoxina producida por hongos en cereales y cacahuates mal almacenados cuyo órgano diana principal es el hígado?',
-        options: [
-          'Amigdalina presente en las semillas amargas de durazno y almendra.',
-          'Aflatoxina generada por especies de Aspergillus en ambientes húmedos.',
-          'Ciguatoxina acumulada en la carne de barracudas y meros tropicales.',
-          'Histamina formada en el atún fresco cuando se deja sin refrigerar.'
-        ],
-        correctAnswer: 1,
-        explanation: 'Las aflatoxinas (Aspergillus flavus y A. parasiticus) son altamente hepatotóxicas y carcinogénicas.',
+        type: 'verdadero_falso',
+        topic: 'Estabilidad Térmica',
+        question: 'La toxina botulínica producida por Clostridium botulinum es un agente termolábil que se destruye si el alimento se somete a ebullición durante al menos 10 minutos.',
+        options: ['Verdadero', 'Falso'],
+        correctAnswer: 0,
+        explanation: 'Verdadero: A diferencia de las esporas, la toxina botulínica es termolábil y se inactiva con ebullición sostenida.',
         points: 3
       },
       {
         id: 'tox_10',
         type: 'opcion_multiple',
-        topic: 'Tóxicos por Procesamiento',
-        question: 'Durante la fritura u horneado a más de 120 °C de papas o pan, ocurre la Reacción de Maillard, la cual origina un compuesto tóxico llamado:',
+        topic: 'Estabilidad Térmica',
+        question: '¿Cuál de los siguientes grupos contiene ÚNICAMENTE agentes termoestables que NO se eliminan con la cocción doméstica habitual?',
         options: [
-          'Histamina derivada de la descomposición bacteriana de aminoácidos.',
-          'Acrilamida formada entre azúcares reductores y el aminoácido asparagina.',
-          'Tetrodotoxina concentrada en los tejidos internos de especies marinas.',
-          'Solanina sintetizada por la exposición prolongada de tubérculos a la luz.'
+          'Inhibidores de tripsina y toxina botulínica.',
+          'Aflatoxinas, patulina, ciguatoxina y tetrodotoxina.',
+          'Vitamina C e inhibidores de tripsina.',
+          'Enzimas pancreáticas y toxina botulínica.'
         ],
         correctAnswer: 1,
-        explanation: 'La acrilamida se forma a altas temperaturas (> 120 °C) por reacción entre asparagina libre y azúcares reductores.',
+        explanation: 'Las micotoxinas (aflatoxinas, patulina) y las toxinas marinas (ciguatoxina, tetrodotoxina) resisten la cocción convencional.',
         points: 3
       },
       {
         id: 'tox_11',
         type: 'opcion_multiple',
-        topic: 'Aditivos Alimentarios',
-        question: '¿Cuál es la función tecnológica principal de agregar nitritos de sodio durante la elaboración de embutidos como jamón y salchicha?',
+        topic: 'Ecotoxicología',
+        question: 'Cuando un pez que vive varios años en aguas con metilmercurio acumula cada vez más metal en su músculo porque lo absorbe más rápido de lo que lo excreta, ocurre el fenómeno de:',
         options: [
-          'Endulzar la mezcla cárnica y aportar una textura crujiente al freírse.',
-          'Fijar el color rosado típico e inhibir a Clostridium botulinum.',
-          'Reducir el porcentaje de grasa saturada y aumentar el valor proteico.',
-          'Eliminar la humedad interna para evitar la refrigeración del producto.'
+          'Biotransformación hepática',
+          'Bioacumulación',
+          'Reacción de Maillard',
+          'Desnaturalización térmica'
         ],
         correctAnswer: 1,
-        explanation: 'Los nitritos preservan el color curado y previenen el crecimiento de Clostridium botulinum y su toxina.',
+        explanation: 'La bioacumulación es el incremento progresivo de un tóxico dentro de un mismo individuo a lo largo de su vida.',
         points: 3
       },
       {
         id: 'tox_12',
         type: 'opcion_multiple',
-        topic: 'Aditivos Alimentarios',
-        question: '¿Qué riesgo toxicológico ocurre si se excede el límite de nitritos en embutidos y estos se someten a fritura con temperaturas muy altas?',
+        topic: 'Ecotoxicología',
+        question: '¿Por qué los depredadores situados en la cima de la red trófica (tiburones, peces espada o barracudas) presentan concentraciones miles de veces mayores de toxinas que el agua o las microalgas?',
         options: [
-          'Se transforman en vitaminas hidrosolubles que alteran el metabolismo.',
-          'Reaccionan con aminas secundarias formando nitrosaminas carcinogénicas.',
-          'Generan compuestos amargos que destruyen las proteínas del músculo.',
-          'Producen una fermentación ácida que hincha el empaque al vacío.'
+          'Por el fenómeno de biomagnificación (magnificación trófica) al consumir cientos de presas contaminadas.',
+          'Porque sintetizan metales pesados en su hígado de forma natural.',
+          'Porque las toxinas se vuelven hidrosolubles al subir en la cadena alimentaria.',
+          'Porque la cocción del pescado concentra los nutrientes en el músculo.'
         ],
-        correctAnswer: 1,
-        explanation: 'El exceso de nitritos con aminas secundarias a alta temperatura genera nitrosaminas, compuestos altamente carcinogénicos.',
+        correctAnswer: 0,
+        explanation: 'La biomagnificación incrementa la concentración del tóxico conforme se asciende en los niveles de la cadena alimentaria.',
         points: 3
       },
-
-      // SECCIÓN II: COMPLETA LA ORACIÓN (5 pts)
       {
         id: 'tox_13',
-        type: 'relacionar',
-        topic: 'Completa la Oración',
-        question: 'Relaciona cada enunciado con la palabra correcta del banco de respuestas para completar la oración (3 pts por cada pareja):',
-        pairs: [
-          {
-            id: 'tp_1',
-            left: 'Los inhibidores de tripsina en frijoles crudos se destruyen al hervirlos; por ello son compuestos de tipo:',
-            right: 'Termolábil'
-          },
-          {
-            id: 'tp_2',
-            left: 'Etapa final de la ruta ADME donde se expulsan metabolitos tóxicos por orina o heces:',
-            right: 'Excreción'
-          },
-          {
-            id: 'tp_3',
-            left: 'Cantidad máxima de aditivo que se puede consumir diariamente toda la vida sin riesgo:',
-            right: 'IDA'
-          },
-          {
-            id: 'tp_4',
-            left: 'Fenómeno en que un depredador grande acumula altísimas concentraciones de mercurio o ciguatoxina:',
-            right: 'Biomagnificación'
-          },
-          {
-            id: 'tp_5',
-            left: 'La tetrodotoxina del pez globo no se destruye al hervir ni freír; es una toxina:',
-            right: 'Termoestable'
-          }
+        type: 'opcion_multiple',
+        topic: 'Tóxicos Vegetales',
+        question: '¿Qué condición favorece la síntesis de solanina en las papas (Solanum tuberosum) y cuál es su comportamiento frente al calor?',
+        options: [
+          'Refrigeración a 4 °C; se destruye por completo al hervirlas 5 minutos.',
+          'Almacenamiento iluminado o prolongado (zonas verdes y brotes); es resistente al calor.',
+          'Falta de humedad en bodega; se elimina pelando superficialmente la cáscara cocida.',
+          'Fermentación láctica; actúa únicamente como factor antinutricional termolábil.'
         ],
-        explanation: '1) Termolábil, 2) Excreción, 3) IDA, 4) Biomagnificación, 5) Termoestable.',
-        points: 15
+        correctAnswer: 1,
+        explanation: 'La luz y el envejecimiento disparan la solanina (zonas verdes/brotes), un glicoalcaloide termoestable que irrita la mucosa e inhibe enzimas nerviosas.',
+        points: 3
       },
-
-      // SECCIÓN III-A: SELECCIÓN DEL ALIMENTO MÁS TÓXICO (2 pts / 1 pt c/u)
       {
         id: 'tox_14',
         type: 'opcion_multiple',
-        topic: 'Comparación de Riesgo',
-        question: 'Pareja 1: Selecciona el alimento que representa un MAYOR riesgo toxicológico:',
+        topic: 'Micotoxinas',
+        question: 'Micotoxina termoestable producida por Penicillium expansum en manzanas golpeadas o parcialmente podridas que suele contaminar jugos y purés artesanales, afectando el sistema gastrointestinal y renal:',
         options: [
-          'Frijoles bien cocidos y hervidos durante 45 minutos.',
-          'Cacahuates almacenados en bodega húmeda con manchas de moho verde.'
+          'Solanina',
+          'Patulina',
+          'Acrilamida',
+          'Ciguatoxina'
         ],
         correctAnswer: 1,
-        explanation: 'Los cacahuates con moho contienen aflatoxinas (micotoxinas termoestables hepatotóxicas), mientras los frijoles cocidos ya perdieron sus antinutrientes termolábiles.',
+        explanation: 'La patulina es sintetizada por Penicillium expansum en manzanas dañadas y resiste la pasteurización.',
         points: 3
       },
       {
         id: 'tox_15',
         type: 'opcion_multiple',
-        topic: 'Comparación de Riesgo',
-        question: 'Pareja 2: Selecciona el alimento que representa un MAYOR riesgo toxicológico:',
+        topic: 'Micotoxinas',
+        question: '¿Por qué limpiar superficialmente el moho o tostar maíz y cacahuates contaminados por Aspergillus flavus NO elimina el riesgo para el consumidor?',
         options: [
-          'Filete de pez pequeño herbívoro capturado en aguas limpias.',
-          'Filete de barracuda grande capturada en arrecife tropical.'
+          'Porque el hongo convierte las proteínas en inhibidores de tripsina.',
+          'Porque las aflatoxinas son termoestables, difunden al interior y tienen potente efecto hepatotóxico y carcinogénico.',
+          'Porque al tostarlos las aflatoxinas se transforman en nitrosaminas volátiles.',
+          'Porque los mohos son termolábiles pero producen acrilamida en frío.'
         ],
         correctAnswer: 1,
-        explanation: 'La barracuda grande está en la cima de la cadena trófica y biomagnifica ciguatoxina termoestable proveniente de peces pequeños y microalgas.',
+        explanation: 'Las aflatoxinas resisten el tostado y tienen al hígado como órgano diana principal.',
         points: 3
       },
-
-      // SECCIÓN III-B: ORDENAMIENTO DE TOXICIDAD AGUDA (3 pts)
       {
         id: 'tox_16',
-        type: 'relacionar',
-        topic: 'Ordenamiento por DL50',
-        question: 'Ordena las siguientes sustancias de menor a mayor toxicidad aguda según su DL50 oral (1 = MENOS tóxica, 4 = MÁS tóxica):',
-        pairs: [
-          { id: 'ord_1', left: 'Solanina (DL50 = 590 mg/kg)', right: '1 (Menos tóxica)' },
-          { id: 'ord_2', left: 'Cafeína (DL50 = 192 mg/kg)', right: '2' },
-          { id: 'ord_3', left: 'Aflatoxina B1 (DL50 = 0.5 mg/kg)', right: '3' },
-          { id: 'ord_4', left: 'Tetrodotoxina (DL50 = 0.01 mg/kg)', right: '4 (Más tóxica)' }
+        type: 'opcion_multiple',
+        topic: 'Toxinas Marinas',
+        question: 'Además de dolor abdominal y debilidad muscular, ¿qué síntoma neurológico peculiar caracteriza a la intoxicación por ciguatoxina (ciguatera)?',
+        options: [
+          'Pérdida inmediata de la visión nocturna.',
+          'Inversión térmica (sentir ardor o quemazón al tocar objetos fríos).',
+          'Coloración azulada de las uñas sin afectación nerviosa.',
+          'Aumento brusco de la temperatura corporal mayor a 42 °C.'
         ],
-        explanation: 'A menor DL50, mayor toxicidad aguda. Orden de menor a mayor toxicidad: Solanina (1) < Cafeína (2) < Aflatoxina B1 (3) < Tetrodotoxina (4).',
-        points: 12
+        correctAnswer: 1,
+        explanation: 'La ciguatera produce parestesias e inversión térmica característica al contacto con objetos o líquidos fríos.',
+        points: 3
       },
-
-      // SECCIÓN IV-A: INTERPRETACIÓN DOSIS-RESPUESTA E IDA (3 pts)
       {
         id: 'tox_17',
-        type: 'abierta',
-        topic: 'Dosis-Respuesta (NOAEL)',
-        question: 'En una prueba con animales: de 0 a 200 mg/kg ningún animal presentó efectos dañinos; a 400 mg/kg aparecieron síntomas leves en el hígado; y a 1200 mg/kg murió el 50%. ¿Cuál es el valor numérico del NOAEL en mg/kg? (Escribe solo el número entero, sin unidades).',
-        referenceAnswer: '200',
-        explanation: 'El NOAEL (Nivel sin Efecto Adverso Observado) es la dosis máxima sin efectos dañinos: 200 mg/kg.',
-        points: 2
+        type: 'opcion_multiple',
+        topic: 'Toxinas Marinas',
+        question: '¿Cuál es el mecanismo de acción de la tetrodotoxina del pez globo (fugu) que puede provocar la muerte por paro respiratorio?',
+        options: [
+          'Destruye los glóbulos rojos impidiendo el transporte de oxígeno.',
+          'Bloquea selectivamente los canales de sodio dependientes de voltaje en neuronas motoras.',
+          'Inhibe la enzima tripsina en el páncreas evitando la absorción de aminoácidos.',
+          'Reacciona con la mioglobina formando compuestos carcinogénicos.'
+        ],
+        correctAnswer: 1,
+        explanation: 'La tetrodotoxina bloquea los canales de Na+ en neuronas motoras, interrumpiendo el impulso nervioso y causando parálisis ascendente.',
+        points: 3
       },
       {
         id: 'tox_18',
-        type: 'abierta',
-        topic: 'Dosis-Respuesta (LOAEL)',
-        question: 'Con los mismos datos (0 a 200 mg/kg sin efectos; 400 mg/kg primeros síntomas leves en hígado; 1200 mg/kg murió el 50%), ¿cuál es el valor numérico del LOAEL en mg/kg? (Escribe solo el número entero, sin unidades).',
-        referenceAnswer: '400',
-        explanation: 'El LOAEL (Nivel Mínimo con Efecto Adverso Observado) es 400 mg/kg.',
-        points: 2
+        type: 'opcion_multiple',
+        topic: 'Procesamiento Térmico',
+        question: 'Durante la fritura u horneado a más de 120 °C de alimentos ricos en almidón (papas fritas, pan, galletas), la Reacción de Maillard forma acrilamida a partir de azúcares reductores y el aminoácido:',
+        options: [
+          'Glicina',
+          'Asparagina',
+          'Lisina',
+          'Metionina'
+        ],
+        correctAnswer: 1,
+        explanation: 'La acrilamida se origina a > 120 °C por reacción entre azúcares reductores y asparagina libre.',
+        points: 3
       },
       {
         id: 'tox_19',
-        type: 'abierta',
-        topic: 'Dosis-Respuesta (DL50)',
-        question: 'Con los mismos datos (0 a 200 mg/kg sin efectos; 400 mg/kg síntomas leves; 1200 mg/kg murió el 50% de los animales), ¿cuál es el valor numérico de la DL50 en mg/kg? (Escribe solo el número entero, sin unidades).',
-        referenceAnswer: '1200',
-        explanation: 'La Dosis Letal Media (DL50) es la dosis que provoca la muerte del 50% de los animales evaluados: 1200 mg/kg.',
-        points: 2
+        type: 'opcion_multiple',
+        topic: 'Aditivos Alimentarios',
+        question: '¿Cuáles son los tres objetivos tecnológicos y sanitarios de añadir nitritos de sodio/potasio en embutidos curados (jamón, salchicha, tocino)?',
+        options: [
+          'Endulzar el producto, eliminar grasas saturadas y aportar fibra dietética.',
+          'Fijar el color rosado (con mioglobina), dar sabor típico de curado e inhibir esporas de Clostridium botulinum.',
+          'Acelerar la Reacción de Maillard, blanquear la carne y evitar la congelación.',
+          'Neutralizar aflatoxinas, reducir el pH y aumentar la vida útil sin empaque.'
+        ],
+        correctAnswer: 1,
+        explanation: 'Los nitritos fijan el color curado, desarrollan el sabor característico y previenen el botulismo.',
+        points: 3
       },
       {
         id: 'tox_20',
-        type: 'abierta',
-        topic: 'Cálculo de IDA',
-        question: 'Con base en el NOAEL anterior (200 mg/kg), calcula la Ingesta Diaria Admisible (IDA) en mg/kg/día. (Escribe solo el número entero, sin unidades).',
-        formula: 'IDA = NOAEL / 100',
-        referenceAnswer: '2',
-        explanation: 'IDA = 200 / 100 = 2 mg/kg/día.',
-        points: 2
+        type: 'opcion_multiple',
+        topic: 'Aditivos Alimentarios',
+        question: 'Si en una planta procesadora se agrega exceso de nitritos al tocino y luego el consumidor lo fríe a temperatura muy alta hasta dorarlo en exceso, ¿qué compuestos carcinogénicos se forman?',
+        options: [
+          'Fitatos',
+          'Nitrosaminas',
+          'Ciguatoxinas',
+          'Glicoalcaloides'
+        ],
+        correctAnswer: 1,
+        explanation: 'El exceso de nitritos reacciona con aminas secundarias de las proteínas a alta temperatura formando nitrosaminas carcinogénicas.',
+        points: 3
       },
       {
         id: 'tox_21',
-        type: 'abierta',
-        topic: 'Cálculo de Exposición',
-        question: 'Usando la IDA calculada (2 mg/kg/día), ¿cuántos miligramos máximos al día puede consumir una persona de 50 kg sin rebasar su IDA? (Escribe solo el número entero, sin unidades).',
-        formula: 'Consumo máximo (mg/día) = IDA × Peso (kg)',
-        referenceAnswer: '100',
-        explanation: '2 mg/kg/día × 50 kg = 100 mg/día.',
-        points: 3
+        type: 'relacionar',
+        topic: 'Cuadro Comparativo (Actividad 2)',
+        question: 'Relaciona cada agente tóxico con el alimento en el que se presenta típicamente según las lecturas técnicas:',
+        pairs: [
+          { id: 'r1_a', left: 'Aflatoxina B1 (Aspergillus)', right: 'Maíz y cacahuates en bodega húmeda' },
+          { id: 'r1_b', left: 'Tetrodotoxina', right: 'Hígado, gónadas y piel de pez globo' },
+          { id: 'r1_c', left: 'Patulina (Penicillium)', right: 'Jugo artesanal de manzana golpeada' },
+          { id: 'r1_d', left: 'Acrilamida', right: 'Papas fritas y pan muy tostado (>120 °C)' }
+        ],
+        explanation: 'Cada toxina se asocia con un sustrato o proceso específico: aflatoxinas en granos húmedos, tetrodotoxina en pez globo, patulina en manzana dañada y acrilamida en frituras/horneados.',
+        points: 4
       },
-
-      // SECCIÓN IV-B: CASOS DE CÁLCULO (20 pts / 10 pts c/u)
       {
         id: 'tox_22',
-        type: 'abierta',
-        topic: 'Caso 1: Solanina',
-        question: 'Caso 1 (Papas verdes): Un estudiante de 50 kg come 250 g (0.25 kg) de papas con 400 mg/kg de solanina. ¿Cuántos miligramos totales de solanina ingirió? (Escribe solo el número entero, sin unidades).',
-        formula: 'Tóxico ingerido (mg) = Concentración (mg/kg) × Cantidad consumida (kg)',
-        referenceAnswer: '100',
-        explanation: '400 mg/kg × 0.25 kg = 100 mg de solanina.',
+        type: 'relacionar',
+        topic: 'Parámetros Dosis-Respuesta',
+        question: 'Relaciona cada parámetro toxicológico con su definición correcta:',
+        pairs: [
+          { id: 'r2_a', left: 'NOAEL', right: 'Dosis máxima evaluada sin efectos dañinos' },
+          { id: 'r2_b', left: 'LOAEL', right: 'Dosis más baja con primeros síntomas leves' },
+          { id: 'r2_c', left: 'DL50', right: 'Dosis única que mata al 50% de la población' },
+          { id: 'r2_d', left: 'IDA', right: 'Ingesta diaria segura para toda la vida' }
+        ],
+        explanation: 'NOAEL = sin efecto adverso; LOAEL = mínimo efecto adverso; DL50 = dosis letal media; IDA = ingesta diaria admisible.',
         points: 4
       },
       {
         id: 'tox_23',
-        type: 'abierta',
-        topic: 'Caso 1: Solanina',
-        question: 'Caso 1 (continuación): Si el estudiante pesa 50 kg e ingirió 100 mg de solanina, ¿cuál fue la dosis recibida por kilogramo de peso corporal en mg/kg? (Escribe solo el número entero, sin unidades).',
-        formula: 'Dosis recibida (mg/kg) = Cantidad total ingerida (mg) / Peso (kg)',
-        referenceAnswer: '2',
-        explanation: '100 mg / 50 kg = 2 mg/kg.',
+        type: 'relacionar',
+        topic: 'Ordenamiento por DL50 (Actividad 4)',
+        question: 'Ordena las cinco sustancias de MENOR a MAYOR toxicidad aguda según su DL50 oral (1 = Menos tóxica, 5 = Más tóxica):',
+        pairs: [
+          { id: 'r3_a', left: 'Cloruro de sodio (DL50 = 3000 mg/kg)', right: '1 (Menos tóxica)' },
+          { id: 'r3_b', left: 'Solanina (DL50 = 590 mg/kg)', right: '2' },
+          { id: 'r3_c', left: 'Ocratoxina A (DL50 = 20 mg/kg)', right: '3' },
+          { id: 'r3_d', left: 'Aflatoxina B1 (DL50 = 0.5 mg/kg)', right: '4' },
+          { id: 'r3_e', left: 'Tetrodotoxina (DL50 = 0.01 mg/kg)', right: '5 (Más tóxica)' }
+        ],
+        explanation: 'A menor valor numérico de DL50, mayor potencia tóxica aguda: NaCl (1) < Solanina (2) < Ocratoxina A (3) < Aflatoxina B1 (4) < Tetrodotoxina (5).',
         points: 4
       },
+
+      // 7 EJERCICIOS DE CÁLCULO (4 pts c/u = 28 pts; respuestas enteras sin unidades)
       {
         id: 'tox_24',
-        type: 'opcion_multiple',
-        topic: 'Caso 1: Solanina',
-        question: 'Caso 1 (evaluación): Sabiendo que para solanina NOAEL = 1 mg/kg y LOAEL = 3 mg/kg, y su dosis fue 2 mg/kg, ¿presentará síntomas claros de intoxicación aguda?',
-        options: [
-          'No presentará síntomas claros, porque su dosis (2 mg/kg) es menor que el LOAEL (3 mg/kg), aunque superó el NOAEL.',
-          'Sí presentará intoxicación aguda grave, porque superó el NOAEL (1 mg/kg).',
-          'No hay ningún riesgo ni precaución, porque está por debajo del NOAEL.',
-          'Sufrirá muerte inmediata por superar la dosis letal.'
-        ],
-        correctAnswer: 0,
-        explanation: 'Al quedar entre el NOAEL (1 mg/kg) y el LOAEL (3 mg/kg), está en zona de precaución sin síntomas claros de intoxicación aguda.',
-        points: 2
+        type: 'abierta',
+        topic: 'Cálculo 1: Curva Dosis-Respuesta (IDA)',
+        question: 'Cálculo 1: En un ensayo toxicológico de un antioxidante para aceites, las ratas no presentaron efectos a 300 mg/kg/día (dosis máxima sin alteraciones), mostraron enzimas hepáticas elevadas a 600 mg/kg/día y murió el 50% a 1800 mg/kg/día. Calcula la Ingesta Diaria Admisible (IDA) en mg/kg/día aplicando el factor de seguridad de 100. (Escribe solo el número entero, sin unidades).',
+        formula: 'IDA = NOAEL / 100',
+        referenceAnswer: '3',
+        explanation: 'El NOAEL es 300 mg/kg/día; dividiendo entre el factor de seguridad 100: IDA = 300 / 100 = 3 mg/kg/día.',
+        points: 4
       },
       {
         id: 'tox_25',
         type: 'abierta',
-        topic: 'Caso 2: Pez Globo',
-        question: 'Caso 2 (Pez globo): Un turista de 50 kg consume 50 g (0.05 kg) de pez globo con 20,000 µg/kg de tetrodotoxina. ¿Cuántos microgramos (µg) totales de tetrodotoxina ingirió? (Escribe solo el número entero, sin unidades).',
-        formula: 'Tóxico ingerido (µg) = Concentración (µg/kg) × Cantidad consumida (kg)',
-        referenceAnswer: '1000',
-        explanation: '20,000 µg/kg × 0.05 kg = 1000 µg de tetrodotoxina.',
+        topic: 'Cálculo 2: Límite Diario por Peso',
+        question: 'Cálculo 2: Si un aditivo alimentario tiene una IDA de 4 mg/kg/día, ¿cuántos miligramos máximos al día puede consumir un adulto de 70 kg sin rebasar su IDA? (Escribe solo el número entero, sin unidades).',
+        formula: 'Consumo máximo (mg/día) = IDA × Peso (kg)',
+        referenceAnswer: '280',
+        explanation: '4 mg/kg/día × 70 kg = 280 mg/día.',
         points: 4
       },
       {
         id: 'tox_26',
         type: 'abierta',
-        topic: 'Caso 2: Pez Globo',
-        question: 'Caso 2 (continuación): Si el turista pesa 50 kg e ingirió 1000 µg de tetrodotoxina, ¿qué dosis recibió por kilogramo de peso en µg/kg? (Escribe solo el número entero, sin unidades).',
-        formula: 'Dosis recibida (µg/kg) = Cantidad total ingerida (µg) / Peso (kg)',
-        referenceAnswer: '20',
-        explanation: '1000 µg / 50 kg = 20 µg/kg.',
+        topic: 'Cálculo 3: Solanina Total',
+        question: 'Cálculo 3: Un joven de 60 kg prepara un platillo con 300 g (0.3 kg) de papas verdes cuyo análisis indica 400 mg de solanina por kilogramo (400 mg/kg). ¿Cuántos miligramos totales de solanina ingirió? (Escribe solo el número entero, sin unidades).',
+        formula: 'Tóxico ingerido (mg) = Concentración (mg/kg) × Cantidad consumida (kg)',
+        referenceAnswer: '120',
+        explanation: '400 mg/kg × 0.3 kg = 120 mg de solanina.',
         points: 4
       },
       {
         id: 'tox_27',
-        type: 'opcion_multiple',
-        topic: 'Caso 2: Pez Globo',
-        question: 'Caso 2 (evaluación): Considerando que la DL50 de la tetrodotoxina es 10 µg/kg y recibió 20 µg/kg, ¿su vida corre peligro mortal?',
-        options: [
-          'Sí corre peligro mortal, porque su dosis (20 µg/kg) supera el valor de la DL50 (10 µg/kg).',
-          'No corre peligro, porque 1000 µg es una cantidad muy pequeña.',
-          'Solo presentará síntomas leves porque la tetrodotoxina se destruye en el estómago.',
-          'No corre peligro porque su peso de 50 kg lo protege completamente.'
-        ],
-        correctAnswer: 0,
-        explanation: 'Su dosis recibida (20 µg/kg) supera la DL50 (10 µg/kg), por lo que representa un riesgo mortal.',
-        points: 2
+        type: 'abierta',
+        topic: 'Cálculo 4: Dosis de Solanina por Peso',
+        question: 'Cálculo 4: Con los datos del problema anterior (el joven pesa 60 kg e ingirió 120 mg de solanina), ¿cuál fue la dosis recibida por kilogramo de peso corporal en mg/kg? (Escribe solo el número entero, sin unidades).',
+        formula: 'Dosis recibida (mg/kg) = Cantidad total ingerida (mg) / Peso (kg)',
+        referenceAnswer: '2',
+        explanation: '120 mg / 60 kg = 2 mg/kg (igualando el LOAEL de la solanina).',
+        points: 4
+      },
+      {
+        id: 'tox_28',
+        type: 'abierta',
+        topic: 'Cálculo 5: Patulina en Jugo Artesanal',
+        question: 'Cálculo 5: Una niña de 20 kg bebe 500 mL (0.5 L) de jugo de manzana artesanal contaminado con 120 µg/L de patulina. ¿Cuántos microgramos (µg) totales de patulina consumió? (Escribe solo el número entero, sin unidades).',
+        formula: 'Tóxico ingerido (µg) = Concentración (µg/L) × Volumen consumido (L)',
+        referenceAnswer: '60',
+        explanation: '120 µg/L × 0.5 L = 60 µg de patulina.',
+        points: 4
+      },
+      {
+        id: 'tox_29',
+        type: 'abierta',
+        topic: 'Cálculo 6: Cafeína en Bebidas Energéticas',
+        question: 'Cálculo 6: Una estudiante de 50 kg consume 2 latas de bebida energética durante la noche; cada lata aporta 200 mg de cafeína. ¿Qué dosis total por kilogramo de peso corporal recibió en mg/kg? (Escribe solo el número entero, sin unidades).',
+        formula: 'Dosis (mg/kg) = (Latas × mg/lata) / Peso (kg)',
+        referenceAnswer: '8',
+        explanation: '(2 × 200 mg) / 50 kg = 400 mg / 50 kg = 8 mg/kg (superando el LOAEL de 6 mg/kg).',
+        points: 4
+      },
+      {
+        id: 'tox_30',
+        type: 'abierta',
+        topic: 'Cálculo 7: Metilmercurio en Tiburón',
+        question: 'Cálculo 7: Un deportista de 75 kg consume 250 g (0.25 kg) de filete de tiburón que contiene 1,200 µg/kg de metilmercurio (1.2 mg/kg). ¿Cuál es la dosis recibida por kilogramo de peso en µg/kg? (Escribe solo el número entero, sin unidades).',
+        formula: 'Dosis (µg/kg) = (Concentración (µg/kg) × Cantidad (kg)) / Peso (kg)',
+        referenceAnswer: '4',
+        explanation: '(1,200 µg/kg × 0.25 kg) / 75 kg = 300 µg / 75 kg = 4 µg/kg (0.004 mg/kg).',
+        points: 4
       }
     ],
     durationMinutes: 60,
